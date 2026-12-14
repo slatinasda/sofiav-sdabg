@@ -4,7 +4,7 @@ show_help() {
   cat <<EOFHELP
 Usage: $(basename "$0") [OPTIONS]
 
-Deploy the production build to an FTP server.
+Deploy the production build to an FTPS server (explicit FTPS / AUTH TLS).
 All files on the remote (except api/, files/, and dot-items) are replaced.
 
 Options:
@@ -15,7 +15,7 @@ Environment variables (will prompt if not set):
   FTP_HOST        Server hostname
   FTP_USER        Username
   FTP_PASS        Password
-  FTP_PORT        Port (default: 21)
+  FTP_PORT        Port (default: 21 for explicit FTPS)
   FTP_REMOTE_DIR  Remote directory (default: /)
 EOFHELP
   exit 0
@@ -59,7 +59,7 @@ prompt_credentials() {
 show_warning() {
   cat <<EOFWARNING
 ============================== WARNING =============================
-This script will DELETE everything on the FTP server at:
+This script will DELETE everything on the FTPS server at:
   $FTP_HOST:$FTP_REMOTE_DIR
 
 The following items will be PRESERVED:
@@ -77,8 +77,15 @@ deploy() {
   echo ""
   echo "Deploying from $PROD_BUILD_DIR to $FTP_HOST:$FTP_REMOTE_DIR"
 
-  lftp -u "$FTP_USER","$FTP_PASS" "$FTP_HOST" "$FTP_PORT" <<EOFDEPLOY
-set ftp:ssl-allow no
+  if ! lftp -u "$FTP_USER","$FTP_PASS" -p "$FTP_PORT" "$FTP_HOST" <<EOFDEPLOY
+set ftp:ssl-allow yes
+set ftp:ssl-force yes
+set ftp:ssl-auth TLS
+set ftp:ssl-protect-data yes
+set ftp:ssl-protect-list yes
+set ssl:verify-certificate no
+set ssl:check-hostname no
+set ssl:use-sni yes
 set net:timeout 30
 set net:max-retries 3
 set net:reconnect-interval-base 5
@@ -91,6 +98,10 @@ mirror -R --delete --only-newer \
 
 quit
 EOFDEPLOY
+  then
+    echo "ERROR: Deployment failed." >&2
+    exit 1
+  fi
 
   echo "Deployment completed successfully!"
 }
