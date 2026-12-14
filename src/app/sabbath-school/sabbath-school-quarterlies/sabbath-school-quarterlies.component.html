@@ -1,18 +1,18 @@
 <div class="py-3 py-lg-4">
   <div class="container">
-    <!-- Loading: skeleton cards match the grid below, so the page doesn't jump when data lands -->
-    <div *ngIf="loading" class="row fade-in-delayed" role="status" aria-live="polite">
-      <span class="visually-hidden">Зареждане...</span>
-      <div
-        *ngFor="let placeholder of skeletonCards"
-        class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4"
-        aria-hidden="true"
-      >
-        <div class="ss-cover skeleton rounded mb-3"></div>
-        <div class="skeleton skeleton-line w-75 mb-2"></div>
-        <div class="skeleton skeleton-line-sm w-50"></div>
+    <!-- Skeleton cards match the grid below to avoid layout jump -->
+    <app-loading *ngIf="loading" variant="skeleton">
+      <div class="row">
+        <div
+          *ngFor="let placeholder of skeletonCards"
+          class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4"
+        >
+          <div class="ss-cover skeleton rounded mb-3"></div>
+          <div class="skeleton skeleton-line w-75 mb-2"></div>
+          <div class="skeleton skeleton-line-sm w-50"></div>
+        </div>
       </div>
-    </div>
+    </app-loading>
 
     <!-- Grouped Quarterlies -->
     <div *ngIf="!loading && groupedQuarterlies.length">

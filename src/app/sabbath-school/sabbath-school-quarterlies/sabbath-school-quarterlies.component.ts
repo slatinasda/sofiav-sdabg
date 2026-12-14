@@ -1,5 +1,6 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
+import { LoadingComponent } from '../../shared/components/loading/loading.component';
 import { CommonModule } from '@angular/common';
 import { SabbathSchoolApiService } from '../sabbath-school-api.service';
 import { SeoService } from '../../shared/services/seo.service';
@@ -16,7 +17,7 @@ const SKELETON_CARD_COUNT = 8;
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, LoadingComponent],
   selector: 'app-sabbath-school-quarterlies',
   templateUrl: './sabbath-school-quarterlies.component.html',
   styleUrls: ['./sabbath-school-quarterlies.component.scss'],

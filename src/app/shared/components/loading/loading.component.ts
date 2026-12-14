@@ -1,25 +1,35 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { NgIf } from '@angular/common';
 
-// Page/section loading spinner. It stays invisible for `delay` ms and then fades in
-// (see .fade-in-delayed in styles/partials/_motion.scss), so quick loads never flash it.
+// Delayed-fade loading state: a centered spinner by default, or a skeleton wrapper around
+// projected placeholder markup (announced once to screen readers).
 @Component({
   standalone: true,
   selector: 'app-loading',
+  imports: [NgIf],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div
       class="app-loading fade-in-delayed"
+      [class.app-loading-spinner]="variant() === 'spinner'"
       role="status"
       aria-live="polite"
       [style.--fade-in-delay.ms]="delay()"
     >
-      <div class="spinner-border text-primary" aria-hidden="true"></div>
       <span class="visually-hidden">{{ label() }}</span>
+      <div
+        *ngIf="variant() === 'spinner'; else skeleton"
+        class="spinner-border text-primary"
+        aria-hidden="true"
+      ></div>
+      <ng-template #skeleton>
+        <div aria-hidden="true"><ng-content></ng-content></div>
+      </ng-template>
     </div>
   `,
   styles: [
     `
-      .app-loading {
+      .app-loading-spinner {
         display: flex;
         justify-content: center;
         padding: 3rem 0;
@@ -28,6 +38,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   ],
 })
 export class LoadingComponent {
+  readonly variant = input<'spinner' | 'skeleton'>('spinner');
   readonly label = input('Зареждане...');
   readonly delay = input(200);
 }

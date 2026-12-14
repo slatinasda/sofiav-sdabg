@@ -1,7 +1,29 @@
 <div class="py-3 py-lg-4">
   <div class="container">
     <!-- Loading -->
-    <app-loading *ngIf="loading"></app-loading>
+    <app-loading *ngIf="loading" variant="skeleton">
+      <div class="row">
+        <div class="col-12 col-md-3">
+          <div class="ss-cover-row mb-3 mb-md-4 text-md-end">
+            <div class="ss-cover skeleton rounded"></div>
+            <div class="skeleton skeleton-line-sm ss-lessons-date-skeleton"></div>
+          </div>
+        </div>
+        <div class="col-12 col-md-9">
+          <div class="skeleton skeleton-line-sm w-25 mb-3"></div>
+          <div class="skeleton ss-lessons-title-skeleton mb-4"></div>
+          <app-skeleton-text [lines]="3"></app-skeleton-text>
+          <div class="skeleton ss-lessons-button-skeleton mb-4"></div>
+          <div *ngFor="let row of skeletonRows" class="d-flex align-items-start mb-3">
+            <div class="skeleton ss-lessons-number-skeleton me-3"></div>
+            <div class="flex-grow-1">
+              <div class="skeleton skeleton-line w-50 mb-2"></div>
+              <div class="skeleton skeleton-line-sm w-25"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </app-loading>
 
     <div *ngIf="!loading && quarterlyDetail" class="row">
       <!-- Sidebar with cover and credits -->

@@ -39,6 +39,29 @@
   }
 }
 
+.ss-sidebar-cover-skeleton {
+  aspect-ratio: 2 / 3;
+  width: 100%;
+
+  @media (min-width: 768px) {
+    margin-left: auto;
+  }
+}
+
+.ss-sidebar-info-skeleton {
+  flex-grow: 1;
+
+  @media (min-width: 768px) {
+    .skeleton {
+      margin-left: auto;
+    }
+  }
+}
+
+.ss-read-header-skeleton {
+  min-height: 200px;
+}
+
 .ss-read-header {
   min-height: 200px;
   background-position: center;
@@ -507,4 +530,12 @@
       background: c.$ui-dark-surface-hover;
     }
   }
+}
+
+.ss-theme-sepia .skeleton {
+  background: rgba(c.$ui-reader-sepia-border, 0.25);
+}
+
+.ss-theme-dark .skeleton {
+  background: c.$ui-reader-dark-surface;
 }

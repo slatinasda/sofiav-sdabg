@@ -7,13 +7,16 @@ import { SABBATH_SCHOOL_OG_IMAGE, SABBATH_SCHOOL_PAGE_META } from '../sabbath-sc
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import moment from 'moment';
 import { marked } from 'marked';
+import { SkeletonTextComponent } from '../../shared/components/skeleton-text/skeleton-text.component';
 import { LoadingComponent } from '../../shared/components/loading/loading.component';
 import { ModalComponent } from '../../shared/components/modal/modal.component';
 import { QuarterlyDetail, Lesson, PublishingInfo } from '../interfaces/quarterly.interface';
 
+const SKELETON_ROW_COUNT = 8;
+
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterModule, ModalComponent, LoadingComponent],
+  imports: [CommonModule, RouterModule, ModalComponent, LoadingComponent, SkeletonTextComponent],
   selector: 'app-sabbath-school-lessons',
   templateUrl: './sabbath-school-lessons.component.html',
   styleUrls: ['./sabbath-school-lessons.component.scss'],
@@ -23,6 +26,7 @@ export class SabbathSchoolLessonsComponent implements OnInit {
   private readonly lang = 'bg';
 
   loading = false;
+  readonly skeletonRows = Array.from({ length: SKELETON_ROW_COUNT }, (_, index) => index);
   quarterlyDetail: QuarterlyDetail | null = null;
   publishingInfo: PublishingInfo | null = null;
   open = false;

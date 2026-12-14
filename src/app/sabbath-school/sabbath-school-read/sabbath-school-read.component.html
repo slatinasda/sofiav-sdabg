@@ -1,25 +1,33 @@
 <div class="py-3 py-lg-4">
   <div class="container">
-    <!-- Loading -->
-    <app-loading *ngIf="loading"></app-loading>
-
-    <div *ngIf="!loading" class="row">
-      <!-- Sidebar -->
+    <div class="row">
+      <!-- Sidebar placeholders only show on first load -->
       <div
-        *ngIf="quarterlyDetail"
+        *ngIf="quarterlyDetail || quarterlyLoading"
         class="col-12 col-md-3 order-last order-md-first mt-4 mt-md-0 ss-sidebar-col"
       >
         <div class="ss-sidebar-row">
           <div class="ss-sidebar-cover-wrap text-center text-md-end mb-3">
-            <a [routerLink]="['/sabbath-school', quarter]">
+            <a
+              *ngIf="quarterlyDetail; else coverSkeleton"
+              [routerLink]="['/sabbath-school', quarter]"
+            >
               <img
                 [src]="quarterlyDetail.quarterly.cover"
                 class="img-fluid rounded shadow-sm ss-sidebar-cover"
               />
             </a>
+            <ng-template #coverSkeleton>
+              <div class="fade-in-delayed" aria-hidden="true">
+                <div class="skeleton ss-sidebar-cover ss-sidebar-cover-skeleton"></div>
+              </div>
+            </ng-template>
           </div>
 
-          <div *ngIf="lessonDetail" class="text-md-end ss-sidebar-info">
+          <div
+            *ngIf="quarterlyDetail && lessonDetail; else infoSkeleton"
+            class="text-md-end ss-sidebar-info"
+          >
             <a
               [routerLink]="['/sabbath-school', quarter]"
               class="d-block mb-3 fw-bold text-dark hover-text-primary"
@@ -45,13 +53,44 @@
               </a>
             </div>
           </div>
+          <ng-template #infoSkeleton>
+            <div
+              *ngIf="lessonLoading"
+              class="ss-sidebar-info ss-sidebar-info-skeleton fade-in-delayed"
+              aria-hidden="true"
+            >
+              <div class="skeleton skeleton-line mb-3"></div>
+              <div *ngFor="let row of skeletonDays" class="mb-3">
+                <div class="skeleton skeleton-line-sm w-50 mb-2"></div>
+                <div class="skeleton skeleton-line w-75"></div>
+              </div>
+            </div>
+          </ng-template>
         </div>
       </div>
 
       <!-- Main Reading Area -->
       <div class="col-12 col-md-9 mt-4 mt-md-0 order-first order-md-last ss-reader-col">
+        <!-- Instant on first load; day switches wait for the component timer -->
+        <app-loading *ngIf="articleSkeleton" variant="skeleton" [delay]="0">
+          <div class="border rounded">
+            <div class="skeleton ss-read-header-skeleton rounded-top"></div>
+            <div
+              class="ss-reader p-3 p-md-4 p-lg-5"
+              [class.ss-theme-light]="readerSettings.theme() === 'light'"
+              [class.ss-theme-sepia]="readerSettings.theme() === 'sepia'"
+              [class.ss-theme-dark]="readerSettings.theme() === 'dark'"
+            >
+              <div class="skeleton skeleton-line w-50 mb-4"></div>
+              <app-skeleton-text [lines]="5"></app-skeleton-text>
+              <app-skeleton-text [lines]="4"></app-skeleton-text>
+              <app-skeleton-text [lines]="6"></app-skeleton-text>
+            </div>
+          </div>
+        </app-loading>
+
         <div
-          *ngIf="lessonDetail"
+          *ngIf="!articleSkeleton && lessonDetail"
           class="border rounded"
           appSwipeNavigate
           [swipePrevRoute]="prevDayRoute"

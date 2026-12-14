@@ -20,6 +20,7 @@ import moment from 'moment';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { marked } from 'marked';
 import { LoadingComponent } from '../../shared/components/loading/loading.component';
+import { SkeletonTextComponent } from '../../shared/components/skeleton-text/skeleton-text.component';
 import { ModalComponent } from '../../shared/components/modal/modal.component';
 import { ReaderSettingsComponent } from '../../shared/components/reader-settings/reader-settings.component';
 import { ReaderSettingsTriggerDirective } from '../../shared/components/reader-settings/reader-settings-trigger.directive';
@@ -39,6 +40,9 @@ import {
 import { wrapBibleSections } from './bible-sections';
 
 const PREFERRED_BIBLE_TRANSLATION = 'RIBBD';
+// Keep the previous article visible when switching days until the new one takes longer than this.
+const ARTICLE_SKELETON_DELAY_MS = 200;
+const SKELETON_DAY_COUNT = 7;
 
 @Component({
   standalone: true,
@@ -47,6 +51,7 @@ const PREFERRED_BIBLE_TRANSLATION = 'RIBBD';
     RouterModule,
     ModalComponent,
     LoadingComponent,
+    SkeletonTextComponent,
     ReaderSettingsComponent,
     ReaderSettingsTriggerDirective,
     AudioPlayerComponent,
@@ -65,6 +70,12 @@ export class SabbathSchoolReadComponent implements OnInit, OnDestroy {
   readonly readerSettings = inject(ReaderSettingsService);
 
   loading = false;
+  // Sidebar placeholders only show on the first load, never between days.
+  quarterlyLoading = true;
+  lessonLoading = true;
+  // Shows immediately on first load, or after ARTICLE_SKELETON_DELAY_MS when switching days.
+  articleSkeleton = false;
+  readonly skeletonDays = Array.from({ length: SKELETON_DAY_COUNT }, (_, index) => index);
   quarterlyDetail: QuarterlyDetail | null = null;
   lessonDetail: LessonDetail | null = null;
   read: DayRead | null = null;
@@ -84,6 +95,7 @@ export class SabbathSchoolReadComponent implements OnInit, OnDestroy {
   private readonly BIBLE_TRANSLATION_KEY = 'ss-bible-translation';
 
   private routeSub!: Subscription;
+  private skeletonTimer?: ReturnType<typeof setTimeout>;
   private routeParams: any = {};
 
   private readonly isBrowser: boolean;
@@ -119,12 +131,39 @@ export class SabbathSchoolReadComponent implements OnInit, OnDestroy {
     if (this.routeSub) {
       this.routeSub.unsubscribe();
     }
+    clearTimeout(this.skeletonTimer);
   }
 
   private loadData(): void {
+    this.beginLoading();
     this.loadQuarterly();
     this.loadLesson();
     this.loadAudio();
+  }
+
+  private beginLoading(): void {
+    this.loading = true;
+    clearTimeout(this.skeletonTimer);
+
+    if (!this.read) {
+      this.articleSkeleton = true;
+      return;
+    }
+
+    if (this.isBrowser) {
+      this.skeletonTimer = setTimeout(() => {
+        if (this.loading) {
+          this.articleSkeleton = true;
+          this.cdr.markForCheck();
+        }
+      }, ARTICLE_SKELETON_DELAY_MS);
+    }
+  }
+
+  private endLoading(): void {
+    clearTimeout(this.skeletonTimer);
+    this.loading = false;
+    this.articleSkeleton = false;
   }
 
   private loadSettings(): void {
@@ -161,20 +200,35 @@ export class SabbathSchoolReadComponent implements OnInit, OnDestroy {
   }
 
   loadQuarterly(): void {
-    if (!this.quarter) return;
+    if (!this.quarter) {
+      this.quarterlyLoading = false;
+      return;
+    }
+
     this.api.getQuarterly(this.quarter).subscribe({
       next: (data: QuarterlyDetail) => {
         this.quarterlyDetail = data;
+        this.quarterlyLoading = false;
+        this.cdr.markForCheck();
+      },
+      error: () => {
+        this.quarterlyLoading = false;
         this.cdr.markForCheck();
       },
     });
   }
 
   loadLesson(): void {
-    if (!this.quarter || !this.lessonId) return;
+    if (!this.quarter || !this.lessonId) {
+      this.lessonLoading = false;
+      this.endLoading();
+      return;
+    }
+
     this.api.getLesson(this.quarter, this.lessonId).subscribe({
       next: (data: LessonDetail) => {
         this.lessonDetail = data;
+        this.lessonLoading = false;
 
         // When there's no day param, redirect to today's day
         if (!this.route.snapshot.paramMap.get('day')) {
@@ -197,11 +251,15 @@ export class SabbathSchoolReadComponent implements OnInit, OnDestroy {
         this.loadDay();
         this.cdr.markForCheck();
       },
+      error: () => {
+        this.lessonLoading = false;
+        this.endLoading();
+        this.cdr.markForCheck();
+      },
     });
   }
 
   loadDay(): void {
-    this.loading = true;
     let day = this.dayParam;
 
     if (/^\d{2}-?/g.test(day) && this.lessonDetail) {
@@ -218,12 +276,12 @@ export class SabbathSchoolReadComponent implements OnInit, OnDestroy {
         this.bibleData = data.bible || [];
         this.read = data;
         this.readerHtml = this.sanitizer.bypassSecurityTrustHtml(data.content || '');
-        this.loading = false;
+        this.endLoading();
         this.updateSeo(data);
         this.cdr.markForCheck();
       },
       error: () => {
-        this.loading = false;
+        this.endLoading();
         this.cdr.markForCheck();
       },
     });
