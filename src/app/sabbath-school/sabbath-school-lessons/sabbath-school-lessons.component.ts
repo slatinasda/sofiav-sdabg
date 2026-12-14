@@ -7,12 +7,13 @@ import { SABBATH_SCHOOL_OG_IMAGE, SABBATH_SCHOOL_PAGE_META } from '../sabbath-sc
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import moment from 'moment';
 import { marked } from 'marked';
+import { LoadingComponent } from '../../shared/components/loading/loading.component';
 import { ModalComponent } from '../../shared/components/modal/modal.component';
 import { QuarterlyDetail, Lesson, PublishingInfo } from '../interfaces/quarterly.interface';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterModule, ModalComponent],
+  imports: [CommonModule, RouterModule, ModalComponent, LoadingComponent],
   selector: 'app-sabbath-school-lessons',
   templateUrl: './sabbath-school-lessons.component.html',
   styleUrls: ['./sabbath-school-lessons.component.scss'],

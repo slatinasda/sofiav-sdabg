@@ -14,8 +14,8 @@
   background: c.$ui-white;
   box-shadow: 0 2px 10px rgba(c.$ui-shadow-color, 0.08);
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
 
   &:hover {
     transform: translateY(-5px);
@@ -39,8 +39,8 @@
     height: 100%;
     object-fit: cover;
     transition:
-      transform 0.35s ease,
-      opacity 0.35s ease;
+      transform var(--transition-slow),
+      opacity var(--transition-slow);
   }
 }
 
@@ -110,7 +110,7 @@
     overflow: hidden;
     color: c.$ui-header-text;
     text-decoration: none;
-    transition: color 0.2s ease;
+    transition: color var(--transition-base);
 
     &:hover {
       color: c.$ui-brand-primary;
@@ -203,18 +203,7 @@
 .video-card-skeleton__thumb,
 .video-card-skeleton__avatar,
 .video-card-skeleton__line {
-  animation: video-card-skeleton-pulse 1.5s ease-in-out infinite;
-}
-
-@keyframes video-card-skeleton-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.5;
-  }
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

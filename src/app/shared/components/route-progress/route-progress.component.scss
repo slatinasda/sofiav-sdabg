@@ -1,0 +1,43 @@
+@use '../../../../styles/tokens/colors' as c;
+
+// Sits on the bottom edge of the sticky header, over its border line.
+:host {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.route-progress {
+  height: 100%;
+}
+
+// idle: parked at 0 with no transition, so the reset after finishing is invisible.
+.route-progress-bar {
+  height: 100%;
+  background: c.$ui-brand-primary;
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+}
+
+// loading: a long ease-out creeps towards ~85% and waits for the navigation to settle.
+.is-loading .route-progress-bar {
+  opacity: 1;
+  transform: scaleX(0.85);
+  transition:
+    transform var(--motion-trickle) var(--ease-enter),
+    opacity var(--transition-fast);
+}
+
+// finishing: sweep to 100%, then fade out. Transitions retarget from the current width.
+.is-finishing .route-progress-bar {
+  opacity: 0;
+  transform: scaleX(1);
+  transition:
+    transform var(--transition-fast),
+    opacity var(--transition-fast) var(--motion-fast);
+}

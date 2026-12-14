@@ -21,8 +21,8 @@
   padding: 0.3rem 0.3rem 0.3rem 0.9rem;
   background: c.$ui-white;
   transition:
-    border-color 0.15s,
-    box-shadow 0.15s;
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 
   &:focus-within {
     border-color: c.$ui-brand-primary;
@@ -118,7 +118,7 @@
   overflow: visible;
 
   .blog-chip {
-    animation: blog-chip-in 0.18s ease-out;
+    animation: blog-chip-in var(--motion-base) var(--ease-enter);
   }
 }
 
@@ -126,12 +126,6 @@
   from {
     opacity: 0;
     transform: translateY(-4px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .blog-chips-expanded .blog-chip {
-    animation: none;
   }
 }
 

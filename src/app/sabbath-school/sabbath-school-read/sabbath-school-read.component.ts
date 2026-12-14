@@ -19,6 +19,7 @@ import { Subscription } from 'rxjs';
 import moment from 'moment';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { marked } from 'marked';
+import { LoadingComponent } from '../../shared/components/loading/loading.component';
 import { ModalComponent } from '../../shared/components/modal/modal.component';
 import { ReaderSettingsComponent } from '../../shared/components/reader-settings/reader-settings.component';
 import { ReaderSettingsTriggerDirective } from '../../shared/components/reader-settings/reader-settings-trigger.directive';
@@ -45,6 +46,7 @@ const PREFERRED_BIBLE_TRANSLATION = 'RIBBD';
     CommonModule,
     RouterModule,
     ModalComponent,
+    LoadingComponent,
     ReaderSettingsComponent,
     ReaderSettingsTriggerDirective,
     AudioPlayerComponent,

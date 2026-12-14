@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { NgbCollapse } from '@ng-bootstrap/ng-bootstrap';
+import { RouteProgressComponent } from './shared/components/route-progress/route-progress.component';
 import { CurrentQuarterService } from './sabbath-school/current-quarter.service';
 import {
   CHURCH_ABBREVIATION,
@@ -13,7 +14,13 @@ import { ThemeSwitcherComponent } from './shared/components/theme-switcher/theme
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterModule, NgbCollapse, ThemeSwitcherComponent],
+  imports: [
+    CommonModule,
+    RouterModule,
+    NgbCollapse,
+    ThemeSwitcherComponent,
+    RouteProgressComponent,
+  ],
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],

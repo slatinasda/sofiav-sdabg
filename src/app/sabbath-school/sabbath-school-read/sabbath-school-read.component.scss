@@ -110,10 +110,10 @@
   font-size: var(--reader-font-size, 1.2rem);
   line-height: var(--reader-line-height, 1.5);
   transition:
-    background-color 0.3s ease,
-    color 0.3s ease,
-    font-size 0.3s ease,
-    line-height 0.3s ease;
+    background-color var(--transition-slow),
+    color var(--transition-slow),
+    font-size var(--transition-slow),
+    line-height var(--transition-slow);
 }
 
 .ss-theme-light {
@@ -280,7 +280,7 @@
 
   span {
     display: block;
-    transition: color 0.15s ease;
+    transition: color var(--transition-fast);
   }
 
   &:hover {
@@ -421,7 +421,7 @@
   padding: 0.5rem 0.75rem;
   font-size: 0.95rem;
   line-height: 1;
-  transition: background-color 0.15s ease;
+  transition: background-color var(--transition-fast);
 
   & + & {
     border-left: none;

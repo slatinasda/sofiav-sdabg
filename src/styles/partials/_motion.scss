@@ -1,0 +1,78 @@
+@use '../tokens/colors' as c;
+
+// Shared motion utilities. Durations/easings come from tokens/_motion.scss.
+
+// --- Delayed fade-in ---------------------------------------------------------------------
+// Hidden for `--fade-in-delay` (default 150ms), then fades in. Used by loading UI so fast
+// loads never flash a spinner or skeleton. Pure CSS: no timers, and safe under SSR.
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in-delayed {
+  opacity: 0;
+  animation: fade-in var(--motion-base) var(--ease-enter) var(--fade-in-delay, 150ms) forwards;
+}
+
+// --- Skeletons ---------------------------------------------------------------------------
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.skeleton {
+  background: c.$ui-surface-disabled;
+  border-radius: 0.25rem;
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+.skeleton-line {
+  height: 0.9rem;
+  border-radius: 0.45rem;
+}
+
+.skeleton-line-sm {
+  height: 0.7rem;
+  border-radius: 0.35rem;
+}
+
+[data-bs-theme='dark'] .skeleton {
+  background: c.$ui-dark-surface-hover;
+}
+
+// Infinite loops aren't duration-based, so the token switch doesn't cover them.
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
+
+// --- Route cross-fade (View Transitions API, enabled via withViewTransitions()) -----------
+// The header is named so it stays put while the page content cross-fades. Browsers without
+// support simply navigate without animation.
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--motion-base);
+  animation-timing-function: var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

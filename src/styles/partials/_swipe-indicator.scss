@@ -21,7 +21,7 @@
   transform: translate(-50%, -50%) scale(0.6);
 
   i {
-    transition: transform 0.15s ease;
+    transition: transform var(--transition-fast);
   }
 }
 

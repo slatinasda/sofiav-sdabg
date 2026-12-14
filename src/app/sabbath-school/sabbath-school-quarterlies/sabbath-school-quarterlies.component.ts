@@ -12,6 +12,8 @@ interface GroupedQuarterly {
   quarterlies: Quarterly[];
 }
 
+const SKELETON_CARD_COUNT = 8;
+
 @Component({
   standalone: true,
   imports: [CommonModule, RouterModule],
@@ -23,6 +25,7 @@ export class SabbathSchoolQuarterliesComponent implements OnInit {
   private static readonly YOUTH_GROUP_NAME = 'Уроци за юноши';
 
   loading = false;
+  readonly skeletonCards = Array.from({ length: SKELETON_CARD_COUNT }, (_, index) => index);
   quarterlies: Quarterly[] = [];
   groupedQuarterlies: GroupedQuarterly[] = [];
 

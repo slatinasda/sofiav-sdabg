@@ -1,0 +1,38 @@
+// Motion tokens, exposed as CSS custom properties so component SCSS, global partials and
+// Angular templates all share one set of durations and easings.
+//
+//   --motion-fast   hover/press feedback (colour, border, small transforms)
+//   --motion-base   most UI: lifts, overlays, enter/leave, page cross-fade
+//   --motion-slow   larger layout shifts (reader theme/typography changes)
+//   --transition-*  duration + standard easing, for the common `transition: color var(--transition-fast)`
+//
+// Reduced-motion is handled here once: every duration collapses to ~0, so anything built on
+// these tokens stops animating without needing its own media query. Infinite loops (pulses)
+// are not duration-based and still need their own `animation: none`.
+:root {
+  --motion-fast: 150ms;
+  --motion-base: 200ms;
+  --motion-slow: 300ms;
+
+  // Slow ease-out used for indeterminate progress (route progress bar trickle).
+  --motion-trickle: 8s;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+
+  // Duration + easing pairs for `transition: <property> var(--transition-fast)`. They are
+  // declared on :root next to the durations above, so the reduced-motion override flows through.
+  --transition-fast: var(--motion-fast) var(--ease-standard);
+  --transition-base: var(--motion-base) var(--ease-standard);
+  --transition-slow: var(--motion-slow) var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0.01ms;
+    --motion-base: 0.01ms;
+    --motion-slow: 0.01ms;
+    --motion-trickle: 0.01ms;
+  }
+}

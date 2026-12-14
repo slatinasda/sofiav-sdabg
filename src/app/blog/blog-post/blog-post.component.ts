@@ -15,6 +15,7 @@ import { Subscription } from 'rxjs';
 import { BlogApiService } from '../blog-api.service';
 import { DEFAULT_OG_IMAGE, SeoService } from '../../shared/services/seo.service';
 import { BlogPost, BlogPostSummary } from '../interfaces/blog-post.interface';
+import { LoadingComponent } from '../../shared/components/loading/loading.component';
 import { BlogPostCardComponent } from '../blog-post-card/blog-post-card.component';
 import { ReaderSettingsComponent } from '../../shared/components/reader-settings/reader-settings.component';
 import { ReaderSettingsTriggerDirective } from '../../shared/components/reader-settings/reader-settings-trigger.directive';
@@ -37,6 +38,7 @@ interface ShareLinks {
     CommonModule,
     RouterModule,
     BlogPostCardComponent,
+    LoadingComponent,
     ReaderSettingsComponent,
     ReaderSettingsTriggerDirective,
   ],

@@ -111,8 +111,8 @@ app-audio-player.songbook-audio-player {
   border-radius: 50%;
   cursor: pointer;
   transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
+    background-color var(--transition-fast),
+    color var(--transition-fast);
 
   &:hover,
   &:focus {
@@ -151,9 +151,9 @@ app-audio-player.songbook-audio-player {
   border-radius: 999px;
   cursor: pointer;
   transition:
-    background-color 0.15s ease,
-    color 0.15s ease,
-    border-color 0.15s ease;
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
 
   &:hover {
     color: c.$ui-text-muted;
@@ -200,10 +200,10 @@ app-audio-player.songbook-audio-player {
   border-radius: 0.7rem;
   cursor: pointer;
   transition:
-    transform 0.15s ease,
-    border-color 0.15s ease,
-    background-color 0.15s ease,
-    color 0.15s ease;
+    transform var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    color var(--transition-fast);
 
   &:hover {
     transform: translateY(-3px);
@@ -278,8 +278,8 @@ app-audio-player.songbook-audio-player {
   border: 1px solid c.$ui-border-muted;
   border-radius: 0.75rem;
   transition:
-    transform 0.2s ease,
-    border-color 0.2s ease;
+    transform var(--transition-base),
+    border-color var(--transition-base);
 
   &:hover {
     transform: translateY(-3px);
@@ -343,9 +343,9 @@ app-audio-player.songbook-audio-player {
   transform: translateY(12px);
   visibility: hidden;
   transition:
-    opacity 0.22s ease,
-    transform 0.22s ease,
-    visibility 0s linear 0.22s;
+    opacity var(--transition-base),
+    transform var(--transition-base),
+    visibility 0s linear var(--motion-base);
 
   &.open {
     opacity: 1;

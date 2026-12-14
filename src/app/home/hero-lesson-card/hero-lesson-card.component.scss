@@ -167,7 +167,7 @@
 .lesson-card__skeleton,
 .lesson-card__line {
   background: c.$ui-surface-disabled;
-  animation: lesson-skeleton-pulse 1.5s ease-in-out infinite;
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
 }
 
 .lesson-card__line {
@@ -200,17 +200,6 @@
     width: 55%;
     height: 10px;
     margin: 0;
-  }
-}
-
-@keyframes lesson-skeleton-pulse {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.5;
   }
 }
 

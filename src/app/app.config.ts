@@ -5,14 +5,15 @@ import {
   withNoIncrementalHydration,
 } from '@angular/platform-browser';
 import { provideHttpClient, withFetch, withInterceptorsFromDi } from '@angular/common/http';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withViewTransitions } from '@angular/router';
 
 import { AppTitleService } from './app-title.service';
 import { appRoutes } from './app-routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideRouter(appRoutes),
+    // Cross-fades route changes via the View Transitions API (no-op where unsupported/SSR).
+    provideRouter(appRoutes, withViewTransitions({ skipInitialTransition: true })),
     provideHttpClient(withFetch(), withInterceptorsFromDi()),
     provideZoneChangeDetection(),
     AppTitleService,

@@ -35,8 +35,8 @@
   border: 0;
   border-bottom: 2px solid c.$ui-border-light;
   transition:
-    color 0.15s ease,
-    border-color 0.15s ease;
+    color var(--transition-fast),
+    border-color var(--transition-fast);
 
   &:hover {
     color: c.$ui-brand-primary-invert;
@@ -70,8 +70,8 @@
   background: transparent;
   border: 0;
   transition:
-    color 0.15s ease,
-    background-color 0.15s ease;
+    color var(--transition-fast),
+    background-color var(--transition-fast);
 
   &:hover:not(:disabled) {
     color: c.$ui-brand-primary-invert;
