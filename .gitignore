@@ -43,6 +43,9 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 
+# Generated i18n source extraction (messages.en.xlf is the checked-in translation file)
+/src/locale/messages.xlf
+
 # Generated blog content
 /src/assets/blog/generated/
 /public/blog/

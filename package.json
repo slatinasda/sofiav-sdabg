@@ -4,7 +4,8 @@
   "scripts": {
     "ng": "ng",
     "start": "npm run prebuild:blog && npm run og:images:missing && ng serve --host 0.0.0.0",
-    "build": "npm run trim-moment-locales && npm run prebuild:blog && npm run og:images && ng build --configuration production",
+    "build": "npm run trim-moment-locales && npm run prebuild:blog && npm run og:images && ng build --configuration production && npm run postbuild:i18n",
+    "postbuild:i18n": "node scripts/postbuild-i18n.mjs",
     "watch": "npm run prebuild:blog && ng build --watch --configuration development",
     "test": "ng test",
     "test:ci": "ng test --watch=false",
@@ -13,6 +14,7 @@
     "og:images": "node scripts/generate-og-images.mjs",
     "og:images:missing": "node scripts/generate-og-images.mjs --if-missing",
     "prettify": "prettier --write 'src/**/*.{ts,js,json,html,css,scss}' --ignore-path .prettierignore",
+    "extract-i18n": "ng extract-i18n",
     "prepare": "husky"
   },
   "private": true,

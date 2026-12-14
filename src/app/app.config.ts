@@ -1,4 +1,10 @@
-import { ApplicationConfig, LOCALE_ID, provideZoneChangeDetection } from '@angular/core';
+import {
+  ApplicationConfig,
+  LOCALE_ID,
+  inject,
+  provideAppInitializer,
+  provideZoneChangeDetection,
+} from '@angular/core';
 import {
   provideClientHydration,
   withEventReplay,
@@ -9,6 +15,8 @@ import { provideRouter, withViewTransitions } from '@angular/router';
 
 import { AppTitleService } from './app-title.service';
 import { appRoutes } from './app-routes';
+import { DEFAULT_LOCALE, getRuntimeLocale, isAppLocale } from './i18n/locale';
+import { setMomentLocale } from './i18n/moment-locale';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -17,7 +25,12 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withFetch(), withInterceptorsFromDi()),
     provideZoneChangeDetection(),
     AppTitleService,
-    { provide: LOCALE_ID, useValue: 'bg' },
+    // Localized builds set $localize.locale per locale; dev/test fall back to the BG source locale.
+    { provide: LOCALE_ID, useFactory: getRuntimeLocale },
+    provideAppInitializer(() => {
+      const locale = inject(LOCALE_ID);
+      setMomentLocale(isAppLocale(locale) ? locale : DEFAULT_LOCALE);
+    }),
     provideClientHydration(withEventReplay(), withNoIncrementalHydration()),
   ],
 };

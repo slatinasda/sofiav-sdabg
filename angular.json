@@ -18,7 +18,16 @@
       "sourceRoot": "src",
       "prefix": "app",
       "i18n": {
-        "sourceLocale": "bg"
+        "sourceLocale": {
+          "code": "bg",
+          "subPath": ""
+        },
+        "locales": {
+          "en": {
+            "translation": "src/locale/messages.en.xlf",
+            "subPath": "en"
+          }
+        }
       },
       "architect": {
         "build": {
@@ -77,6 +86,9 @@
                 }
               ],
               "outputHashing": "all",
+              "localize": true,
+              "i18nMissingTranslation": "error",
+              "i18nDuplicateTranslation": "error",
               "optimization": {
                 "scripts": true,
                 "fonts": true,
@@ -87,6 +99,13 @@
               }
             },
             "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            },
+            "en": {
+              "localize": ["en"],
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true,
@@ -103,9 +122,19 @@
             },
             "development": {
               "buildTarget": "sofiav-sdabg:build:development"
+            },
+            "en": {
+              "buildTarget": "sofiav-sdabg:build:en"
             }
           },
           "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular/build:extract-i18n",
+          "options": {
+            "format": "xlf2",
+            "outputPath": "src/locale"
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test"

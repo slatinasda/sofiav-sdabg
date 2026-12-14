@@ -35,6 +35,9 @@ RewriteRule ^ - [L]
 # and genuine 404s. index.csr.html is a bare <app-root></app-root> shell
 # with no baked-in content, so Angular's router can safely take over
 # without a hydration mismatch.
+# English URLs must fall back to the English shell so client-rendered pages
+# and 404s boot with the right locale.
+RewriteRule ^en(/.*)?$ /en/index.csr.html [L]
 RewriteRule ^ /index.csr.html
 
 # Disable directory index browsing
@@ -63,6 +66,12 @@ Header set X-Frame-Options "SAMEORIGIN"
 # http://sofia-v.sdabg.net/sabbath-school -> Should serve index.csr.html and boot client-side, fetching from the API
 # http://sofia-v.sdabg.net/video-archive -> Should serve index.csr.html and boot client-side, fetching the YouTube feed
 # http://sofia-v.sdabg.net/does-not-exist -> Should serve index.csr.html and render the Angular 404 page
+# http://sofia-v.sdabg.net/en -> Should serve the prerendered English home page
+# http://sofia-v.sdabg.net/en/beliefs/god -> Should serve the prerendered English static page
+# http://sofia-v.sdabg.net/en/blog -> Should serve the prerendered English blog list page
+# http://sofia-v.sdabg.net/en/sabbath-school -> Should serve /en/index.csr.html and boot in English
+# http://sofia-v.sdabg.net/en/video-archive -> Should serve /en/index.csr.html and boot in English
+# http://sofia-v.sdabg.net/en/does-not-exist -> Should serve /en/index.csr.html and render the English 404 page
 
 # Sample configs
 # https://angular.io/guide/deployment#server-configuration
