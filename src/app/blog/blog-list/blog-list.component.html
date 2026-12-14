@@ -9,12 +9,13 @@
       </div>
     </div>
 
-    <div class="blog-search-bar d-flex align-items-center mb-5">
-      <i class="fa fa-search text-muted ms-3 me-2"></i>
+    <div class="blog-search mb-3">
+      <i class="fa fa-search blog-search-icon" aria-hidden="true"></i>
       <input
         type="search"
-        class="blog-search-input flex-grow-1"
-        placeholder="Търсене по заглавие или съдържание..."
+        class="blog-search-input"
+        [placeholder]="fullTextSearch ? 'Заглавие и текст…' : 'По заглавие…'"
+        aria-label="Търсене в блога"
         [(ngModel)]="searchQuery"
         (ngModelChange)="onSearchChange()"
       />
@@ -29,69 +30,80 @@
       </button>
       <button
         type="button"
-        class="blog-filter-pill"
-        [class.blog-filter-pill-active]="filter.type === 'category'"
-        (click)="openCategoriesModal()"
+        class="blog-search-mode"
+        [class.blog-search-mode-active]="fullTextSearch"
+        [attr.aria-pressed]="fullTextSearch"
+        title="Търси и в пълния текст на статиите"
+        (click)="onFullTextSearchToggle(!fullTextSearch)"
       >
-        {{ filter.type === 'category' ? filter.value : 'Категории' }}
-      </button>
-      <button
-        type="button"
-        class="blog-search-settings-btn"
-        (click)="openSearchSettingsModal()"
-        aria-label="Настройки"
-      >
-        <i class="fa fa-cog"></i>
+        <i
+          class="fa fa-fw"
+          [class.fa-file-lines]="!fullTextIndexLoading && !fullTextSearch"
+          [class.fa-check]="!fullTextIndexLoading && fullTextSearch"
+          [class.fa-spinner]="fullTextIndexLoading"
+          [class.fa-spin]="fullTextIndexLoading"
+          aria-hidden="true"
+        ></i>
+        И в текста
       </button>
     </div>
 
-    <app-modal
-      [open]="categoriesModalOpen"
-      title="Категории"
-      (openChange)="onCategoriesModalOpenChange($event)"
-    >
-      <a
-        *ngIf="filter.type === 'category'"
-        routerLink="/blog"
-        (click)="closeCategoriesModal()"
-        class="text-primary fw-bold text-decoration-none d-inline-block mb-3"
+    <nav class="blog-chips-wrap mb-5" aria-label="Категории">
+      <div
+        class="blog-chips"
+        id="blog-categories"
+        [class.blog-chips-expanded]="categoriesExpanded"
+        appCategoryChipsFit
+        [categories]="categories"
+        [activeCategory]="activeCategory"
+        [measureContainer]="chipsMeasure"
+        (visibleCategoriesChange)="visibleCategories = $event"
       >
-        <i class="fa fa-times me-1"></i> Изчисти филтъра
-      </a>
-      <div>
         <a
-          *ngFor="let category of categories"
-          [routerLink]="['/blog/category', category]"
-          (click)="closeCategoriesModal()"
-          class="blog-category-pill me-2 mb-2"
-          [class.blog-category-pill-active]="
-            filter.type === 'category' && filter.value === category
-          "
-          >{{ category }}</a
+          routerLink="/blog"
+          class="blog-chip"
+          [class.blog-chip-active]="filter.type === 'none'"
+          [attr.aria-current]="filter.type === 'none' ? 'page' : null"
+          >Всички</a
         >
+        <a
+          *ngFor="let category of shownCategories"
+          [routerLink]="['/blog/category', category]"
+          class="blog-chip"
+          [class.blog-chip-active]="activeCategory === category"
+          [attr.aria-current]="activeCategory === category ? 'page' : null"
+          >{{ category
+          }}<span *ngIf="categoriesExpanded" class="blog-chip-count">{{
+            categoryCounts[category]
+          }}</span></a
+        >
+        <button
+          *ngIf="categoriesExpanded || hiddenCategoryCount > 0"
+          type="button"
+          class="blog-chip blog-chip-more"
+          [attr.aria-expanded]="categoriesExpanded"
+          aria-controls="blog-categories"
+          (click)="toggleCategories()"
+        >
+          {{ categoriesExpanded ? 'По-малко' : '+' + hiddenCategoryCount + ' още' }}
+          <i
+            class="fa blog-chip-more-icon"
+            [class.fa-chevron-down]="!categoriesExpanded"
+            [class.fa-chevron-up]="categoriesExpanded"
+            aria-hidden="true"
+          ></i>
+        </button>
       </div>
-    </app-modal>
 
-    <app-modal
-      [open]="searchSettingsModalOpen"
-      title="Настройки"
-      (openChange)="onSearchSettingsModalOpenChange($event)"
-    >
-      <div class="form-check form-switch mb-0">
-        <input
-          class="form-check-input"
-          type="checkbox"
-          role="switch"
-          id="fullTextSearchSwitch"
-          [checked]="fullTextSearch"
-          (change)="onFullTextSearchToggle($any($event.target).checked)"
-        />
-        <label class="form-check-label" for="fullTextSearchSwitch"> Детайлно търсене </label>
+      <!-- Invisible twin of the row above, used only to measure pill widths. -->
+      <div class="blog-chips blog-chips-measure" #chipsMeasure aria-hidden="true">
+        <span class="blog-chip">Всички</span>
+        <span *ngFor="let category of categories" class="blog-chip">{{ category }}</span>
+        <span class="blog-chip blog-chip-more"
+          >+{{ categories.length }} още <i class="fa fa-chevron-down blog-chip-more-icon"></i
+        ></span>
       </div>
-      <div *ngIf="fullTextIndexLoading" class="small text-muted mt-2">
-        <span class="spinner-border spinner-border-sm me-1"></span> Зарежда се...
-      </div>
-    </app-modal>
+    </nav>
 
     <div *ngIf="!posts.length" class="blog-empty-state text-center">
       <div class="blog-empty-state-icon">

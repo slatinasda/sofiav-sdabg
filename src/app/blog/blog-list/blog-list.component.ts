@@ -1,21 +1,22 @@
 import {
+  ChangeDetectorRef,
   Component,
-  Inject,
-  OnDestroy,
+  DestroyRef,
   OnInit,
   PLATFORM_ID,
-  ChangeDetectorRef,
+  inject,
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, ParamMap, Router, RouterModule } from '@angular/router';
-import { Subject, Subscription } from 'rxjs';
+import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { BlogApiService } from '../blog-api.service';
 import { OG_IMAGES, SeoService } from '../../shared/services/seo.service';
 import { BlogPostSummary } from '../interfaces/blog-post.interface';
 import { BlogPostCardComponent } from '../blog-post-card/blog-post-card.component';
-import { ModalComponent } from '../../shared/components/modal/modal.component';
+import { CategoryChipsFitDirective } from './category-chips-fit.directive';
 
 type BlogListFilter = { type: 'none' } | { type: 'category'; value: string };
 
@@ -24,43 +25,44 @@ const FULL_TEXT_SEARCH_KEY = 'blog-full-text-search';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterModule, FormsModule, BlogPostCardComponent, ModalComponent],
+  imports: [
+    CommonModule,
+    RouterModule,
+    FormsModule,
+    BlogPostCardComponent,
+    CategoryChipsFitDirective,
+  ],
   selector: 'app-blog-list',
   templateUrl: './blog-list.component.html',
   styleUrls: ['./blog-list.component.scss'],
 })
-export class BlogListComponent implements OnInit, OnDestroy {
+export class BlogListComponent implements OnInit {
   posts: BlogPostSummary[] = [];
   page = 1;
   totalPages = 1;
   filter: BlogListFilter = { type: 'none' };
   categories: string[] = [];
+  // Subset of `categories` that fits on one line next to "Всички" and the "+N още" pill.
+  visibleCategories: string[] = [];
 
   searchQuery = '';
-  categoriesModalOpen = false;
-  searchSettingsModalOpen = false;
+  categoriesExpanded = false;
+  categoryCounts: Record<string, number> = {};
 
   fullTextSearch = false;
   fullTextIndexLoading = false;
 
   private fullTextIndex: Map<string, string> | null = null;
-  private readonly isBrowser: boolean;
+  private readonly api = inject(BlogApiService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly seo = inject(SeoService);
+  private readonly cdr = inject(ChangeDetectorRef);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private routeFilteredPosts: BlogPostSummary[] = [];
   private pageParam = 1;
-  private routeSub!: Subscription;
   private readonly searchInput$ = new Subject<string>();
-  private searchInputSub!: Subscription;
-
-  constructor(
-    private api: BlogApiService,
-    private route: ActivatedRoute,
-    private router: Router,
-    private seo: SeoService,
-    private cdr: ChangeDetectorRef,
-    @Inject(PLATFORM_ID) platformId: object,
-  ) {
-    this.isBrowser = isPlatformBrowser(platformId);
-  }
 
   ngOnInit(): void {
     if (this.isBrowser) {
@@ -68,18 +70,19 @@ export class BlogListComponent implements OnInit, OnDestroy {
     }
 
     this.loadFullTextPreference();
-    this.categories = this.api.getCategories();
+    this.loadCategories();
 
-    this.searchInputSub = this.searchInput$
-      .pipe(debounceTime(SEARCH_DEBOUNCE_MS), distinctUntilChanged())
-      .subscribe(() => this.applyDisplay());
+    this.searchInput$
+      .pipe(
+        debounceTime(SEARCH_DEBOUNCE_MS),
+        distinctUntilChanged(),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe(() => void this.applyDisplay());
 
-    this.routeSub = this.route.paramMap.subscribe((params) => this.handleRouteParams(params));
-  }
-
-  ngOnDestroy(): void {
-    this.routeSub?.unsubscribe();
-    this.searchInputSub?.unsubscribe();
+    this.route.paramMap
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((params) => this.handleRouteParams(params));
   }
 
   onSearchChange(): void {
@@ -87,43 +90,49 @@ export class BlogListComponent implements OnInit, OnDestroy {
   }
 
   clearSearch(): void {
+    if (!this.searchQuery) {
+      return;
+    }
+
     this.searchQuery = '';
-    this.applyDisplay();
+    void this.applyDisplay();
   }
 
   clearAllFilters(): void {
     this.searchQuery = '';
-    if (this.filter.type === 'none') {
-      this.applyDisplay();
-    } else {
-      this.router.navigate(['/blog']);
+    if (this.filter.type === 'category') {
+      void this.router.navigate(['/blog']);
+      return;
     }
+
+    void this.applyDisplay();
   }
 
-  openCategoriesModal(): void {
-    this.categoriesModalOpen = true;
+  toggleCategories(): void {
+    this.categoriesExpanded = !this.categoriesExpanded;
   }
 
-  closeCategoriesModal(): void {
-    this.categoriesModalOpen = false;
+  // Expanded shows every category (wrapping); collapsed shows only what fits on one line.
+  get shownCategories(): string[] {
+    return this.categoriesExpanded ? this.categories : this.visibleCategories;
   }
 
-  onCategoriesModalOpenChange(open: boolean): void {
-    this.categoriesModalOpen = open;
+  get hiddenCategoryCount(): number {
+    return this.categories.length - this.visibleCategories.length;
   }
 
-  openSearchSettingsModal(): void {
-    this.searchSettingsModalOpen = true;
-  }
-
-  onSearchSettingsModalOpenChange(open: boolean): void {
-    this.searchSettingsModalOpen = open;
+  get activeCategory(): string | null {
+    return this.filter.type === 'category' ? this.filter.value : null;
   }
 
   onFullTextSearchToggle(enabled: boolean): void {
+    if (this.fullTextSearch === enabled) {
+      return;
+    }
+
     this.fullTextSearch = enabled;
     this.saveFullTextPreference();
-    this.applyDisplay();
+    void this.applyDisplay();
   }
 
   // Category is already shown on the filter pill, so the page <title>/meta description
@@ -145,9 +154,11 @@ export class BlogListComponent implements OnInit, OnDestroy {
   }
 
   get showFeatured(): boolean {
-    return (
-      this.filter.type === 'none' && this.page === 1 && !this.isSearching && this.posts.length > 0
-    );
+    if (this.filter.type !== 'none' || this.page !== 1 || this.isSearching) {
+      return false;
+    }
+
+    return this.posts.length > 0;
   }
 
   get featuredPost(): BlogPostSummary | undefined {
@@ -182,8 +193,12 @@ export class BlogListComponent implements OnInit, OnDestroy {
 
     this.fullTextIndexLoading = true;
     this.cdr.markForCheck();
-    this.fullTextIndex = await this.api.getFullTextIndex();
-    this.fullTextIndexLoading = false;
+    try {
+      this.fullTextIndex = await this.api.getFullTextIndex();
+    } finally {
+      this.fullTextIndexLoading = false;
+      this.cdr.markForCheck();
+    }
   }
 
   private showSinglePage(searched: BlogPostSummary[]): void {
@@ -202,20 +217,39 @@ export class BlogListComponent implements OnInit, OnDestroy {
   }
 
   private handleRouteParams(params: ParamMap): void {
-    const category = params.get('category');
     this.pageParam = Number(params.get('page')) || 1;
-
-    if (category) {
-      this.filter = { type: 'category', value: category };
-      this.routeFilteredPosts = this.api.getPostsByCategory(category);
-    } else {
-      this.filter = { type: 'none' };
-      this.routeFilteredPosts = this.api.getPosts();
-    }
+    this.applyFilter(params.get('category'));
 
     this.searchQuery = '';
-    this.applyDisplay();
+    this.categoriesExpanded = false;
+    void this.applyDisplay();
     this.updateSeo();
+  }
+
+  private applyFilter(category: string | null): void {
+    if (!category) {
+      this.filter = { type: 'none' };
+      this.routeFilteredPosts = this.api.getPosts();
+      return;
+    }
+
+    this.filter = { type: 'category', value: category };
+    this.routeFilteredPosts = this.api.getPostsByCategory(category);
+  }
+
+  private loadCategories(): void {
+    const categoryCounts: Record<string, number> = {};
+    for (const post of this.api.getPosts()) {
+      categoryCounts[post.category] = (categoryCounts[post.category] ?? 0) + 1;
+    }
+    this.categoryCounts = categoryCounts;
+
+    // Most-used first so the few pills that fit on one line are the most useful ones.
+    // Array.sort is stable: ties keep the service's order (newest post first).
+    this.categories = [...this.api.getCategories()].sort(
+      (a, b) => (categoryCounts[b] ?? 0) - (categoryCounts[a] ?? 0),
+    );
+    this.visibleCategories = this.categories;
   }
 
   private loadFullTextPreference(): void {
@@ -233,7 +267,10 @@ export class BlogListComponent implements OnInit, OnDestroy {
   }
 
   private get path(): string {
-    if (this.filter.type === 'category') return `blog/category/${this.filter.value}`;
+    if (this.filter.type === 'category') {
+      return `blog/category/${this.filter.value}`;
+    }
+
     return this.page > 1 ? `blog/page/${this.page}` : 'blog';
   }
 
