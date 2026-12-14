@@ -148,6 +148,44 @@ function verifyCanonical(file, html, locale, routePath) {
   return false;
 }
 
+function verifyOgFileExists(file, ogPath) {
+  const ogFile = path.join(browserDir, ogPath.replace(/^\/+/, ''));
+  if (!fs.existsSync(ogFile)) {
+    fail(file, `og:image file is missing: ${ogPath}`);
+  }
+}
+
+function verifyExpectedOgImage(file, html, expectedUrl, expectedPath) {
+  if (getMeta(html, 'property', 'og:image') !== expectedUrl) {
+    fail(file, `expected fallback og:image ${expectedUrl}`);
+    return;
+  }
+  verifyOgFileExists(file, expectedPath);
+}
+
+function verifyOgImage(file, html, locale) {
+  const ogImage = getMeta(html, 'property', 'og:image');
+  if (!ogImage?.startsWith(SITE_URL)) {
+    fail(file, 'missing absolute og:image');
+    return;
+  }
+
+  let ogPath;
+  try {
+    ogPath = new URL(ogImage).pathname;
+  } catch {
+    fail(file, `invalid og:image URL: ${ogImage}`);
+    return;
+  }
+
+  const isGeneratedOg = ogPath.startsWith('/seo/og-');
+  const isEnglishVariant = ogPath.startsWith('/seo/og-en-');
+  if (isGeneratedOg && isEnglishVariant !== (locale === 'en')) {
+    fail(file, `og:image is not localized for ${locale}: ${ogPath}`);
+  }
+  verifyOgFileExists(file, ogPath);
+}
+
 function verifyPrerenderedPage(file) {
   const html = fs.readFileSync(file, 'utf8');
   if (/<meta http-equiv="refresh"/i.test(html)) {
@@ -193,9 +231,7 @@ function verifyPrerenderedPage(file) {
   if (!getMeta(html, 'property', 'og:image:alt')) {
     fail(file, 'missing og:image:alt');
   }
-  if (!getMeta(html, 'property', 'og:image')?.startsWith(SITE_URL)) {
-    fail(file, 'missing absolute og:image');
-  }
+  verifyOgImage(file, html, locale);
 
   const isFallbackEnPage = verifyCanonical(file, html, locale, routePath);
 
@@ -282,6 +318,8 @@ function verifyCsrShell(file, locale) {
   if (getMeta(html, 'property', 'og:site_name') !== church.shortName) {
     fail(file, `expected fallback og:site_name ${church.shortName}`);
   }
+  const expectedOgPath = `/seo/${locale === 'en' ? 'og-en-default' : 'og-default'}.jpg`;
+  verifyExpectedOgImage(file, html, `${SITE_URL}${expectedOgPath}`, expectedOgPath);
   if (getLinks(html, 'canonical').length) {
     fail(file, 'CSR shell should not contain a route-specific canonical link');
   }

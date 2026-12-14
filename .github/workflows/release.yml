@@ -31,7 +31,11 @@ jobs:
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 
+      - run: npm run verify:i18n
+
       - run: npm run build
+
+      - run: npm run smoke:seo
 
       - name: Zip build output
         run: |

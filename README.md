@@ -35,7 +35,11 @@ builds empty.
 npm start
 ```
 
-Open `http://localhost:4200/`. App auto-reloads when source files change.
+Open `http://localhost:4200/` for Bulgarian and `http://localhost:4200/en/` for English. Open pages auto-reload when the localized production watch build finishes.
+
+`npm start` serves both locales, so the language switcher works locally. For a faster single-locale Angular dev server, use `npm run dev:ng` (`/` for BG) or `npx ng serve --configuration en` (`/` for EN).
+
+To serve an existing `dist/` build without rebuilding or watching, run `npm run preview`.
 
 ## Production build
 
