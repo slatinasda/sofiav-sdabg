@@ -11,12 +11,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
-import {
-  CHURCH_CITY,
-  CHURCH_DISTRICT,
-  CHURCH_FAMILY_NAME,
-  CHURCH_PLACE_NAME,
-} from './church-info.mjs';
+import { getChurchInfo } from './church-info.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -72,21 +67,26 @@ const icons = {
     </svg>`,
 };
 
+const bgChurch = getChurchInfo('bg');
+const enChurch = getChurchInfo('en');
+
 const cards = [
   {
+    locale: 'bg',
     file: 'og-default',
     photo: 'open-bible.jpg',
     photoPosition: '58% center',
     icon: '',
     kicker: 'Добре дошли',
-    title: CHURCH_PLACE_NAME,
+    title: bgChurch.placeName,
     subtitle: 'Опознайте Исус заедно с нас.',
-    footer: `${CHURCH_CITY} · ${CHURCH_DISTRICT}`,
+    footer: `${bgChurch.city} · ${bgChurch.district}`,
     titleSize: '64px',
     subtitleSize: '30px',
     accent: '#55a79a',
   },
   {
+    locale: 'bg',
     file: 'og-beliefs',
     photo: 'bible-reading.jpg',
     photoPosition: '52% center',
@@ -100,6 +100,7 @@ const cards = [
     accent: '#a3d3cb',
   },
   {
+    locale: 'bg',
     file: 'og-songbook',
     photo: 'acoustic-guitar.jpg',
     photoPosition: '58% center',
@@ -113,6 +114,7 @@ const cards = [
     accent: '#7cbfb4',
   },
   {
+    locale: 'bg',
     file: 'og-sabbath-school',
     photo: 'study-books.jpg',
     photoPosition: '50% center',
@@ -126,6 +128,7 @@ const cards = [
     accent: '#55a79a',
   },
   {
+    locale: 'bg',
     file: 'og-sermons',
     photo: 'worship-hands.jpg',
     photoPosition: '55% center',
@@ -139,6 +142,7 @@ const cards = [
     accent: '#7cbfb4',
   },
   {
+    locale: 'bg',
     file: 'og-blog',
     photo: 'friends-sunset.jpg',
     photoPosition: '50% center',
@@ -147,6 +151,90 @@ const cards = [
     title: 'Блог',
     subtitle: 'Истории за вярата, църковния живот и нашата общност.',
     footer: 'Статии · Свидетелства · Новини',
+    titleSize: '92px',
+    subtitleSize: '27px',
+    accent: '#a3d3cb',
+  },
+  {
+    locale: 'en',
+    file: 'og-en-default',
+    photo: 'open-bible.jpg',
+    photoPosition: '58% center',
+    icon: '',
+    kicker: 'Welcome',
+    title: enChurch.placeName,
+    subtitle: 'Get to know Jesus with us.',
+    footer: 'Sofia · Slatina',
+    titleSize: '64px',
+    subtitleSize: '30px',
+    accent: '#55a79a',
+  },
+  {
+    locale: 'en',
+    file: 'og-en-beliefs',
+    photo: 'bible-reading.jpg',
+    photoPosition: '52% center',
+    icon: icons.bookOpen,
+    kicker: 'Biblical teachings',
+    title: 'Beliefs',
+    subtitle: '28 fundamental teachings in 6 themes: from God and humanity to last-day events.',
+    footer: '28 teachings · 6 themes',
+    titleSize: '92px',
+    subtitleSize: '26px',
+    accent: '#a3d3cb',
+  },
+  {
+    locale: 'en',
+    file: 'og-en-songbook',
+    photo: 'acoustic-guitar.jpg',
+    photoPosition: '58% center',
+    icon: icons.music,
+    kicker: 'Church songbook',
+    title: 'Songs',
+    subtitle: 'Hymns, lyrics, sheet music and audio for worship and personal use.',
+    footer: 'Lyrics · Sheet music · Audio',
+    titleSize: '92px',
+    subtitleSize: '27px',
+    accent: '#7cbfb4',
+  },
+  {
+    locale: 'en',
+    file: 'og-en-sabbath-school',
+    photo: 'study-books.jpg',
+    photoPosition: '50% center',
+    icon: icons.bookMarked,
+    kicker: 'Bible study',
+    title: 'Sabbath School',
+    subtitle: 'Quarterly lessons for group discussions. Study the Bible with us.',
+    footer: 'New lesson every quarter',
+    titleSize: '82px',
+    subtitleSize: '26px',
+    accent: '#55a79a',
+  },
+  {
+    locale: 'en',
+    file: 'og-en-sermons',
+    photo: 'worship-hands.jpg',
+    photoPosition: '55% center',
+    icon: icons.play,
+    kicker: 'Video archive',
+    title: 'Sermons',
+    subtitle: 'Recordings of services and sermons from our church.',
+    footer: 'Watch live and on demand',
+    titleSize: '92px',
+    subtitleSize: '27px',
+    accent: '#7cbfb4',
+  },
+  {
+    locale: 'en',
+    file: 'og-en-blog',
+    photo: 'friends-sunset.jpg',
+    photoPosition: '50% center',
+    icon: icons.newspaper,
+    kicker: 'News and articles',
+    title: 'Blog',
+    subtitle: 'Stories of faith, church life and our community.',
+    footer: 'Articles · Testimonies · News',
     titleSize: '92px',
     subtitleSize: '27px',
     accent: '#a3d3cb',
@@ -161,11 +249,12 @@ const escapeHtml = (value) =>
     .replaceAll('"', '&quot;');
 
 function renderTemplate(template, card) {
+  const church = getChurchInfo(card.locale);
   const values = {
     MARK: fileUrl(markPath),
     PHOTO: fileUrl(path.join(photosDir, card.photo)),
-    BRAND_NAME: escapeHtml(CHURCH_FAMILY_NAME),
-    BRAND_PLACE: escapeHtml(CHURCH_PLACE_NAME),
+    BRAND_NAME: escapeHtml(church.familyName),
+    BRAND_PLACE: escapeHtml(church.placeName),
     FONT_CYRILLIC: fileUrl(path.join(__dirname, 'seo/fonts/open-sans-cyrillic.woff2')),
     FONT_LATIN_EXT: fileUrl(path.join(__dirname, 'seo/fonts/open-sans-latin-ext.woff2')),
     FONT_LATIN: fileUrl(path.join(__dirname, 'seo/fonts/open-sans-latin.woff2')),

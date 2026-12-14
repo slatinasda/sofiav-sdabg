@@ -13,7 +13,7 @@ import { ActivatedRoute, ParamMap, Router, RouterModule } from '@angular/router'
 import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { BlogApiService } from '../blog-api.service';
-import { OG_IMAGES, SeoService } from '../../shared/services/seo.service';
+import { getOgImage, SeoService } from '../../shared/services/seo.service';
 import { BlogPostSummary } from '../interfaces/blog-post.interface';
 import { BlogPostCardComponent } from '../blog-post-card/blog-post-card.component';
 import { CategoryChipsFitDirective } from './category-chips-fit.directive';
@@ -284,7 +284,7 @@ export class BlogListComponent implements OnInit {
           : `Публикации по темата „${this.filter.value}“ в блога на църквата в Слатина.`,
       path: this.path,
       type: 'website',
-      image: OG_IMAGES.blog,
+      image: getOgImage('blog'),
       keywords: ['блог', 'църковни новини', 'статии за вярата', 'адвентна църква София'],
     });
     this.seo.setJsonLd(null);

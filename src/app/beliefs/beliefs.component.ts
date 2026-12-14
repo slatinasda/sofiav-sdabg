@@ -1,7 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { OG_IMAGE_ALT, OG_IMAGES, SeoService } from '../shared/services/seo.service';
+import { getOgImage, SeoService } from '../shared/services/seo.service';
 
 interface BeliefCategory {
   path: string;
@@ -41,8 +41,7 @@ export class BeliefsComponent implements OnInit {
       description:
         '28-те основни библейски учения на Адвентистите от седмия ден, подредени в 6 теми: Бог, човекът, спасението, църквата, християнският живот и последните събития.',
       path: 'beliefs',
-      image: OG_IMAGES.beliefs,
-      imageAlt: OG_IMAGE_ALT,
+      image: getOgImage('beliefs'),
       keywords: [
         'адвентни вярвания',
         'библейски учения',

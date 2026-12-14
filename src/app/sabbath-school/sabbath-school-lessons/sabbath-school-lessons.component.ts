@@ -2,7 +2,7 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { SabbathSchoolApiService } from '../sabbath-school-api.service';
-import { OG_IMAGE_ALT, SeoService } from '../../shared/services/seo.service';
+import { SeoService } from '../../shared/services/seo.service';
 import { SABBATH_SCHOOL_OG_IMAGE, SABBATH_SCHOOL_PAGE_META } from '../sabbath-school-seo';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import moment from 'moment';
@@ -94,7 +94,6 @@ export class SabbathSchoolLessonsComponent implements OnInit {
         : SABBATH_SCHOOL_PAGE_META.description,
       path: `sabbath-school/${this.quarter}`,
       image: SABBATH_SCHOOL_OG_IMAGE,
-      imageAlt: OG_IMAGE_ALT,
       keywords: quarterlyTitle
         ? ['съботен урок', 'съботно училище', quarterlyTitle]
         : SABBATH_SCHOOL_PAGE_META.keywords,

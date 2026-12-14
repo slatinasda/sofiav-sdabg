@@ -1,4 +1,4 @@
-import { OG_IMAGE_ALT, OG_IMAGES, PageMeta } from '../shared/services/seo.service';
+import { getOgImage, PageMeta } from '../shared/services/seo.service';
 
 export interface DoctrineSeo {
   slug: string;
@@ -15,8 +15,7 @@ export function doctrinePageMeta(doctrine: DoctrineSeo): PageMeta {
     socialTitle: `${doctrine.title}: библейското учение`,
     description: doctrine.description,
     path: `beliefs/${doctrine.slug}`,
-    image: OG_IMAGES.beliefs,
-    imageAlt: OG_IMAGE_ALT,
+    image: getOgImage('beliefs'),
     keywords: [...doctrine.keywords, ...DOCTRINE_KEYWORDS],
   };
 }

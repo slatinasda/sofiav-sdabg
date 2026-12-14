@@ -1,15 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { NgbCollapse } from '@ng-bootstrap/ng-bootstrap';
 import { RouteProgressComponent } from './shared/components/route-progress/route-progress.component';
 import { CurrentQuarterService } from './sabbath-school/current-quarter.service';
-import {
-  CHURCH_ABBREVIATION,
-  CHURCH_FAMILY_NAME,
-  CHURCH_NAME,
-  CHURCH_PLACE_NAME,
-} from './shared/church-info';
+import { injectChurchInfo } from './shared/church-info';
+import { SeoService } from './shared/services/seo.service';
 import { ThemeSwitcherComponent } from './shared/components/theme-switcher/theme-switcher.component';
 
 @Component({
@@ -28,16 +24,19 @@ import { ThemeSwitcherComponent } from './shared/components/theme-switcher/theme
 export class AppComponent {
   mobileMenuOpen = false;
 
-  readonly churchName = CHURCH_NAME;
-  readonly churchFamilyName = CHURCH_FAMILY_NAME;
-  readonly churchPlaceName = CHURCH_PLACE_NAME;
-  readonly churchAbbreviation = CHURCH_ABBREVIATION;
+  private readonly seo = inject(SeoService);
+  private readonly churchInfo = injectChurchInfo();
+  readonly churchName = this.churchInfo.name;
+  readonly churchFamilyName = this.churchInfo.familyName;
+  readonly churchPlaceName = this.churchInfo.placeName;
+  readonly churchAbbreviation = this.churchInfo.abbreviation;
 
   readonly today = Date.now();
   readonly sabbathSchoolLink: string;
 
   constructor(private quarterService: CurrentQuarterService) {
     this.sabbathSchoolLink = `/sabbath-school/${this.quarterService.yearAndQuarter()}`;
+    this.seo.setSiteJsonLd();
   }
 
   hideMobileMenu() {

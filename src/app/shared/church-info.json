@@ -1,10 +1,22 @@
 {
-  "name": "Църква на Адвентистите от Седмия Ден, София „В“ - Слатина",
-  "shortName": "Църква София „В“ - Слатина",
-  "familyName": "Църква на Адвентистите от Седмия Ден",
-  "placeName": "София „В“ - Слатина",
-  "abbreviation": "ЦАСД София „В“ - Слатина",
-  "description": "Официален сайт на Църквата на Адвентистите от Седмия Ден, София „В“ - Слатина.",
-  "city": "София",
-  "district": "кв. Слатина"
+  "bg": {
+    "name": "Църква на Адвентистите от Седмия Ден, София „В“ - Слатина",
+    "shortName": "Църква София „В“ - Слатина",
+    "familyName": "Църква на Адвентистите от Седмия Ден",
+    "placeName": "София „В“ - Слатина",
+    "abbreviation": "ЦАСД София „В“ - Слатина",
+    "description": "Официален сайт на Църквата на Адвентистите от Седмия Ден, София „В“ - Слатина.",
+    "city": "София",
+    "district": "кв. Слатина"
+  },
+  "en": {
+    "name": "Seventh-day Adventist Church, Sofia V - Slatina",
+    "shortName": "Church Sofia V - Slatina",
+    "familyName": "Seventh-day Adventist Church",
+    "placeName": "Sofia V - Slatina",
+    "abbreviation": "SDA Church Sofia V - Slatina",
+    "description": "Official website of the Seventh-day Adventist Church, Sofia V - Slatina.",
+    "city": "Sofia",
+    "district": "Slatina, Sofia"
+  }
 }

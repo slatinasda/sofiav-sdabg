@@ -10,7 +10,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { catchError, finalize, of } from 'rxjs';
 
-import { OG_IMAGE_ALT, OG_IMAGES, SeoService } from '../shared/services/seo.service';
+import { getOgImage, SeoService } from '../shared/services/seo.service';
 import { VideoCardComponent } from '../shared/components/video-card/video-card.component';
 import { VideoItem, VideoSlot } from '../shared/interfaces/video-item.interface';
 import { VideoFeedService } from '../shared/services/video-feed.service';
@@ -41,8 +41,7 @@ export class VideoArchiveComponent implements OnInit {
       description:
         'Гледайте проповеди и цели богослужения от църквата в София, кв. Слатина. Видео архив с последните събрания.',
       path: 'video-archive',
-      image: OG_IMAGES.sermons,
-      imageAlt: OG_IMAGE_ALT,
+      image: getOgImage('sermons'),
       keywords: ['проповеди', 'видео архив', 'богослужение', 'адвентна църква София'],
     });
     this.loadVideos();

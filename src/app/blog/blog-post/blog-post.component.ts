@@ -13,7 +13,7 @@ import { ActivatedRoute, RouterModule } from '@angular/router';
 import { DomSanitizer, SafeHtml, SafeUrl } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import { BlogApiService } from '../blog-api.service';
-import { DEFAULT_OG_IMAGE, SeoService } from '../../shared/services/seo.service';
+import { getOgImage, SeoService } from '../../shared/services/seo.service';
 import { BlogPost, BlogPostSummary } from '../interfaces/blog-post.interface';
 import { BlogPostCardComponent } from '../blog-post-card/blog-post-card.component';
 import { ReaderSettingsComponent } from '../../shared/components/reader-settings/reader-settings.component';
@@ -106,7 +106,7 @@ export class BlogPostComponent implements OnInit, OnDestroy {
   }
 
   private buildShareLinks(post: BlogPost): ShareLinks {
-    const url = this.seo.absoluteUrl(post.path);
+    const url = this.seo.pageUrl(post.path);
     const encodedUrl = encodeURIComponent(url);
     const encodedTitle = encodeURIComponent(post.title);
 
@@ -130,12 +130,13 @@ export class BlogPostComponent implements OnInit, OnDestroy {
   }
 
   private updateSeo(post: BlogPost): void {
-    const url = this.seo.absoluteUrl(post.path);
+    const url = this.seo.pageUrl(post.path);
+    const image = post.cover ?? getOgImage('default');
     this.seo.setPageMeta({
       title: post.title,
       description: post.description,
       path: post.path,
-      image: post.cover ?? DEFAULT_OG_IMAGE,
+      image,
       imageAlt: post.title,
       type: 'article',
       publishedTime: post.date,
@@ -149,7 +150,7 @@ export class BlogPostComponent implements OnInit, OnDestroy {
       url,
       datePublished: post.date,
       dateModified: post.updated,
-      image: this.seo.absoluteUrl(post.cover ?? DEFAULT_OG_IMAGE),
+      image: this.seo.absoluteUrl(image),
       authorName: post.author,
       section: post.category,
       keywords: [post.category],

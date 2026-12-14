@@ -14,7 +14,7 @@ import { FormsModule } from '@angular/forms';
 import { Subscription, SubscriptionLike } from 'rxjs';
 import { finalize } from 'rxjs/operators';
 
-import { OG_IMAGE_ALT, OG_IMAGES, SeoService } from '../shared/services/seo.service';
+import { getOgImage, SeoService } from '../shared/services/seo.service';
 import { AudioPlayerComponent } from './audio-player/audio-player.component';
 import { LyricsPaneComponent } from './lyrics/lyrics-pane/lyrics-pane.component';
 import { LyricsService } from './lyrics/lyrics.service';
@@ -140,8 +140,7 @@ export class SongbookComponent implements OnInit, OnDestroy {
       description:
         'Адвентна църковна песнарка с текстове, ноти, MIDI файлове и аудио. Търсете по номер и пейте заедно с нас.',
       path: 'songbook',
-      image: OG_IMAGES.songbook,
-      imageAlt: OG_IMAGE_ALT,
+      image: getOgImage('songbook'),
       keywords: ['църковни песни', 'адвентна песнарка', 'химни', 'ноти', 'текстове на песни'],
     });
 

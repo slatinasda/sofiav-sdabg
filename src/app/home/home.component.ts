@@ -1,6 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 
-import { OG_IMAGE_ALT, OG_IMAGES, SeoService } from '../shared/services/seo.service';
+import { getOgImage, SeoService } from '../shared/services/seo.service';
 import { ChurchAgendaService } from './services/church-agenda.service';
 import { ChurchScheduleComponent } from './church-schedule/church-schedule.component';
 import { HomeHeroComponent } from './hero/home-hero.component';
@@ -33,8 +33,7 @@ export class HomeComponent implements OnInit {
       description:
         'В кв. Слатина, София. Всяка събота: съботно училище и богослужение; през седмицата: проповеди, песни и блог. Заповядайте!',
       path: '',
-      image: OG_IMAGES.default,
-      imageAlt: OG_IMAGE_ALT,
+      image: getOgImage('default'),
       keywords: [
         'адвентна църква София',
         'църква Слатина',

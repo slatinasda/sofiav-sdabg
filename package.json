@@ -4,8 +4,9 @@
   "scripts": {
     "ng": "ng",
     "start": "npm run prebuild:blog && npm run og:images:missing && ng serve --host 0.0.0.0",
-    "build": "npm run trim-moment-locales && npm run prebuild:blog && npm run og:images && ng build --configuration production && npm run postbuild:i18n",
+    "build": "npm run trim-moment-locales && npm run prebuild:blog && npm run og:images && ng build --configuration production && npm run postbuild:i18n && npm run verify:seo",
     "postbuild:i18n": "node scripts/postbuild-i18n.mjs",
+    "verify:seo": "node scripts/verify-seo.mjs",
     "watch": "npm run prebuild:blog && ng build --watch --configuration development",
     "test": "ng test",
     "test:ci": "ng test --watch=false",

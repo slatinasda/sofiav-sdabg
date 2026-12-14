@@ -13,11 +13,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { marked, Renderer } from 'marked';
-import { CHURCH_DESCRIPTION, CHURCH_NAME, CHURCH_SHORT_NAME } from './church-info.mjs';
+import { getChurchInfo } from './church-info.mjs';
 
 // Keep the fallback in sync with src/environments/environment.prod.ts.
 const SITE_URL = process.env.SITE_URL || 'https://sofia-v.sdabg.net';
-const DEFAULT_AUTHOR = CHURCH_SHORT_NAME;
+const BG_CHURCH_INFO = getChurchInfo('bg');
+const DEFAULT_AUTHOR = BG_CHURCH_INFO.shortName;
 const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const COVER_MIME_TYPES = {
   '.jpg': 'image/jpeg',
@@ -111,7 +112,9 @@ function copyPostImages(postDir, destDir) {
  * organized as posts/<year>/<month>/<slug>/ - the slug is always the leaf folder name.
  */
 function collectPostDirs(dir) {
-  const entries = fs.readdirSync(dir, { withFileTypes: true }).filter((entry) => entry.isDirectory());
+  const entries = fs
+    .readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory());
   const result = [];
 
   for (const entry of entries) {
@@ -306,7 +309,7 @@ function writeRss(posts) {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
-    <title>Блог | ${CHURCH_SHORT_NAME}</title>
+    <title>Блог | ${BG_CHURCH_INFO.shortName}</title>
     <link>${SITE_URL}/blog</link>
     <description>Последни новини и статии</description>
     <language>bg-bg</language>
@@ -350,9 +353,9 @@ function writeLlmsTxt(posts) {
 
   const postLines = posts.map((p) => `- [${p.title}](${SITE_URL}${p.path}): ${p.description}`);
 
-  const content = `# ${CHURCH_NAME}
+  const content = `# ${BG_CHURCH_INFO.name}
 
-> ${CHURCH_DESCRIPTION}
+> ${BG_CHURCH_INFO.description}
 > Съдържа информация за богослуженията, основните вярвания, съботно училище, видео архив
 > с проповеди, църковна песнарка и блог с новини от живота на общността.
 
@@ -393,4 +396,4 @@ function main() {
   console.log(`[build-blog-content] Wrote ${posts.length} post(s).`);
 }
 
-main()
+main();

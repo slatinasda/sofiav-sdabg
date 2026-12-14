@@ -1,6 +1,6 @@
-import { OG_IMAGE_ALT, OG_IMAGES, PageMeta } from '../shared/services/seo.service';
+import { getOgImage, PageMeta } from '../shared/services/seo.service';
 
-export const SABBATH_SCHOOL_OG_IMAGE = OG_IMAGES.sabbathSchool;
+export const SABBATH_SCHOOL_OG_IMAGE = getOgImage('sabbathSchool');
 
 export const SABBATH_SCHOOL_KEYWORDS = [
   'съботен урок',
@@ -17,6 +17,5 @@ export const SABBATH_SCHOOL_PAGE_META: PageMeta = {
     'Тримесечни уроци за съботно училище и групови дискусии. Изучавайте Библията заедно с нас всяка събота.',
   path: 'sabbath-school',
   image: SABBATH_SCHOOL_OG_IMAGE,
-  imageAlt: OG_IMAGE_ALT,
   keywords: SABBATH_SCHOOL_KEYWORDS,
 };
