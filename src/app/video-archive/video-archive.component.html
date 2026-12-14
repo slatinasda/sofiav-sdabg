@@ -1,7 +1,7 @@
 <div class="container p-md-4 py-lg-5">
   <div class="jumbotron">
-    <h1 class="mb-4">Последни проповеди</h1>
-    <p class="lead">
+    <h1 class="mb-4" i18n="@@videoArchive.title">Последни проповеди</h1>
+    <p class="lead" i18n="@@videoArchive.lead">
       Гледайте видеозаписи от последните ни проповеди и богослужения, споделени в YouTube канала на
       църквата.
     </p>
@@ -13,9 +13,16 @@
         <div class="video-empty-state-icon" aria-hidden="true">
           <i class="fa fa-triangle-exclamation"></i>
         </div>
-        <h3 class="fw-bold mb-2">Възникна грешка</h3>
-        <p class="text-muted">Не успяхме да заредим видеата. Опитайте отново след малко.</p>
-        <button type="button" class="btn btn-primary rounded-pill px-4" (click)="reload()">
+        <h3 class="fw-bold mb-2" i18n="@@videoArchive.error.title">Възникна грешка</h3>
+        <p class="text-muted" i18n="@@videoArchive.error.message">
+          Не успяхме да заредим видеата. Опитайте отново след малко.
+        </p>
+        <button
+          type="button"
+          class="btn btn-primary rounded-pill px-4"
+          (click)="reload()"
+          i18n="@@videoArchive.error.retry"
+        >
           Опитайте отново
         </button>
       </div>
@@ -27,8 +34,10 @@
         <div class="video-empty-state-icon" aria-hidden="true">
           <i class="fa fa-video-slash"></i>
         </div>
-        <h3 class="fw-bold mb-2">Няма налични видеа</h3>
-        <p class="text-muted mb-0">Очаквайте нови записи от богослужения скоро.</p>
+        <h3 class="fw-bold mb-2" i18n="@@videoArchive.empty.title">Няма налични видеа</h3>
+        <p class="text-muted mb-0" i18n="@@videoArchive.empty.message">
+          Очаквайте нови записи от богослужения скоро.
+        </p>
       </div>
 
       <div *ngIf="!hasError() && (isLoading() || videos().length > 0)" class="row g-4">
@@ -50,7 +59,8 @@
           target="_blank"
           rel="noopener noreferrer"
         >
-          Вижте всички записи<i class="fa fa-arrow-right ms-2"></i>
+          <span i18n="@@videoArchive.viewAll">Вижте всички записи</span
+          ><i class="fa fa-arrow-right ms-2"></i>
         </a>
       </div>
     </div>

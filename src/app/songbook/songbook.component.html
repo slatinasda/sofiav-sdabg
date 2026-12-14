@@ -1,7 +1,12 @@
 <div class="container py-3 p-md-4 py-lg-5" [class.has-player]="selectedSong() !== null">
   <div class="jumbotron songbook-hero">
-    <h1 class="mb-0">Църковни песни</h1>
-    <p class="lead">Хвалете Бог чрез популярните адвентни химни, които се пеят в нашата църква.</p>
+    <div class="songbook-hero-heading">
+      <h1 class="mb-0" i18n="@@songbook.title">Църковни песни</h1>
+      <app-bulgarian-only-badge />
+    </div>
+    <p class="lead" i18n="@@songbook.lead">
+      Хвалете Бог чрез популярните адвентни химни, които се пеят в нашата църква.
+    </p>
   </div>
 
   <section class="songbook-index">
@@ -11,7 +16,9 @@
         type="search"
         class="songbook-search-input"
         placeholder="Номер на песен (напр. 124)"
+        i18n-placeholder="@@songbook.search.placeholder"
         aria-label="Търсене на песен"
+        i18n-aria-label="@@songbook.search.label"
         [ngModel]="searchQuery()"
         (ngModelChange)="searchQuery.set($event)"
         (keyup.enter)="onSearchSubmit()"
@@ -22,7 +29,9 @@
         class="songbook-search-clear"
         (click)="clearSearch()"
         aria-label="Изчисти търсенето"
+        i18n-aria-label="@@songbook.search.clearLabel"
         title="Изчисти търсенето"
+        i18n-title="@@songbook.search.clearTitle"
       >
         <i class="fa fa-times"></i>
       </button>
@@ -33,6 +42,7 @@
       *ngIf="!searchActive()"
       role="group"
       aria-label="Диапазони с песни"
+      i18n-aria-label="@@songbook.ranges.label"
     >
       <button
         *ngFor="let pill of chapterPills"
@@ -47,7 +57,7 @@
     </div>
 
     <div class="songbook-status" role="status" [class.visually-hidden]="!searchActive()">
-      <span
+      <span i18n="@@songbook.searchResults"
         >Резултати за „{{ searchQuery().trim() }}“ · {{ visibleSongs().length }} намерени
         песни</span
       >
@@ -60,9 +70,9 @@
         class="songbook-tile"
         [class.playing]="selectedSong() === song"
         [attr.aria-current]="selectedSong() === song ? 'true' : null"
-        [attr.aria-label]="'Пусни песен ' + song"
+        [attr.aria-label]="playSongLabel(song)"
         (click)="selectSong(song)"
-        [title]="'Пусни песен ' + song"
+        [title]="playSongLabel(song)"
       >
         {{ song }}
       </button>
@@ -72,9 +82,16 @@
       <div class="songbook-empty-icon">
         <i class="fa fa-search"></i>
       </div>
-      <h3 class="fw-bold mb-2">Няма намерени резултати</h3>
-      <p class="text-muted" *ngIf="songs.length">Песните са номерирани от {{ songRangeLabel }}.</p>
-      <button type="button" class="btn btn-primary rounded-pill" (click)="clearSearch()">
+      <h3 class="fw-bold mb-2" i18n="@@songbook.empty.title">Няма намерени резултати</h3>
+      <p class="text-muted" *ngIf="songs.length" i18n="@@songbook.empty.range">
+        Песните са номерирани от {{ songRangeLabel }}.
+      </p>
+      <button
+        type="button"
+        class="btn btn-primary rounded-pill"
+        (click)="clearSearch()"
+        i18n="@@songbook.empty.clear"
+      >
         Изчисти търсенето
       </button>
     </div>
@@ -82,8 +99,10 @@
 
   <section class="songbook-downloads">
     <div class="songbook-downloads-panel">
-      <h2 class="songbook-downloads-title">Материали за музиканти</h2>
-      <p class="songbook-downloads-lead">
+      <h2 class="songbook-downloads-title" i18n="@@songbook.downloads.title">
+        Материали за музиканти
+      </h2>
+      <p class="songbook-downloads-lead" i18n="@@songbook.downloads.lead">
         Свалете PDF книгата с ноти, MIDI файловете за аудио обработка в DAW или текстът към песните.
       </p>
 
@@ -95,8 +114,10 @@
             target="_blank"
           >
             <i class="fa fa-file-pdf download-card-icon"></i>
-            <span class="download-card-title">PDF книга с ноти</span>
-            <span class="download-card-desc"
+            <span class="download-card-title" i18n="@@songbook.downloads.pdfTitle"
+              >PDF книга с ноти</span
+            >
+            <span class="download-card-desc" i18n="@@songbook.downloads.pdfDescription"
               >PDF книга, която може да качите на вашия таблет или да принтирате отделно.</span
             >
           </a>
@@ -108,8 +129,10 @@
             target="_blank"
           >
             <i class="fa fa-file-audio download-card-icon"></i>
-            <span class="download-card-title">MIDI файлове</span>
-            <span class="download-card-desc"
+            <span class="download-card-title" i18n="@@songbook.downloads.midiTitle"
+              >MIDI файлове</span
+            >
+            <span class="download-card-desc" i18n="@@songbook.downloads.midiDescription"
               >Използвайте MIDI файловете в DAW като Cubase, FL Studio и други.</span
             >
           </a>
@@ -121,8 +144,10 @@
             target="_blank"
           >
             <i class="fa fa-align-left download-card-icon"></i>
-            <span class="download-card-title">Текст за прожектиране</span>
-            <span class="download-card-desc"
+            <span class="download-card-title" i18n="@@songbook.downloads.textTitle"
+              >Текст за прожектиране</span
+            >
+            <span class="download-card-desc" i18n="@@songbook.downloads.textDescription"
               >Изтеглете текстът към песните във формат PPTX и ODP.</span
             >
           </a>
@@ -132,11 +157,13 @@
       <div class="songbook-downloads-footnote">
         <i class="fa-brands fa-github"></i>
         <span
-          >Всички материали са публично достъпни с отворен код на нашата
+          ><span i18n="@@songbook.downloads.footnotePrefix"
+            >Всички материали са публично достъпни с отворен код на нашата</span
+          >
           <a href="https://github.com/slatinasda/sdabg-church-songbook-sheets" target="_blank"
             >GitHub</a
           >
-          страница.</span
+          <span i18n="@@songbook.downloads.footnoteSuffix">страница.</span></span
         >
       </div>
     </div>

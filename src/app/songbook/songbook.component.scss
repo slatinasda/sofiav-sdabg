@@ -32,6 +32,13 @@ app-audio-player.songbook-audio-player {
   padding: 0 0 1rem;
   text-align: left;
 
+  .songbook-hero-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
   .songbook-eyebrow {
     margin-bottom: 0.6rem;
     color: c.$ui-brand-primary-invert;

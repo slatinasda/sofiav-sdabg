@@ -14,13 +14,20 @@
   <div class="audio-player-title text-truncate" [title]="title">{{ title }}</div>
 
   <div class="audio-player-main">
-    <div class="audio-player-transport" role="group" aria-label="Управление на възпроизвеждането">
+    <div
+      class="audio-player-transport"
+      role="group"
+      aria-label="Управление на възпроизвеждането"
+      i18n-aria-label="@@audioPlayer.transport"
+    >
       <button
         type="button"
         class="btn btn-link player-btn skip-btn"
         (click)="skip(audioEl, -10)"
         title="Назад с 10 секунди"
+        i18n-title="@@audioPlayer.skipBackTitle"
         aria-label="Назад с 10 секунди"
+        i18n-aria-label="@@audioPlayer.skipBackLabel"
       >
         <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
         <span class="skip-seconds" aria-hidden="true">10</span>
@@ -29,8 +36,8 @@
         type="button"
         class="btn btn-primary player-btn player-btn-play"
         (click)="togglePlay(audioEl)"
-        [title]="isPlaying ? 'Пауза' : 'Пусни'"
-        [attr.aria-label]="isPlaying ? 'Пауза' : 'Пусни'"
+        [title]="playPauseLabel"
+        [attr.aria-label]="playPauseLabel"
       >
         <i
           class="fa-solid"
@@ -44,7 +51,9 @@
         class="btn btn-link player-btn skip-btn"
         (click)="skip(audioEl, 10)"
         title="Напред с 10 секунди"
+        i18n-title="@@audioPlayer.skipForwardTitle"
         aria-label="Напред с 10 секунди"
+        i18n-aria-label="@@audioPlayer.skipForwardLabel"
       >
         <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
         <span class="skip-seconds" aria-hidden="true">10</span>
@@ -61,23 +70,31 @@
         step="0.1"
         [value]="currentTime"
         [style.--seek-progress]="seekProgress + '%'"
-        [attr.aria-valuetext]="formatTime(currentTime) + ' от ' + formatTime(duration)"
+        [attr.aria-valuetext]="seekValueText"
         (input)="seek(audioEl, $event)"
         aria-label="Позиция на песента"
+        i18n-aria-label="@@audioPlayer.seekPosition"
       />
       <span class="audio-player-time">{{ formatTime(duration) }}</span>
     </div>
   </div>
 
   <div class="audio-player-extra">
-    <div class="audio-player-speed" role="group" aria-label="Скорост на възпроизвеждане">
+    <div
+      class="audio-player-speed"
+      role="group"
+      aria-label="Скорост на възпроизвеждане"
+      i18n-aria-label="@@audioPlayer.speed"
+    >
       <button
         type="button"
         class="btn btn-link player-btn player-btn-sm"
         [disabled]="playbackRate <= minSpeed"
         (click)="changeSpeed(-speedStep)"
         title="Намали скоростта с 5%"
+        i18n-title="@@audioPlayer.decreaseSpeedTitle"
         aria-label="Намали скоростта"
+        i18n-aria-label="@@audioPlayer.decreaseSpeedLabel"
       >
         <i class="fa-solid fa-minus" aria-hidden="true"></i>
       </button>
@@ -88,7 +105,9 @@
         [disabled]="playbackRate >= maxSpeed"
         (click)="changeSpeed(speedStep)"
         title="Увеличи скоростта с 5%"
+        i18n-title="@@audioPlayer.increaseSpeedTitle"
         aria-label="Увеличи скоростта"
+        i18n-aria-label="@@audioPlayer.increaseSpeedLabel"
       >
         <i class="fa-solid fa-plus" aria-hidden="true"></i>
       </button>
@@ -102,7 +121,9 @@
       [attr.rel]="downloadOpenInNewTab ? 'noopener' : null"
       download
       title="Изтегли текущата песен"
+      i18n-title="@@audioPlayer.downloadTitle"
       aria-label="Изтегли текущата песен"
+      i18n-aria-label="@@audioPlayer.downloadLabel"
     >
       <i class="fa-solid fa-download" aria-hidden="true"></i>
     </a>
@@ -112,7 +133,9 @@
       class="btn btn-link player-btn player-btn-sm"
       (click)="close(audioEl)"
       title="Затвори"
+      i18n-title="@@audioPlayer.closeTitle"
       aria-label="Затвори"
+      i18n-aria-label="@@audioPlayer.closeLabel"
     >
       <i class="fa-solid fa-xmark" aria-hidden="true"></i>
     </button>

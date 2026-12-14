@@ -4,6 +4,7 @@ import {
   OnDestroy,
   ViewChild,
   ElementRef,
+  LOCALE_ID,
   PLATFORM_ID,
   Inject,
   ViewEncapsulation,
@@ -14,7 +15,12 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { SabbathSchoolApiService } from '../sabbath-school-api.service';
 import { SeoService } from '../../shared/services/seo.service';
-import { SABBATH_SCHOOL_OG_IMAGE, SABBATH_SCHOOL_PAGE_META } from '../sabbath-school-seo';
+import {
+  SABBATH_SCHOOL_LESSON_KEYWORD,
+  SABBATH_SCHOOL_OG_IMAGE,
+  SABBATH_SCHOOL_PAGE_META,
+  SABBATH_SCHOOL_SCHOOL_KEYWORD,
+} from '../sabbath-school-seo';
 import { Subscription } from 'rxjs';
 import moment from 'moment';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
@@ -38,8 +44,15 @@ import {
   BibleTranslation,
 } from '../interfaces/quarterly.interface';
 import { wrapBibleSections } from './bible-sections';
+import { resolveAppLocale } from '../../i18n/locale';
+import type { AppLocale } from '../../i18n/locale';
 
-const PREFERRED_BIBLE_TRANSLATION = 'RIBBD';
+const PREFERRED_BIBLE_TRANSLATIONS: Record<AppLocale, string> = {
+  bg: 'RIBBD',
+  en: 'KJV',
+};
+// Lesson audio always targets the first day of the lesson.
+const AUDIO_TARGET_DAY = '01';
 // Keep the previous article visible when switching days until the new one takes longer than this.
 const ARTICLE_SKELETON_DELAY_MS = 200;
 const SKELETON_DAY_COUNT = 7;
@@ -68,6 +81,7 @@ export class SabbathSchoolReadComponent implements OnInit, OnDestroy {
   @ViewChild('readerContent') readerContent!: ElementRef;
 
   readonly readerSettings = inject(ReaderSettingsService);
+  private readonly locale = resolveAppLocale(inject(LOCALE_ID));
 
   loading = false;
   // Sidebar placeholders only show on the first load, never between days.
@@ -192,7 +206,7 @@ export class SabbathSchoolReadComponent implements OnInit, OnDestroy {
   }
 
   get readIndex(): string {
-    return `bg-${this.quarter}-${this.lessonId}-${this.dayParam}`;
+    return this.contentIndex(this.dayParam);
   }
 
   get bibleTranslations(): string[] {
@@ -291,15 +305,19 @@ export class SabbathSchoolReadComponent implements OnInit, OnDestroy {
     const readTitle = read.title?.trim();
 
     this.seo.setPageMeta({
-      title: readTitle ? `${readTitle} - Съботен урок` : SABBATH_SCHOOL_PAGE_META.title,
-      socialTitle: readTitle ? `${readTitle}: съботен урок` : SABBATH_SCHOOL_PAGE_META.socialTitle,
+      title: readTitle
+        ? $localize`:@@sabbathSchool.read.seo.title:${readTitle}:readTitle: - Съботен урок`
+        : SABBATH_SCHOOL_PAGE_META.title,
+      socialTitle: readTitle
+        ? $localize`:@@sabbathSchool.read.seo.socialTitle:${readTitle}:readTitle:: съботен урок`
+        : SABBATH_SCHOOL_PAGE_META.socialTitle,
       description: readTitle
-        ? `Съботен урок: ${readTitle}. Изучавайте Библията заедно с нас.`
+        ? $localize`:@@sabbathSchool.read.seo.description:Съботен урок: ${readTitle}:readTitle:. Изучавайте Библията заедно с нас.`
         : SABBATH_SCHOOL_PAGE_META.description,
       path: `sabbath-school/${this.quarter}/lessons/${this.lessonId}/${this.dayParam}`,
       image: SABBATH_SCHOOL_OG_IMAGE,
       keywords: readTitle
-        ? ['съботен урок', 'съботно училище', readTitle]
+        ? [SABBATH_SCHOOL_LESSON_KEYWORD, SABBATH_SCHOOL_SCHOOL_KEYWORD, readTitle]
         : SABBATH_SCHOOL_PAGE_META.keywords,
     });
   }
@@ -309,9 +327,7 @@ export class SabbathSchoolReadComponent implements OnInit, OnDestroy {
       return;
     }
 
-    // For bg locale, there is 1 audio per lesson. The target day is always 01
-    const targetDay = '01';
-    const audioIndex = `bg-${this.quarter}-${this.lessonId}-${targetDay}`;
+    const audioIndex = this.contentIndex(AUDIO_TARGET_DAY);
     this.api.getAudio(this.quarter).subscribe({
       next: (data: AudioItem[]) => {
         this.audio = data.filter((item: AudioItem) => item.targetIndex === audioIndex);
@@ -359,11 +375,16 @@ export class SabbathSchoolReadComponent implements OnInit, OnDestroy {
       return this.selectedTranslation;
     }
 
-    if (translations.includes(PREFERRED_BIBLE_TRANSLATION)) {
-      return PREFERRED_BIBLE_TRANSLATION;
+    const preferred = PREFERRED_BIBLE_TRANSLATIONS[this.locale];
+    if (translations.includes(preferred)) {
+      return preferred;
     }
 
     return translations[0] || '';
+  }
+
+  private contentIndex(day: string): string {
+    return `${this.locale}-${this.quarter}-${this.lessonId}-${day}`;
   }
 
   private renderBibleVerse(): void {

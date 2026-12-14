@@ -39,7 +39,7 @@
     </div>
 
     <!-- All Quarterlies (no groups) -->
-    <div *ngIf="!loading && !groupedQuarterlies.length && quarterlies.length" class="row">
+    <div *ngIf="!loading && !hasQuarterlyGroups && quarterlies.length" class="row">
       <div *ngFor="let quarterly of quarterlies" class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
         <a class="d-block cursor-pointer" (click)="navigateToQuarterly(quarterly.id)">
           <div
@@ -52,8 +52,10 @@
       </div>
     </div>
 
-    <div *ngIf="!loading && !quarterlies.length" class="text-center py-5">
-      <p class="text-muted">Няма налични уроци в момента.</p>
+    <div *ngIf="showEmptyState" class="text-center py-5">
+      <p class="text-muted" i18n="@@sabbathSchool.quarterlies.empty">
+        Няма налични уроци в момента.
+      </p>
     </div>
   </div>
 </div>

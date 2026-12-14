@@ -7,6 +7,7 @@
       <img
         [src]="video.thumbnail"
         [alt]="video.title"
+        lang="bg"
         loading="lazy"
         class="yt-card__thumb-img"
         [class.yt-card__thumb-img--loaded]="isThumbLoaded()"
@@ -19,22 +20,30 @@
         <img
           [src]="video.channelAvatar"
           [alt]="video.channelTitle"
+          lang="bg"
           loading="lazy"
           (error)="onChannelAvatarError($event)"
         />
       </a>
 
       <div class="yt-card__meta">
-        <h3 class="yt-card__title">
+        <app-bulgarian-only-badge class="yt-card__lang-badge" />
+        <h3 class="yt-card__title" lang="bg">
           <a [href]="video.link" target="_blank" rel="noopener">{{ video.title }}</a>
         </h3>
-        <a class="yt-card__channel" [href]="video.channelLink" target="_blank" rel="noopener">
+        <a
+          class="yt-card__channel"
+          [href]="video.channelLink"
+          target="_blank"
+          rel="noopener"
+          lang="bg"
+        >
           {{ video.channelTitle }}
         </a>
         <div class="yt-card__date" [title]="video.published | date: 'longDate'">
           {{ video.published | relativeTime }}
         </div>
-        <p class="yt-card__description">{{ video.description }}</p>
+        <p class="yt-card__description" lang="bg">{{ video.description }}</p>
       </div>
     </div>
   </div>

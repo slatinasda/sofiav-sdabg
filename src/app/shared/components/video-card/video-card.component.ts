@@ -3,12 +3,13 @@ import { ChangeDetectionStrategy, Component, computed, input, signal } from '@an
 
 import { VideoSlot } from '../../interfaces/video-item.interface';
 import { RelativeTimePipe } from '../../pipes/relative-time.pipe';
+import { BulgarianOnlyBadgeComponent } from '../bulgarian-only-badge/bulgarian-only-badge.component';
 
 const FALLBACK_AVATAR_SRC = 'assets/img/logos/logo-sda-circle--green.svg';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RelativeTimePipe],
+  imports: [CommonModule, RelativeTimePipe, BulgarianOnlyBadgeComponent],
   selector: 'app-video-card',
   templateUrl: './video-card.component.html',
   styleUrls: ['./video-card.component.scss'],

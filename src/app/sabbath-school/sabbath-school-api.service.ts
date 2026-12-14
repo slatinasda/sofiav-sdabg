@@ -1,6 +1,8 @@
-import { Injectable } from '@angular/core';
+import { Injectable, LOCALE_ID, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { resolveAppLocale } from '../i18n/locale';
+import type { AppLocale } from '../i18n/locale';
 import {
   Quarterly,
   QuarterlyDetail,
@@ -10,14 +12,18 @@ import {
   PublishingInfo,
 } from './interfaces/quarterly.interface';
 
+const API_HOST = 'https://sabbath-school.adventech.io/api/v2';
+const PUBLISHING_COUNTRY: Record<AppLocale, string> = {
+  bg: 'bg',
+  en: 'us',
+};
+
 @Injectable({
   providedIn: 'root',
 })
 export class SabbathSchoolApiService {
-  private readonly API_HOST = 'https://sabbath-school.adventech.io/api/v2';
-  private readonly lang = 'bg';
-
-  constructor(private http: HttpClient) {}
+  private readonly http = inject(HttpClient);
+  private readonly locale = resolveAppLocale(inject(LOCALE_ID));
 
   getQuarterlies(): Observable<Quarterly[]> {
     return this.http.get<Quarterly[]>(this.quarterliesUrl('index.json'));
@@ -43,14 +49,14 @@ export class SabbathSchoolApiService {
     return this.http.get<AudioItem[]>(this.quarterliesUrl(quarter, 'audio.json'));
   }
 
-  getPublishingInfo(country: string, language: string): Observable<PublishingInfo> {
-    return this.http.post<PublishingInfo>(`${this.API_HOST}/misc/publishing/info`, {
-      country,
-      language,
+  getPublishingInfo(): Observable<PublishingInfo> {
+    return this.http.post<PublishingInfo>(`${API_HOST}/misc/publishing/info`, {
+      country: PUBLISHING_COUNTRY[this.locale],
+      language: this.locale,
     });
   }
 
   private quarterliesUrl(...segments: string[]): string {
-    return `${this.API_HOST}/${this.lang}/quarterlies/${segments.join('/')}`;
+    return `${API_HOST}/${this.locale}/quarterlies/${segments.join('/')}`;
   }
 }

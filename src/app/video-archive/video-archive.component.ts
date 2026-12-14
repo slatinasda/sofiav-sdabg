@@ -36,13 +36,17 @@ export class VideoArchiveComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.setPageMeta({
-      title: 'Проповеди',
-      socialTitle: 'Проповеди и богослужения',
-      description:
-        'Гледайте проповеди и цели богослужения от църквата в София, кв. Слатина. Видео архив с последните събрания.',
+      title: $localize`:@@videoArchive.seo.title:Проповеди`,
+      socialTitle: $localize`:@@videoArchive.seo.socialTitle:Проповеди и богослужения`,
+      description: $localize`:@@videoArchive.seo.description:Гледайте проповеди и цели богослужения от църквата в София, кв. Слатина. Видео архив с последните събрания.`,
       path: 'video-archive',
       image: getOgImage('sermons'),
-      keywords: ['проповеди', 'видео архив', 'богослужение', 'адвентна църква София'],
+      keywords: [
+        $localize`:@@videoArchive.seo.keyword.sermons:проповеди`,
+        $localize`:@@videoArchive.seo.keyword.videoArchive:видео архив`,
+        $localize`:@@videoArchive.seo.keyword.worship:богослужение`,
+        $localize`:@@videoArchive.seo.keyword.adventistChurchSofia:адвентна църква София`,
+      ],
     });
     this.loadVideos();
   }

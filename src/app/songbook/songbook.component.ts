@@ -15,12 +15,13 @@ import { Subscription, SubscriptionLike } from 'rxjs';
 import { finalize } from 'rxjs/operators';
 
 import { getOgImage, SeoService } from '../shared/services/seo.service';
+import { BulgarianOnlyBadgeComponent } from '../shared/components/bulgarian-only-badge/bulgarian-only-badge.component';
 import { AudioPlayerComponent } from './audio-player/audio-player.component';
 import { LyricsPaneComponent } from './lyrics/lyrics-pane/lyrics-pane.component';
 import { LyricsService } from './lyrics/lyrics.service';
 import { LyricsManifest, ParsedLyrics } from './lyrics/lyrics.types';
 
-const LYRICS_UNAVAILABLE_MESSAGE = 'Няма наличен текст за тази песен.';
+const LYRICS_UNAVAILABLE_MESSAGE = $localize`:@@songbook.lyricsUnavailable:Няма наличен текст за тази песен.`;
 const CHAPTER_SIZE = 50;
 
 interface ChapterPill {
@@ -52,12 +53,20 @@ function buildSongRangeLabel(songs: number[]): string {
 
   const first = songs[0];
   const last = songs[songs.length - 1];
-  return first === last ? `${first}` : `${first} до ${last}`;
+  return first === last
+    ? `${first}`
+    : $localize`:@@songbook.songRange:${first}:first: до ${last}:last:`;
 }
 
 @Component({
   standalone: true,
-  imports: [CommonModule, FormsModule, AudioPlayerComponent, LyricsPaneComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    AudioPlayerComponent,
+    LyricsPaneComponent,
+    BulgarianOnlyBadgeComponent,
+  ],
   selector: 'app-songbook',
   templateUrl: './songbook.component.html',
   styleUrls: ['./songbook.component.scss'],
@@ -118,7 +127,9 @@ export class SongbookComponent implements OnInit, OnDestroy {
 
   readonly selectedSongTitle = computed(() => {
     const songNumber = this.selectedSong();
-    return songNumber === null ? '' : `Песен ${songNumber}`;
+    return songNumber === null
+      ? ''
+      : $localize`:@@songbook.songNumber:Песен ${songNumber}:songNumber:`;
   });
 
   readonly lyricsTitle = computed(() => {
@@ -135,13 +146,18 @@ export class SongbookComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.seo.setPageMeta({
-      title: 'Църковни песни',
-      socialTitle: 'Църковни песни и химни',
-      description:
-        'Адвентна църковна песнарка с текстове, ноти, MIDI файлове и аудио. Търсете по номер и пейте заедно с нас.',
+      title: $localize`:@@songbook.seo.title:Църковни песни`,
+      socialTitle: $localize`:@@songbook.seo.socialTitle:Църковни песни и химни`,
+      description: $localize`:@@songbook.seo.description:Адвентна църковна песнарка с текстове, ноти, MIDI файлове и аудио. Търсете по номер и пейте заедно с нас.`,
       path: 'songbook',
       image: getOgImage('songbook'),
-      keywords: ['църковни песни', 'адвентна песнарка', 'химни', 'ноти', 'текстове на песни'],
+      keywords: [
+        $localize`:@@songbook.seo.keyword.churchSongs:църковни песни`,
+        $localize`:@@songbook.seo.keyword.adventistSongbook:адвентна песнарка`,
+        $localize`:@@songbook.seo.keyword.hymns:химни`,
+        $localize`:@@songbook.seo.keyword.sheetMusic:ноти`,
+        $localize`:@@songbook.seo.keyword.lyrics:текстове на песни`,
+      ],
     });
 
     this.locationSub = this.location.subscribe(() => {
@@ -157,6 +173,10 @@ export class SongbookComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.lyricsSub?.unsubscribe();
     this.locationSub?.unsubscribe();
+  }
+
+  protected playSongLabel(songNumber: number): string {
+    return $localize`:@@songbook.playSong:Пусни песен ${songNumber}:songNumber:`;
   }
 
   onSearchSubmit(): void {

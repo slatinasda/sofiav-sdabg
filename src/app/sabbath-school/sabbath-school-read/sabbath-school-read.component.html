@@ -112,6 +112,7 @@
                       type="button"
                       class="ss-toolbar-btn"
                       aria-label="Настройки на четене"
+                      i18n-aria-label="@@sabbathSchool.readerSettings"
                     >
                       Aa
                     </button>
@@ -169,13 +170,20 @@
 ></app-audio-player>
 
 <!-- Bible Verses Modal -->
-<app-modal [(open)]="bibleModalOpen" title="Библейски стихове" size="lg" urlFragment="bible">
+<app-modal
+  [(open)]="bibleModalOpen"
+  title="Библейски стихове"
+  i18n-title="@@sabbathSchool.bibleModal.title"
+  size="lg"
+  urlFragment="bible"
+>
   <div class="bible-modal-body">
     <div
       *ngIf="bibleTranslations.length > 1"
       class="bible-translations"
       role="group"
       aria-label="Библейски превод"
+      i18n-aria-label="@@sabbathSchool.bibleModal.translationLabel"
     >
       <button
         *ngFor="let translation of bibleTranslations"

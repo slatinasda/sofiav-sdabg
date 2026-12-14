@@ -174,6 +174,18 @@ export class AudioPlayerComponent implements OnChanges, AfterViewInit, OnDestroy
     this.playbackRate = Math.min(Math.max(next, MIN_SPEED), MAX_SPEED);
   }
 
+  protected get playPauseLabel(): string {
+    return this.isPlaying
+      ? $localize`:@@audioPlayer.pause:Пауза`
+      : $localize`:@@audioPlayer.play:Пусни`;
+  }
+
+  protected get seekValueText(): string {
+    const current = this.formatTime(this.currentTime);
+    const total = this.formatTime(this.duration);
+    return $localize`:@@audioPlayer.seekValue:${current}:current: от ${total}:total:`;
+  }
+
   get playbackRateLabel(): string {
     return `${Math.round(this.playbackRate * 100)}%`;
   }

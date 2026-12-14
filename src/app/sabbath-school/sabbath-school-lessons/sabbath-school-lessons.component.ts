@@ -3,7 +3,12 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { SabbathSchoolApiService } from '../sabbath-school-api.service';
 import { SeoService } from '../../shared/services/seo.service';
-import { SABBATH_SCHOOL_OG_IMAGE, SABBATH_SCHOOL_PAGE_META } from '../sabbath-school-seo';
+import {
+  SABBATH_SCHOOL_LESSON_KEYWORD,
+  SABBATH_SCHOOL_OG_IMAGE,
+  SABBATH_SCHOOL_PAGE_META,
+  SABBATH_SCHOOL_SCHOOL_KEYWORD,
+} from '../sabbath-school-seo';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import moment from 'moment';
 import { marked } from 'marked';
@@ -23,7 +28,6 @@ const SKELETON_ROW_COUNT = 8;
 })
 export class SabbathSchoolLessonsComponent implements OnInit {
   private static readonly DEFAULT_DAY = '01';
-  private readonly lang = 'bg';
 
   loading = false;
   readonly skeletonRows = Array.from({ length: SKELETON_ROW_COUNT }, (_, index) => index);
@@ -85,23 +89,25 @@ export class SabbathSchoolLessonsComponent implements OnInit {
     const quarterlyTitle = quarterlyDetail.quarterly.title?.trim();
 
     this.seo.setPageMeta({
-      title: quarterlyTitle ? `${quarterlyTitle} - Съботен урок` : SABBATH_SCHOOL_PAGE_META.title,
+      title: quarterlyTitle
+        ? $localize`:@@sabbathSchool.lessons.seo.title:${quarterlyTitle}:quarterlyTitle: - Съботен урок`
+        : SABBATH_SCHOOL_PAGE_META.title,
       socialTitle: quarterlyTitle
-        ? `${quarterlyTitle}: съботен урок`
+        ? $localize`:@@sabbathSchool.lessons.seo.socialTitle:${quarterlyTitle}:quarterlyTitle:: съботен урок`
         : SABBATH_SCHOOL_PAGE_META.socialTitle,
       description: quarterlyTitle
-        ? `Уроци за съботно училище за ${quarterlyTitle}. Изучавайте Библията заедно с нас.`
+        ? $localize`:@@sabbathSchool.lessons.seo.description:Уроци за съботно училище за ${quarterlyTitle}:quarterlyTitle:. Изучавайте Библията заедно с нас.`
         : SABBATH_SCHOOL_PAGE_META.description,
       path: `sabbath-school/${this.quarter}`,
       image: SABBATH_SCHOOL_OG_IMAGE,
       keywords: quarterlyTitle
-        ? ['съботен урок', 'съботно училище', quarterlyTitle]
+        ? [SABBATH_SCHOOL_LESSON_KEYWORD, SABBATH_SCHOOL_SCHOOL_KEYWORD, quarterlyTitle]
         : SABBATH_SCHOOL_PAGE_META.keywords,
     });
   }
 
   private loadPublishingInfo(): void {
-    this.api.getPublishingInfo(this.lang, this.lang).subscribe({
+    this.api.getPublishingInfo().subscribe({
       next: (data: PublishingInfo) => {
         this.publishingInfo = data;
         this.cdr.markForCheck();

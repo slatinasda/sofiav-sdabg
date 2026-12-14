@@ -14,6 +14,7 @@ import {
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
+import { BulgarianOnlyBadgeComponent } from '../../../shared/components/bulgarian-only-badge/bulgarian-only-badge.component';
 import { ReaderSettingsComponent } from '../../../shared/components/reader-settings/reader-settings.component';
 import { ReaderSettingsTriggerDirective } from '../../../shared/components/reader-settings/reader-settings-trigger.directive';
 import {
@@ -29,7 +30,13 @@ const COPY_FEEDBACK_MS = 2000;
 
 @Component({
   standalone: true,
-  imports: [CommonModule, ReaderSettingsComponent, ReaderSettingsTriggerDirective, FlashDirective],
+  imports: [
+    CommonModule,
+    ReaderSettingsComponent,
+    ReaderSettingsTriggerDirective,
+    FlashDirective,
+    BulgarianOnlyBadgeComponent,
+  ],
   selector: 'app-lyrics-pane',
   templateUrl: './lyrics-pane.component.html',
   styleUrls: ['./lyrics-pane.component.scss'],
@@ -88,6 +95,12 @@ export class LyricsPaneComponent implements OnChanges, OnDestroy {
     this.disconnectResizeObserver();
     this.clearResumeTimeout();
     this.resetCopyState();
+  }
+
+  protected get copyLabel(): string {
+    return this.copied
+      ? $localize`:@@songbook.lyrics.copied:Копирано`
+      : $localize`:@@songbook.lyrics.copy:Копирай текста`;
   }
 
   onLineClick(line: LyricLine): void {

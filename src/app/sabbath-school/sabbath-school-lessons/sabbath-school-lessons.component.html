@@ -56,7 +56,8 @@
           routerLink="/sabbath-school"
           class="d-inline-block mb-3 fw-bold text-primary hover-text-underline"
         >
-          <i class="fa fa-arrow-left me-1"></i> Всички уроци
+          <i class="fa fa-arrow-left me-1"></i>
+          <span i18n="@@sabbathSchool.lessons.all">Всички уроци</span>
         </a>
         <h2 class="mb-3 fw-bold">{{ quarterlyDetail.quarterly.title }}</h2>
 
@@ -83,6 +84,7 @@
               "
               (click)="open = !open"
               class="btn btn-link p-0 ss-more-link"
+              i18n="@@sabbathSchool.lessons.more"
             >
               повече
             </button>
@@ -94,6 +96,7 @@
           <a
             [routerLink]="lessonTarget"
             class="btn btn-primary rounded-pill px-4 text-uppercase fw-bold small"
+            i18n="@@sabbathSchool.lessons.read"
           >
             Прочети
           </a>

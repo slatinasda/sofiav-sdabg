@@ -697,6 +697,132 @@
         <target>The page you are looking for does not exist or has been moved.</target>
       </segment>
     </unit>
+    <unit id="sabbathSchool.lessons.all">
+      <segment>
+        <source>Всички уроци</source>
+        <target>All lessons</target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.lessons.more">
+      <segment>
+        <source> повече </source>
+        <target> more </target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.lessons.read">
+      <segment>
+        <source> Прочети </source>
+        <target> Read </target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.lessons.seo.title">
+      <segment>
+        <source><ph id="0" equiv="quarterlyTitle" disp="quarterlyTitle"/> - Съботен урок</source>
+        <target><ph id="0" equiv="quarterlyTitle" disp="quarterlyTitle"/> - Sabbath School</target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.lessons.seo.socialTitle">
+      <segment>
+        <source><ph id="0" equiv="quarterlyTitle" disp="quarterlyTitle"/>: съботен урок</source>
+        <target><ph id="0" equiv="quarterlyTitle" disp="quarterlyTitle"/>: Sabbath School lesson</target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.lessons.seo.description">
+      <segment>
+        <source>Уроци за съботно училище за <ph id="0" equiv="quarterlyTitle" disp="quarterlyTitle"/>. Изучавайте Библията заедно с нас.</source>
+        <target>Sabbath School lessons for <ph id="0" equiv="quarterlyTitle" disp="quarterlyTitle"/>. Study the Bible with us.</target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.quarterlies.empty">
+      <segment>
+        <source> Няма налични уроци в момента. </source>
+        <target> No lessons available right now. </target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.readerSettings">
+      <segment>
+        <source>Настройки на четене</source>
+        <target>Reading settings</target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.bibleModal.title">
+      <segment>
+        <source>Библейски стихове</source>
+        <target>Bible verses</target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.bibleModal.translationLabel">
+      <segment>
+        <source>Библейски превод</source>
+        <target>Bible translation</target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.read.seo.title">
+      <segment>
+        <source><ph id="0" equiv="readTitle" disp="readTitle"/> - Съботен урок</source>
+        <target><ph id="0" equiv="readTitle" disp="readTitle"/> - Sabbath School</target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.read.seo.socialTitle">
+      <segment>
+        <source><ph id="0" equiv="readTitle" disp="readTitle"/>: съботен урок</source>
+        <target><ph id="0" equiv="readTitle" disp="readTitle"/>: Sabbath School lesson</target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.read.seo.description">
+      <segment>
+        <source>Съботен урок: <ph id="0" equiv="readTitle" disp="readTitle"/>. Изучавайте Библията заедно с нас.</source>
+        <target>Sabbath School: <ph id="0" equiv="readTitle" disp="readTitle"/>. Study the Bible with us.</target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.seo.keyword.lesson">
+      <segment>
+        <source>съботен урок</source>
+        <target>Sabbath School lesson</target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.seo.keyword.school">
+      <segment>
+        <source>съботно училище</source>
+        <target>Sabbath School</target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.seo.keyword.groupDiscussion">
+      <segment>
+        <source>групова дискусия</source>
+        <target>group discussion</target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.seo.keyword.bibleStudy">
+      <segment>
+        <source>изучаване на Библията</source>
+        <target>Bible study</target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.seo.keyword.adventistLessons">
+      <segment>
+        <source>адвентни уроци</source>
+        <target>Adventist lessons</target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.seo.title">
+      <segment>
+        <source>Съботен урок</source>
+        <target>Sabbath School</target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.seo.socialTitle">
+      <segment>
+        <source>Изучаване на Библията в малки групи</source>
+        <target>Bible study in small groups</target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.seo.description">
+      <segment>
+        <source>Тримесечни уроци за съботно училище и групови дискусии. Изучавайте Библията заедно с нас всяка събота.</source>
+        <target>Quarterly lessons for Sabbath School and group discussions. Study the Bible with us every Saturday.</target>
+      </segment>
+    </unit>
     <unit id="shell.languageSwitcher.label">
       <segment>
         <source>Избор на език</source>
@@ -707,6 +833,12 @@
       <segment>
         <source>Зареждане...</source>
         <target>Loading...</target>
+      </segment>
+    </unit>
+    <unit id="common.bulgarianOnly">
+      <segment>
+        <source>Само на български</source>
+        <target>Bulgarian only</target>
       </segment>
     </unit>
     <unit id="modal.close">
@@ -785,6 +917,450 @@
       <segment>
         <source>Тъмна тема</source>
         <target>Dark theme</target>
+      </segment>
+    </unit>
+    <unit id="audioPlayer.transport">
+      <segment>
+        <source>Управление на възпроизвеждането</source>
+        <target>Playback controls</target>
+      </segment>
+    </unit>
+    <unit id="audioPlayer.skipBackTitle">
+      <segment>
+        <source>Назад с 10 секунди</source>
+        <target>Back 10 seconds</target>
+      </segment>
+    </unit>
+    <unit id="audioPlayer.skipBackLabel">
+      <segment>
+        <source>Назад с 10 секунди</source>
+        <target>Back 10 seconds</target>
+      </segment>
+    </unit>
+    <unit id="audioPlayer.skipForwardTitle">
+      <segment>
+        <source>Напред с 10 секунди</source>
+        <target>Forward 10 seconds</target>
+      </segment>
+    </unit>
+    <unit id="audioPlayer.skipForwardLabel">
+      <segment>
+        <source>Напред с 10 секунди</source>
+        <target>Forward 10 seconds</target>
+      </segment>
+    </unit>
+    <unit id="audioPlayer.seekPosition">
+      <segment>
+        <source>Позиция на песента</source>
+        <target>Playback position</target>
+      </segment>
+    </unit>
+    <unit id="audioPlayer.speed">
+      <segment>
+        <source>Скорост на възпроизвеждане</source>
+        <target>Playback speed</target>
+      </segment>
+    </unit>
+    <unit id="audioPlayer.decreaseSpeedTitle">
+      <segment>
+        <source>Намали скоростта с 5%</source>
+        <target>Decrease speed by 5%</target>
+      </segment>
+    </unit>
+    <unit id="audioPlayer.decreaseSpeedLabel">
+      <segment>
+        <source>Намали скоростта</source>
+        <target>Decrease speed</target>
+      </segment>
+    </unit>
+    <unit id="audioPlayer.increaseSpeedTitle">
+      <segment>
+        <source>Увеличи скоростта с 5%</source>
+        <target>Increase speed by 5%</target>
+      </segment>
+    </unit>
+    <unit id="audioPlayer.increaseSpeedLabel">
+      <segment>
+        <source>Увеличи скоростта</source>
+        <target>Increase speed</target>
+      </segment>
+    </unit>
+    <unit id="audioPlayer.downloadTitle">
+      <segment>
+        <source>Изтегли текущата песен</source>
+        <target>Download audio</target>
+      </segment>
+    </unit>
+    <unit id="audioPlayer.downloadLabel">
+      <segment>
+        <source>Изтегли текущата песен</source>
+        <target>Download audio</target>
+      </segment>
+    </unit>
+    <unit id="audioPlayer.closeTitle">
+      <segment>
+        <source>Затвори</source>
+        <target>Close</target>
+      </segment>
+    </unit>
+    <unit id="audioPlayer.closeLabel">
+      <segment>
+        <source>Затвори</source>
+        <target>Close</target>
+      </segment>
+    </unit>
+    <unit id="audioPlayer.pause">
+      <segment>
+        <source>Пауза</source>
+        <target>Pause</target>
+      </segment>
+    </unit>
+    <unit id="audioPlayer.play">
+      <segment>
+        <source>Пусни</source>
+        <target>Play</target>
+      </segment>
+    </unit>
+    <unit id="audioPlayer.seekValue">
+      <segment>
+        <source><ph id="0" equiv="current" disp="this.formatTime(this.currentTime)"/> от <ph id="1" equiv="total" disp="this.formatTime(this.duration)"/></source>
+        <target><ph id="0" equiv="current" disp="this.formatTime(this.currentTime)"/> of <ph id="1" equiv="total" disp="this.formatTime(this.duration)"/></target>
+      </segment>
+    </unit>
+    <unit id="songbook.lyrics.backLabel">
+      <segment>
+        <source>Назад към списъка</source>
+        <target>Back to list</target>
+      </segment>
+    </unit>
+    <unit id="songbook.lyrics.backTitle">
+      <segment>
+        <source>Назад към списъка</source>
+        <target>Back to list</target>
+      </segment>
+    </unit>
+    <unit id="songbook.lyrics.label">
+      <segment>
+        <source>Песен</source>
+        <target>Song</target>
+      </segment>
+    </unit>
+    <unit id="songbook.lyrics.readerSettings">
+      <segment>
+        <source>Настройки на четене</source>
+        <target>Reading settings</target>
+      </segment>
+    </unit>
+    <unit id="songbook.lyrics.loading">
+      <segment>
+        <source>Зареждане на текста...</source>
+        <target>Loading lyrics...</target>
+      </segment>
+    </unit>
+    <unit id="songbook.lyrics.selectSong">
+      <segment>
+        <source> Изберете песен, за да видите текста. </source>
+        <target> Select a song to see the lyrics. </target>
+      </segment>
+    </unit>
+    <unit id="songbook.lyrics.copied">
+      <segment>
+        <source>Копирано</source>
+        <target>Copied</target>
+      </segment>
+    </unit>
+    <unit id="songbook.lyrics.copy">
+      <segment>
+        <source>Копирай текста</source>
+        <target>Copy lyrics</target>
+      </segment>
+    </unit>
+    <unit id="songbook.title">
+      <segment>
+        <source>Църковни песни</source>
+        <target>Church songs</target>
+      </segment>
+    </unit>
+    <unit id="songbook.lead">
+      <segment>
+        <source> Хвалете Бог чрез популярните адвентни химни, които се пеят в нашата църква. </source>
+        <target> Praise God with the popular Adventist hymns sung in our church. </target>
+      </segment>
+    </unit>
+    <unit id="songbook.search.placeholder">
+      <segment>
+        <source>Номер на песен (напр. 124)</source>
+        <target>Song number (e.g. 124)</target>
+      </segment>
+    </unit>
+    <unit id="songbook.search.label">
+      <segment>
+        <source>Търсене на песен</source>
+        <target>Search for a song</target>
+      </segment>
+    </unit>
+    <unit id="songbook.search.clearLabel">
+      <segment>
+        <source>Изчисти търсенето</source>
+        <target>Clear search</target>
+      </segment>
+    </unit>
+    <unit id="songbook.search.clearTitle">
+      <segment>
+        <source>Изчисти търсенето</source>
+        <target>Clear search</target>
+      </segment>
+    </unit>
+    <unit id="songbook.ranges.label">
+      <segment>
+        <source>Диапазони с песни</source>
+        <target>Song ranges</target>
+      </segment>
+    </unit>
+    <unit id="songbook.searchResults">
+      <segment>
+        <source>Резултати за „<ph id="0" equiv="INTERPOLATION" disp="{{ searchQuery().trim() }}"/>“ · <ph id="1" equiv="INTERPOLATION_1" disp="{{ visibleSongs().length }}"/> намерени песни</source>
+        <target>Results for “<ph id="0" equiv="INTERPOLATION" disp="{{ searchQuery().trim() }}"/>” · <ph id="1" equiv="INTERPOLATION_1" disp="{{ visibleSongs().length }}"/> found</target>
+      </segment>
+    </unit>
+    <unit id="songbook.empty.title">
+      <segment>
+        <source>Няма намерени резултати</source>
+        <target>No results found</target>
+      </segment>
+    </unit>
+    <unit id="songbook.empty.range">
+      <segment>
+        <source> Песните са номерирани от <ph id="0" equiv="INTERPOLATION" disp="{{ songRangeLabel }}"/>. </source>
+        <target> Songs are numbered from <ph id="0" equiv="INTERPOLATION" disp="{{ songRangeLabel }}"/>. </target>
+      </segment>
+    </unit>
+    <unit id="songbook.empty.clear">
+      <segment>
+        <source> Изчисти търсенето </source>
+        <target> Clear search </target>
+      </segment>
+    </unit>
+    <unit id="songbook.downloads.title">
+      <segment>
+        <source> Материали за музиканти </source>
+        <target> Resources for musicians </target>
+      </segment>
+    </unit>
+    <unit id="songbook.downloads.lead">
+      <segment>
+        <source> Свалете PDF книгата с ноти, MIDI файловете за аудио обработка в DAW или текстът към песните. </source>
+        <target> Download the sheet music PDF book, the MIDI files for audio production in a DAW, or the song lyrics. </target>
+      </segment>
+    </unit>
+    <unit id="songbook.downloads.pdfTitle">
+      <segment>
+        <source>PDF книга с ноти</source>
+        <target>PDF sheet music book</target>
+      </segment>
+    </unit>
+    <unit id="songbook.downloads.pdfDescription">
+      <segment>
+        <source>PDF книга, която може да качите на вашия таблет или да принтирате отделно.</source>
+        <target>A PDF book you can upload to your tablet or print separately.</target>
+      </segment>
+    </unit>
+    <unit id="songbook.downloads.midiTitle">
+      <segment>
+        <source>MIDI файлове</source>
+        <target>MIDI files</target>
+      </segment>
+    </unit>
+    <unit id="songbook.downloads.midiDescription">
+      <segment>
+        <source>Използвайте MIDI файловете в DAW като Cubase, FL Studio и други.</source>
+        <target>Use the MIDI files in a DAW such as Cubase, FL Studio and others.</target>
+      </segment>
+    </unit>
+    <unit id="songbook.downloads.textTitle">
+      <segment>
+        <source>Текст за прожектиране</source>
+        <target>Projection lyrics</target>
+      </segment>
+    </unit>
+    <unit id="songbook.downloads.textDescription">
+      <segment>
+        <source>Изтеглете текстът към песните във формат PPTX и ODP.</source>
+        <target>Download the song lyrics in PPTX and ODP format.</target>
+      </segment>
+    </unit>
+    <unit id="songbook.downloads.footnotePrefix">
+      <segment>
+        <source>Всички материали са публично достъпни с отворен код на нашата</source>
+        <target>All materials are publicly available as open source on our</target>
+      </segment>
+    </unit>
+    <unit id="songbook.downloads.footnoteSuffix">
+      <segment>
+        <source>страница.</source>
+        <target>page.</target>
+      </segment>
+    </unit>
+    <unit id="songbook.lyricsUnavailable">
+      <segment>
+        <source>Няма наличен текст за тази песен.</source>
+        <target>No lyrics available for this song.</target>
+      </segment>
+    </unit>
+    <unit id="songbook.songRange">
+      <segment>
+        <source><ph id="0" equiv="first" disp="first"/> до <ph id="1" equiv="last" disp="last"/></source>
+        <target><ph id="0" equiv="first" disp="first"/> to <ph id="1" equiv="last" disp="last"/></target>
+      </segment>
+    </unit>
+    <unit id="songbook.songNumber">
+      <segment>
+        <source>Песен <ph id="0" equiv="songNumber" disp="songNumber"/></source>
+        <target>Song <ph id="0" equiv="songNumber" disp="songNumber"/></target>
+      </segment>
+    </unit>
+    <unit id="songbook.seo.title">
+      <segment>
+        <source>Църковни песни</source>
+        <target>Church songs</target>
+      </segment>
+    </unit>
+    <unit id="songbook.seo.socialTitle">
+      <segment>
+        <source>Църковни песни и химни</source>
+        <target>Church songs and hymns</target>
+      </segment>
+    </unit>
+    <unit id="songbook.seo.description">
+      <segment>
+        <source>Адвентна църковна песнарка с текстове, ноти, MIDI файлове и аудио. Търсете по номер и пейте заедно с нас.</source>
+        <target>Adventist church songbook with lyrics, sheet music, MIDI files and audio. Search by number and sing along with us.</target>
+      </segment>
+    </unit>
+    <unit id="songbook.seo.keyword.churchSongs">
+      <segment>
+        <source>църковни песни</source>
+        <target>church songs</target>
+      </segment>
+    </unit>
+    <unit id="songbook.seo.keyword.adventistSongbook">
+      <segment>
+        <source>адвентна песнарка</source>
+        <target>Adventist songbook</target>
+      </segment>
+    </unit>
+    <unit id="songbook.seo.keyword.hymns">
+      <segment>
+        <source>химни</source>
+        <target>hymns</target>
+      </segment>
+    </unit>
+    <unit id="songbook.seo.keyword.sheetMusic">
+      <segment>
+        <source>ноти</source>
+        <target>sheet music</target>
+      </segment>
+    </unit>
+    <unit id="songbook.seo.keyword.lyrics">
+      <segment>
+        <source>текстове на песни</source>
+        <target>song lyrics</target>
+      </segment>
+    </unit>
+    <unit id="songbook.playSong">
+      <segment>
+        <source>Пусни песен <ph id="0" equiv="songNumber" disp="songNumber"/></source>
+        <target>Play song <ph id="0" equiv="songNumber" disp="songNumber"/></target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.title">
+      <segment>
+        <source>Последни проповеди</source>
+        <target>Latest sermons</target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.lead">
+      <segment>
+        <source> Гледайте видеозаписи от последните ни проповеди и богослужения, споделени в YouTube канала на църквата. </source>
+        <target> Watch recordings of our latest sermons and services shared on the church's YouTube channel. </target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.error.title">
+      <segment>
+        <source>Възникна грешка</source>
+        <target>Something went wrong</target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.error.message">
+      <segment>
+        <source> Не успяхме да заредим видеата. Опитайте отново след малко. </source>
+        <target> We couldn't load the videos. Please try again later. </target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.error.retry">
+      <segment>
+        <source> Опитайте отново </source>
+        <target> Try again </target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.empty.title">
+      <segment>
+        <source>Няма налични видеа</source>
+        <target>No videos available</target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.empty.message">
+      <segment>
+        <source> Очаквайте нови записи от богослужения скоро. </source>
+        <target> New recordings of services are coming soon. </target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.viewAll">
+      <segment>
+        <source>Вижте всички записи</source>
+        <target>View all videos</target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.seo.title">
+      <segment>
+        <source>Проповеди</source>
+        <target>Sermons</target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.seo.socialTitle">
+      <segment>
+        <source>Проповеди и богослужения</source>
+        <target>Sermons and services</target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.seo.description">
+      <segment>
+        <source>Гледайте проповеди и цели богослужения от църквата в София, кв. Слатина. Видео архив с последните събрания.</source>
+        <target>Watch sermons and full worship services from the church in Sofia, Slatina. Video archive of recent gatherings.</target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.seo.keyword.sermons">
+      <segment>
+        <source>проповеди</source>
+        <target>sermons</target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.seo.keyword.videoArchive">
+      <segment>
+        <source>видео архив</source>
+        <target>video archive</target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.seo.keyword.worship">
+      <segment>
+        <source>богослужение</source>
+        <target>worship service</target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.seo.keyword.adventistChurchSofia">
+      <segment>
+        <source>адвентна църква София</source>
+        <target>Adventist church Sofia</target>
       </segment>
     </unit>
   </file>
