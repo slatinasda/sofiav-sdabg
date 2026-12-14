@@ -20,6 +20,7 @@ import {
   ReaderSettingsService,
   provideReaderSettings,
 } from '../../../shared/components/reader-settings/reader-settings.service';
+import { FlashDirective } from '../../../shared/directives/flash.directive';
 import { LyricLine, ParsedLyrics } from '../lyrics.types';
 
 const USER_SCROLL_COOLDOWN_MS = 3000;
@@ -28,7 +29,7 @@ const COPY_FEEDBACK_MS = 2000;
 
 @Component({
   standalone: true,
-  imports: [CommonModule, ReaderSettingsComponent, ReaderSettingsTriggerDirective],
+  imports: [CommonModule, ReaderSettingsComponent, ReaderSettingsTriggerDirective, FlashDirective],
   selector: 'app-lyrics-pane',
   templateUrl: './lyrics-pane.component.html',
   styleUrls: ['./lyrics-pane.component.scss'],
@@ -48,6 +49,8 @@ export class LyricsPaneComponent implements OnChanges, OnDestroy {
 
   activeIndex = -1;
   copied = false;
+  // Bumped on every successful copy so the lyrics flash again even while `copied` is still true.
+  copyCount = 0;
 
   private scrollContainer?: ElementRef<HTMLElement>;
   private resizeObserver?: ResizeObserver;
@@ -108,6 +111,7 @@ export class LyricsPaneComponent implements OnChanges, OnDestroy {
       .writeText(text)
       .then(() => {
         this.copied = true;
+        this.copyCount++;
         this.cdr.markForCheck();
         if (this.copyTimeout !== null) {
           clearTimeout(this.copyTimeout);

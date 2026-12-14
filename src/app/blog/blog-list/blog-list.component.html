@@ -30,7 +30,7 @@
       </button>
       <button
         type="button"
-        class="blog-search-mode"
+        class="blog-search-mode pressable"
         [class.blog-search-mode-active]="fullTextSearch"
         [attr.aria-pressed]="fullTextSearch"
         title="Търси и в пълния текст на статиите"
@@ -61,7 +61,7 @@
       >
         <a
           routerLink="/blog"
-          class="blog-chip"
+          class="blog-chip pressable"
           [class.blog-chip-active]="filter.type === 'none'"
           [attr.aria-current]="filter.type === 'none' ? 'page' : null"
           >Всички</a
@@ -69,7 +69,7 @@
         <a
           *ngFor="let category of shownCategories"
           [routerLink]="['/blog/category', category]"
-          class="blog-chip"
+          class="blog-chip pressable"
           [class.blog-chip-active]="activeCategory === category"
           [attr.aria-current]="activeCategory === category ? 'page' : null"
           >{{ category
@@ -157,7 +157,7 @@
           <a [routerLink]="post.path">{{ post.title }}</a>
         </h3>
         <p class="blog-card-excerpt">{{ post.description }}</p>
-        <a [routerLink]="post.path" class="blog-card-read-more">
+        <a [routerLink]="post.path" class="blog-card-read-more pressable">
           Прочети <i class="fa fa-chevron-right"></i>
         </a>
       </div>

@@ -14,6 +14,9 @@
   --motion-base: 200ms;
   --motion-slow: 300ms;
 
+  // Attention flash (e.g. "just copied"): long enough to notice, short enough to stay calm.
+  --motion-flash: 1200ms;
+
   // Slow ease-out used for indeterminate progress (route progress bar trickle).
   --motion-trickle: 8s;
 
@@ -33,6 +36,7 @@
     --motion-fast: 0.01ms;
     --motion-base: 0.01ms;
     --motion-slow: 0.01ms;
+    --motion-flash: 0.01ms;
     --motion-trickle: 0.01ms;
   }
 }

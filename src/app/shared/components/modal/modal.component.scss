@@ -35,3 +35,89 @@
     opacity: 0.6;
   }
 }
+
+// Open/close motion via animate.enter / animate.leave; phones use a bottom sheet.
+
+@keyframes modal-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes modal-dialog-in {
+  from {
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+@keyframes modal-dialog-out {
+  to {
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@keyframes modal-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes modal-sheet-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+.modal-enter,
+.backdrop-enter {
+  animation: modal-fade-in var(--motion-base) var(--ease-enter);
+}
+
+.modal-enter .modal-dialog {
+  animation: modal-dialog-in var(--motion-base) var(--ease-enter);
+}
+
+// Leaving is quicker than entering and uses the accelerating curve.
+.modal-leave,
+.backdrop-leave {
+  animation: modal-fade-out var(--motion-fast) var(--ease-exit) forwards;
+}
+
+.modal-leave .modal-dialog {
+  animation: modal-dialog-out var(--motion-fast) var(--ease-exit) forwards;
+}
+
+// Phones: bottom sheet. The dialog stays pointer-transparent (Bootstrap), so tapping the
+// dimmed area above the sheet still reaches .modal and closes it.
+@media (max-width: 575.98px) {
+  .modal-dialog {
+    display: flex;
+    align-items: flex-end;
+    min-height: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .modal-content {
+    border-radius: 1.25rem 1.25rem 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .modal-body {
+    max-height: 75vh;
+  }
+
+  .modal-enter .modal-dialog {
+    animation-name: modal-sheet-in;
+  }
+
+  .modal-leave .modal-dialog {
+    animation-name: modal-sheet-out;
+  }
+}

@@ -1,26 +1,35 @@
-<div
-  class="modal fade"
-  [class.show]="open"
-  [style.display]="open ? 'block' : 'none'"
-  tabindex="-1"
-  role="dialog"
-  (click)="onBackdropClick($event)"
->
+<ng-container *ngIf="open">
   <div
-    class="modal-dialog"
-    [class.modal-lg]="size === 'lg'"
-    [class.modal-sm]="size === 'sm'"
-    role="document"
+    class="modal d-block"
+    tabindex="-1"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="title"
+    animate.enter="modal-enter"
+    animate.leave="modal-leave"
+    (click)="onBackdropClick($event)"
   >
-    <div class="modal-content">
-      <div class="modal-header">
-        <h4 class="modal-title">{{ title }}</h4>
-        <button type="button" class="btn-close" aria-label="Затвори" (click)="goBack()"></button>
-      </div>
-      <div class="modal-body">
-        <ng-content></ng-content>
+    <div
+      class="modal-dialog"
+      [class.modal-lg]="size === 'lg'"
+      [class.modal-sm]="size === 'sm'"
+      role="document"
+    >
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title">{{ title }}</h4>
+          <button type="button" class="btn-close" aria-label="Затвори" (click)="goBack()"></button>
+        </div>
+        <div class="modal-body">
+          <ng-content></ng-content>
+        </div>
       </div>
     </div>
   </div>
-</div>
-<div *ngIf="open" class="modal-backdrop fade show" (click)="goBack()"></div>
+  <div
+    class="modal-backdrop show"
+    animate.enter="backdrop-enter"
+    animate.leave="backdrop-leave"
+    (click)="goBack()"
+  ></div>
+</ng-container>

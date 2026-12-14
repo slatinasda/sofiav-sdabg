@@ -48,6 +48,14 @@ $card-spacer-y: 1.25rem;
 $card-cap-padding-y: 0.75rem; // doesn't follow Bootstrap 5's derived formula
 $card-cap-padding-x: 1.25rem;
 
+// Include transform so the global `.btn` press feedback animates with the motion tokens.
+$btn-transition:
+  color var(--transition-fast),
+  background-color var(--transition-fast),
+  border-color var(--transition-fast),
+  box-shadow var(--transition-fast),
+  transform var(--transition-fast);
+
 $hr-color: c.$ui-black;
 $hr-opacity: 0.1;
 

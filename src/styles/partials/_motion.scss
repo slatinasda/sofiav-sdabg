@@ -20,6 +20,46 @@
   animation: fade-in var(--motion-base) var(--ease-enter) var(--fade-in-delay, 150ms) forwards;
 }
 
+// --- Press feedback ----------------------------------------------------------------------
+// Bootstrap `.btn` gets this automatically; pill/chip controls opt in with `.pressable`.
+// Components with their own `transition` must include `transform` for the press to animate.
+// Avoid controls that use `transform` for layout or segmented controls.
+.pressable {
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.btn:active:not(:disabled):not(.disabled),
+.pressable:active:not(:disabled):not(.disabled) {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active:not(:disabled):not(.disabled),
+  .pressable:active:not(:disabled):not(.disabled) {
+    transform: none;
+  }
+}
+
+// --- Highlight flash ---------------------------------------------------------------------
+// A tint that fades out, to confirm an action ("copied") or draw the eye to something that
+// just changed. Add the class directly, or use the `appFlash` directive to retrigger it.
+// The keyframe only sets `from`, so the element fades back to whatever background it has.
+@keyframes flash-highlight {
+  from {
+    background-color: var(--flash-color, #{rgba(c.$ui-brand-primary, 0.3)});
+  }
+}
+
+.flash-highlight {
+  animation: flash-highlight var(--motion-flash) var(--ease-standard);
+}
+
 // --- Skeletons ---------------------------------------------------------------------------
 @keyframes skeleton-pulse {
   0%,

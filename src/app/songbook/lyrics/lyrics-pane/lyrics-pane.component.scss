@@ -148,7 +148,8 @@
   transition:
     background-color var(--transition-fast),
     opacity var(--transition-fast),
-    color var(--transition-fast);
+    color var(--transition-fast),
+    transform var(--transition-fast);
 
   &:hover,
   &:focus {
@@ -181,7 +182,8 @@
   transition:
     background-color var(--transition-fast),
     opacity var(--transition-fast),
-    color var(--transition-fast);
+    color var(--transition-fast),
+    transform var(--transition-fast);
 
   &:hover,
   &:focus,

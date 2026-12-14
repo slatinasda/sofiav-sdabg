@@ -37,7 +37,7 @@
       <button
         *ngFor="let pill of chapterPills"
         type="button"
-        class="songbook-pill"
+        class="songbook-pill pressable"
         [class.active]="chapterStart() === pill.start"
         [attr.aria-pressed]="chapterStart() === pill.start"
         (click)="selectPill(pill.start)"

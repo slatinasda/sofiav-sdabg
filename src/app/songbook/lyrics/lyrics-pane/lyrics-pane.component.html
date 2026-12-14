@@ -25,7 +25,7 @@
         <button
           *ngIf="lyrics && lyrics.lines.length > 0"
           type="button"
-          class="lyrics-copy"
+          class="lyrics-copy pressable"
           [class.copied]="copied"
           (click)="copyLyrics()"
           [attr.aria-label]="copied ? 'Копирано' : 'Копирай текста'"
@@ -38,7 +38,7 @@
           <button
             readerSettingsTrigger
             type="button"
-            class="lyrics-settings-trigger"
+            class="lyrics-settings-trigger pressable"
             aria-label="Настройки на четене"
           >
             Aa
@@ -71,6 +71,7 @@
     #scrollContainer
     class="lyrics-scroll"
     [class.timed]="lyrics.timed"
+    [appFlash]="copyCount"
     *ngIf="!loading && !error && lyrics && lyrics.lines.length > 0"
     (wheel)="onUserScroll()"
     (touchstart)="onUserScroll()"
