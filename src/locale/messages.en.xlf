@@ -79,6 +79,1080 @@
         <target>Logo</target>
       </segment>
     </unit>
+    <unit id="beliefs.title">
+      <segment>
+        <source>Вярвания</source>
+        <target>Beliefs</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.lead.desktop">
+      <segment>
+        <source> Адвентистите от седмия ден приемаме Библията като единствен източник на истина за нашата вяра. Смятаме, че нашето движение се е сформирало като резултат от Протестантското убеждение &quot;sola scriptura&quot; (&quot;единствено писанието&quot;) – Библията като единствен стандарт за вярата и практиката на християните. </source>
+        <target> Seventh-day Adventists accept the Bible as the only source of truth for our faith. We believe that our movement arose as a result of the Protestant conviction “sola scriptura” (“Scripture alone”): the Bible as the only standard of faith and practice for Christians. </target>
+      </segment>
+    </unit>
+    <unit id="beliefs.lead.mobile">
+      <segment>
+        <source> Адвентистите от седмия ден приемаме Библията като единствен източник на истина за нашата вяра - 28 основни учения, организирани в следните 6 категории. </source>
+        <target> Seventh-day Adventists accept the Bible as the only source of truth for our faith - 28 fundamental teachings, organized into the following 6 categories. </target>
+      </segment>
+    </unit>
+    <unit id="beliefs.category.count">
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {<ph id="0" equiv="INTERPOLATION"/> учение} other {<ph id="1" equiv="INTERPOLATION"/> учения}}</source>
+        <target>{VAR_PLURAL, plural, =1 {<ph id="0" equiv="INTERPOLATION"/> teaching} other {<ph id="1" equiv="INTERPOLATION"/> teachings}}</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.category.god">
+      <segment>
+        <source>Бог</source>
+        <target>God</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.category.humanity">
+      <segment>
+        <source>Човека</source>
+        <target>Humanity</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.category.salvation">
+      <segment>
+        <source>Спасението</source>
+        <target>Salvation</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.category.church">
+      <segment>
+        <source>Църквата</source>
+        <target>Church</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.category.living">
+      <segment>
+        <source>Християнския живот</source>
+        <target>Christian Life</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.category.restoration">
+      <segment>
+        <source>Събитията от последното време</source>
+        <target>Last-Day Events</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.seo.title">
+      <segment>
+        <source>Вярвания</source>
+        <target>Beliefs</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.seo.socialTitle">
+      <segment>
+        <source>Вярвания: 28 библейски учения</source>
+        <target>Beliefs: 28 biblical teachings</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.seo.description">
+      <segment>
+        <source>28-те основни библейски учения на Адвентистите от седмия ден, подредени в 6 теми: Бог, човекът, спасението, църквата, християнският живот и последните събития.</source>
+        <target>The 28 fundamental biblical teachings of the Seventh-day Adventists, arranged in 6 themes: God, humanity, salvation, the church, the Christian life and last-day events.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.seo.keyword.adventistBeliefs">
+      <segment>
+        <source>адвентни вярвания</source>
+        <target>Adventist beliefs</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.seo.keyword.biblicalTeachings">
+      <segment>
+        <source>библейски учения</source>
+        <target>biblical teachings</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.seo.keyword.teachings28">
+      <segment>
+        <source>28 учения</source>
+        <target>28 teachings</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.seo.keyword.christianFaith">
+      <segment>
+        <source>християнска вяра</source>
+        <target>Christian faith</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.seo.keyword.seventhDayAdventist">
+      <segment>
+        <source>адвентисти от седмия ден</source>
+        <target>Seventh-day Adventists</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.heading">
+      <segment>
+        <source>Доктрината за църквата</source>
+        <target>The Doctrine of the Church</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.theChurch.title">
+      <segment>
+        <source>Църквата</source>
+        <target>The Church</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.theChurch.body">
+      <segment>
+        <source> Църквата е общество от вярващи, които изповядват Исус Христос като Господ и Спасител. Бидейки приемници на Божия народ от старозаветните времена, ние сме призовани да излезем от света; събираме се за богослужение, братско общуване, наставление в Словото, за празнуване на Господната вечеря; призовани сме за служба на цялото човечество и за разгласяване на евангелието по целия свят. Авторитетът на църквата произтича от Христос, Който е въплътеното Слово, и от Писанията, които са писаното Слово. Църквата е Божието семейство. Като Негови осиновени деца членовете ѝ живеят въз основа на Новия завет. Църквата е тялото Христово, общество на вярващи, чиято глава е самият Христос. Църквата е невястата, за която Христос е умрял, за да може да я освети и очисти. При триумфалното Си завръщане Той ще я представи на Себе Си като славна църква, вярна през всички времена, откупена с Неговата кръв, без петно или бръчка, свята и непорочна. </source>
+        <target>The church is a community of believers who confess Jesus Christ as Lord and Savior. As the continuation of God's people from Old Testament times, we are called to go out from the world; we gather for worship, brotherly fellowship, instruction in the Word and the celebration of the Lord's Supper; we are called to service for all humanity and to proclaim the gospel throughout the world. The authority of the church derives from Christ, who is the incarnate Word, and from the Scriptures, which are the written Word. The church is God's family. As His adopted children, its members live on the basis of the new covenant. The church is the body of Christ, a community of believers whose head is Christ Himself. The church is the bride for whom Christ died, so that He might sanctify and cleanse her. At His triumphant return He will present her to Himself as a glorious church, faithful through all ages, redeemed by His blood, without spot or wrinkle, holy and blameless.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.theChurch.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.theChurch.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 166 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 166</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.remnantMission.title">
+      <segment>
+        <source> Остатъкът и неговата мисия </source>
+        <target>The Remnant and Its Mission</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.remnantMission.body">
+      <segment>
+        <source> Всемирната църква се състои от всички, които истински вярват в Христос, но в последните дни – време на широко разпространено отстъпление, един остатък е призван да пази Божиите заповеди и вярата в Исус. Този остатък обявява, че идва часът на съда, прогласява спасение чрез Христос и разгласява вестта за наближаване на Неговото второ пришествие. Това прогласяване е символизирано чрез трите ангели в „Откровение” гл. 14; то съвпада с делото на съда в небето и води до покаяние и реформа на земята. Всеки вярващ е призван да вземе лично участие в това свидетелство по целия свят. </source>
+        <target>The worldwide church consists of all who truly believe in Christ, but in the last days, a time of widespread apostasy, a remnant is called to keep God’s commandments and the faith of Jesus. This remnant announces that the hour of judgment has come, proclaims salvation through Christ and announces the message of the nearness of His second coming. This proclamation is symbolized by the three angels of Revelation 14; it coincides with the work of judgment in heaven and leads to repentance and reformation on earth. Every believer is called to take a personal part in this worldwide witness.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.remnantMission.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.remnantMission.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 184 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 184</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.unityInChrist.title">
+      <segment>
+        <source> Единство в Христовото тяло </source>
+        <target>Unity in the Body of Christ</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.unityInChrist.body">
+      <segment>
+        <source> Църквата е едно тяло с много членове, призвани от всеки народ, род, език и люде. В Христос ние сме ново създание. Разлики по отношение на раса, култура, образование и националност, поради високо или ниско обществено положение, определяне като богати и бедни, мъже или жени не трябва да ни разделят. Всички ние сме равни в Христос, Който чрез един Дух ни е свързал да сме едно с Него и един с друг, да служим и да ни служат без пристрастност, без разделение или въздържане от общение. Чрез откровението на Исус Христос в Писанията ние споделяме същата вяра и надежда и протягаме ръка с едно и също свидетелство към всички. Това единство има за източник единството на триединния Бог, Който ни е осиновил като Свои деца. </source>
+        <target>The church is one body with many members, called from every nation, tribe, tongue and people. In Christ we are a new creation. Differences of race, culture, education and nationality, whether of high or low social standing, rich or poor, male or female, should not divide us. We are all equal in Christ, who by one Spirit has bound us to be one with Him and with one another, to serve and to be served without partiality, division or withholding of fellowship. Through the revelation of Jesus Christ in the Scriptures we share the same faith and hope and extend a hand with the same witness to all. This unity has its source in the unity of the triune God, who has adopted us as His children.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.unityInChrist.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.unityInChrist.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 204 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 204</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.baptism.title">
+      <segment>
+        <source>Кръщението</source>
+        <target>Baptism</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.baptism.body">
+      <segment>
+        <source> Чрез кръщението ние изповядваме вярата си в смъртта и възкресението на Исус Христос, свидетелстваме, че сме умрели за греха и сега целта ни е да живеем по нов начин. Така признаваме Христос като Господ и Спасител, ставаме Негови деца и биваме приети за членове на църквата Му. Кръщението символизира нашето съединяване с Христос, прощаването на греховете ни и приемането ни от Светия Дух. То се извършва чрез потапяне във вода и зависи от потвърждаване на вярата ни в Исус и от доказателство за покаяние от греха ни. Извършва се след обучение в Свещеното писание и приемане на неговите учения. </source>
+        <target>By baptism we confess our faith in the death and resurrection of Jesus Christ and testify that we have died to sin and now aim to live in a new way. Thus we acknowledge Christ as Lord and Savior, become His children and are accepted as members of His church. Baptism symbolizes our union with Christ, the forgiveness of our sins and our reception by the Holy Spirit. It is performed by immersion in water and depends on an affirmation of our faith in Jesus and evidence of repentance from sin. It is administered after instruction in the Holy Scriptures and acceptance of their teachings.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.baptism.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.baptism.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 216 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 216</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.lordsSupper.title">
+      <segment>
+        <source>Господна вечеря</source>
+        <target>The Lord’s Supper</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.lordsSupper.body">
+      <segment>
+        <source> Господната вечеря е символично участие в тялото и в кръвта на Исус чрез вяра в Него, нашия Господ и Спасител. Христос присъства в това причастие, за да се срещне със Своя народ и да го укрепи. Като участваме в нея, ние с радост прогласяваме смъртта на Господ, докато Той дойде отново. Приготвянето за причастието включва себеизпитване, покаяние и изповед. Учителят постановява службата на измиването на краката, за да означи новото очистване, да изрази едно желание за взаимно служене със смирение, подобно на Христовото, да свърже сърцата ни с любов. Причастието е достъпно за всички вярващи християни. </source>
+        <target>The Lord's Supper is a symbolic participation in the body and blood of Jesus through faith in Him, our Lord and Savior. Christ is present at this communion to meet His people and strengthen them. As we participate in it, we joyfully proclaim the Lord's death until He comes again. Preparation for communion includes self-examination, repentance and confession. The Teacher instituted the service of foot washing to signify a new cleansing, to express a desire for mutual service in humility like Christ's and to bind our hearts together in love. The communion is open to all believing Christians.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.lordsSupper.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.lordsSupper.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 230 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 230</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.spiritualGifts.title">
+      <segment>
+        <source> Духовни дарби и служби </source>
+        <target>Spiritual Gifts and Ministries</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.spiritualGifts.body">
+      <segment>
+        <source> Бог дава на всички църковни членове от всички векове духовни дарби, които всеки трябва да използва в служба за благото на църквата и на човечеството. Дадени посредством Светия Дух, Който раздава на всеки, както намери за добре, дарбите предоставят всички способности и служения, необходими на църквата да изпълни възложените ѝ от Бог функции. Според Свещеното писание тези дарби включват делата на вяра, изцеление, пророчество, евангелизиране, поучение, управление, примирение, състрадание и себепожертвувателна служба и благотворителна дейност за подпомагане и насърчение на хората. Някои църковни членове са призовани от Бог и надарени от Духа да работят за църквата като пастори, евангелизатори, апостоли и учители, така че да служат на останалите, да издигат църквата в по-висока духовна зрелост и да укрепват единството във вярата и познанието за Бога. Когато църковните членове използват тези духовни дарби като верни настойници на многообразната Божия благодат, църквата бива запазена от разрушителното влияние на фалшиви учения, израства с Божия помощ и се развива във вяра и любов. </source>
+        <target>God gives to all church members in every age spiritual gifts, which each is to use in service for the good of the church and of humanity. Given through the Holy Spirit, who distributes to each as He wills, the gifts provide all the abilities and ministries needed by the church to fulfill its God-given functions. According to Scripture, these gifts include acts of faith, healing, prophecy, evangelism, teaching, administration, reconciliation, compassion and self-sacrificing service and charitable work for the relief and encouragement of people. Some church members are called by God and endowed by the Spirit to work for the church as pastors, evangelists, apostles and teachers, so that they may serve others, build up the church to greater spiritual maturity and strengthen unity in the faith and knowledge of God. When church members use these spiritual gifts as faithful stewards of God's manifold grace, the church is preserved from the destructive influence of false teachings, grows with God's help and develops in faith and love.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.spiritualGifts.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.spiritualGifts.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 242 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 242</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.giftOfProphecy.title">
+      <segment>
+        <source> Дарът на пророчеството </source>
+        <target>The Gift of Prophecy</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.giftOfProphecy.body">
+      <segment>
+        <source> Един от даровете на Светия Дух е пророчеството. Този дар е отличителен белег за църквата на остатъка и е проявен в служенето на Елън Г. Уайт. Като Божия вестителка, писанията ѝ са постоянен и авторитетен източник на истина, осигуряващ на църквата утеха, ръководство, наставление и поправление. Те дават да се разбере ясно, че Библията е стандартът, според който всички учения и опитности трябва да бъдат изпитвани. </source>
+        <target>One of the gifts of the Holy Spirit is prophecy. This gift is a distinguishing mark of the remnant church and was manifest in the ministry of Ellen G. White. As God's messenger, her writings are a continuing and authoritative source of truth, providing the church with comfort, guidance, instruction and correction. They make clear that the Bible is the standard by which all teachings and experiences must be tested.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.giftOfProphecy.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.giftOfProphecy.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 252 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 252</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.seo.title">
+      <segment>
+        <source>Църквата</source>
+        <target>The Church</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.seo.description">
+      <segment>
+        <source>Църквата е Христовото тяло, общност от вярващи, призвана да обича, служи и свидетелства. Научете библейското учение за църквата.</source>
+        <target>The church is the body of Christ, a community of believers called to love, serve and witness. Learn the biblical teaching about the church.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.seo.keyword.church">
+      <segment>
+        <source>църква</source>
+        <target>church</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.seo.keyword.bodyOfChrist">
+      <segment>
+        <source>Христовото тяло</source>
+        <target>body of Christ</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.seo.keyword.community">
+      <segment>
+        <source>общност</source>
+        <target>community</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.seo.keyword.service">
+      <segment>
+        <source>служене</source>
+        <target>service</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.church.seo.keyword.witness">
+      <segment>
+        <source>свидетелство</source>
+        <target>witness</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.heading">
+      <segment>
+        <source>Доктрината за Бог</source>
+        <target>The Doctrine of God</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.holyScriptures.title">
+      <segment>
+        <source>Божието слово</source>
+        <target>The Holy Scriptures</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.holyScriptures.body">
+      <segment>
+        <source> Свещеното писание – книгите на Стария и Новия завет – са писаното Божие слово, дадено чрез небесно вдъхновение на свети Божии мъже, които са говорили и писали, движени от Светия Дух. В това Слово Бог дава на човека познанието, необходимо за спасение. Свещеното писание е непогрешимо откровение за Божията воля. То е критерий за характера, изпитание за духовното преживяване, авторитетен източник на учения и достоверен документ за Божиите действия в историята. </source>
+        <target>The Holy Scriptures, the books of the Old and New Testaments, are the written Word of God, given through heavenly inspiration to holy men of God who spoke and wrote as they were moved by the Holy Spirit. In this Word God gives humanity the knowledge necessary for salvation. The Holy Scriptures are an infallible revelation of God's will. They are the standard of character, the test of spiritual experience, the authoritative source of teachings and the trustworthy record of God's acts in history.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.holyScriptures.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.holyScriptures.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 8 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 8</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.theTrinity.title">
+      <segment>
+        <source>Божеството</source>
+        <target>The Trinity</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.theTrinity.body">
+      <segment>
+        <source> Съществува един Бог: Отец, Син и Свети Дух – единство от три съвечни личности. Бог е безсмъртен, всемогъщ, всезнаещ, стоящ над всичко и вездесъщ. Той е безкраен и извън човешкото разбиране, и въпреки това познат чрез Неговото себеразкриване. Той е завинаги достоен за поклонение, преклонение и служене от страна на цялото създание. </source>
+        <target>There is one God: Father, Son and Holy Spirit, a unity of three co-eternal Persons. God is immortal, almighty, all-knowing, sovereign over all and omnipresent. He is infinite and beyond human understanding, yet known through His self-revelation. He is forever worthy of worship, reverence and service from all creation.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.theTrinity.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.theTrinity.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 20 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 20</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.theFather.title">
+      <segment>
+        <source>Бог-Отец</source>
+        <target>The Father</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.theFather.body">
+      <segment>
+        <source> Бог, Вечният Отец, е Създателят, Източникът, Вседържителят и Владетелят на цялото създание. Той е справедлив и свят, милостив и пълен с благодат, търпелив и изобилстващ с постоянна любов и вярност. Качествата и силата, изявени в Сина и в Светия Дух, са също откровения на Отец. </source>
+        <target>God, the Eternal Father, is the Creator, the Source, the Sustainer and the Ruler of all creation. He is just and holy, merciful and gracious, patient and abounding in steadfast love and faithfulness. The qualities and power revealed in the Son and in the Holy Spirit are also revelations of the Father.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.theFather.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.theFather.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 32 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 32</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.theSon.title">
+      <segment>
+        <source>Бог-Син</source>
+        <target>The Son</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.theSon.body">
+      <segment>
+        <source> Бог, Вечният Син, се въплъщава в Исус Христос. Чрез Него са сътворени всички неща. Той изявява Божия характер; чрез Него се осъществява спасението на човечеството и се съди светът. Завинаги истински Бог, Той става и истински човек, Исус Христос. Заченат от Светия Дух и роден от девицата Мария, Той живее и изпитва изкушения като човешко същество, но дава идеален пример за Божията правда и любов. Изявява Божията сила чрез чудесата, които извършва, и е утвърден като Божия избран Месия. Страда и умира доброволно на кръста за нашите грехове вместо нас, възкресен е от мъртвите и е издигнат за Свещеник в небесното светилище, за да служи за нас. Той ще дойде отново в слава за окончателно избавление на Своя народ и за възобновяване на всичко. </source>
+        <target>God, the Eternal Son, became incarnate in Jesus Christ. Through Him all things were created. He reveals God's character; through Him the salvation of humanity is accomplished and the world is judged. Forever truly God, He also became truly human, Jesus Christ. Conceived by the Holy Spirit and born of the virgin Mary, He lived and was tempted as a human being, yet gave a perfect example of God's righteousness and love. He revealed God's power through the miracles He performed and was confirmed as God's chosen Messiah. He suffered and died voluntarily on the cross for our sins in our place, was raised from the dead and exalted as Priest in the heavenly sanctuary to minister for us. He will come again in glory for the final deliverance of His people and the restoration of all things.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.theSon.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.theSon.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 40 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 40</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.theHolySpirit.title">
+      <segment>
+        <source>Бог-Свети Дух</source>
+        <target>The Holy Spirit</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.theHolySpirit.body">
+      <segment>
+        <source> Бог, Вечният Дух, действа с Отец и Сина при сътворение-то, въплъщението и изкуплението. Той вдъхновява писателите на Писанията, Той изпълва живота на Христос със сила. Изпитва и осъжда човешките същества, а онези, които откликнат, биват преобразени по подобие на Бог. Изпратен от Отец и Сина, за да бъде винаги с Неговите деца, Той дава духовни дарби на църквата, дава ѝ сили да носи Христовото свидетелство и в хармония с Писанията я води към истината. </source>
+        <target>God, the Eternal Spirit, acts with the Father and the Son in creation, the incarnation and redemption. He inspired the writers of Scripture and filled the life of Christ with power. He convicts and judges human beings, and those who respond are transformed into God's likeness. Sent by the Father and the Son to be always with His children, He gives spiritual gifts to the church, empowers it to bear witness for Christ and, in harmony with the Scriptures, leads it into truth.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.theHolySpirit.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.theHolySpirit.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 66 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 66</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.seo.title">
+      <segment>
+        <source>Бог</source>
+        <target>God</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.seo.description">
+      <segment>
+        <source>Бог е един, вечен и всемогъщ: Отец, Син и Свети Дух. Разберете библейското учение за Бога, Неговия характер и Неговите дела.</source>
+        <target>God is one, eternal and almighty: Father, Son and Holy Spirit. Discover the biblical teaching about God, His character and His works.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.seo.keyword.god">
+      <segment>
+        <source>Бог</source>
+        <target>God</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.seo.keyword.trinity">
+      <segment>
+        <source>Света Троица</source>
+        <target>Holy Trinity</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.seo.keyword.father">
+      <segment>
+        <source>Отец</source>
+        <target>Father</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.seo.keyword.son">
+      <segment>
+        <source>Син</source>
+        <target>Son</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.god.seo.keyword.holySpirit">
+      <segment>
+        <source>Свети Дух</source>
+        <target>Holy Spirit</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.humanity.heading">
+      <segment>
+        <source>Доктрината за човека</source>
+        <target>The Doctrine of Humanity</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.humanity.creation.title">
+      <segment>
+        <source>Сътворението</source>
+        <target>Creation</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.humanity.creation.body">
+      <segment>
+        <source> Бог е създател на всички неща и открива в Писанието съзидателната Си дейност. В шест дни Господ създава „небето и земята” и всички живи същества на земята и си почива в седмия ден на тази първа седмица. Така Той установява съботата като постоянен паметник на Своето завършено творческо дело. Първият мъж и първата жена са направени по подобие на Бог като корона на цялото създание. Дадена им е власт над света и им е възложена отговорността да се грижат за него. Когато светът е завършен, той е „твърде добър” и прогласява Божията слава. </source>
+        <target>God is the Creator of all things and reveals His creative activity in Scripture. In six days the Lord made “the heavens and the earth” and all living creatures on earth, and rested on the seventh day of that first week. Thus He established the Sabbath as a lasting memorial of His completed work of creation. The first man and the first woman were made in God's likeness as the crown of all creation. They were given dominion over the world and entrusted with the responsibility to care for it. When the world was finished, it was “very good” and declares God's glory.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.humanity.creation.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.humanity.creation.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 76 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 76</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.humanity.natureOfHumanity.title">
+      <segment>
+        <source> Естеството на човека </source>
+        <target>The Nature of Humanity</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.humanity.natureOfHumanity.body">
+      <segment>
+        <source> Мъжът и жената са сътворени по Божи образ със своя индивидуалност, със свободата и силата да мислят и да действат. Макар и създадени като свободни същества, всеки от тях представлява неделимо единство от тяло, ум и дух, зависими от Бог за своя живот и дишане, и всичко останало. Когато нашите първи родители не се подчиняват на Бог, те отричат своята зависимост от Него и падат от високото си положение на близост с Него. Божият образ в тях е помрачен и те стават подвластни на смъртта. Потомците им споделят тяхното паднало естество и последиците от него. Те се раждат със слабости и склонности към злото. Но Бог чрез Христос примирява света със Себе Си и чрез Своя Дух възстановява у каещите се грешници образа на техния Творец. Създадени за слава на Бог, те са призовани да Го обичат и да се обичат един друг, както и да се грижат за природата около себе си. </source>
+        <target>Man and woman were created in God's image with individuality and with the freedom and power to think and to act. Although created as free beings, each is an indivisible unity of body, mind and spirit, dependent on God for life, breath and everything else. When our first parents disobeyed God, they denied their dependence on Him and fell from their high position of fellowship with Him. The image of God in them was marred, and they became subject to death. Their descendants share their fallen nature and its consequences; they are born with weaknesses and tendencies to evil. But God, through Christ, reconciles the world to Himself and through His Spirit restores in repentant sinners the image of their Creator. Created for God's glory, they are called to love Him, to love one another and to care for the natural world around them.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.humanity.natureOfHumanity.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.humanity.natureOfHumanity.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 88 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 88</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.humanity.seo.title">
+      <segment>
+        <source>Човекът</source>
+        <target>Humanity</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.humanity.seo.description">
+      <segment>
+        <source>Човекът е създаден по Божи образ с достойнство, свобода и призвание. Научете какво учи Библията за произхода и смисъла на човешкия живот.</source>
+        <target>Humanity was created in God's image with dignity, freedom and purpose. Discover what the Bible teaches about the origin and meaning of human life.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.humanity.seo.keyword.humanity">
+      <segment>
+        <source>човекът</source>
+        <target>humanity</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.humanity.seo.keyword.creation">
+      <segment>
+        <source>сътворение</source>
+        <target>creation</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.humanity.seo.keyword.imageOfGod">
+      <segment>
+        <source>Божи образ</source>
+        <target>image of God</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.humanity.seo.keyword.meaningOfLife">
+      <segment>
+        <source>смисъл на живота</source>
+        <target>meaning of life</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.heading">
+      <segment>
+        <source>Доктрината за християнския живот</source>
+        <target>The Doctrine of the Christian Life</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.theLawOfGod.title">
+      <segment>
+        <source>Божият закон</source>
+        <target>The Law of God</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.theLawOfGod.body">
+      <segment>
+        <source> Великите принципи на Божия закон са въплътени в Десетте заповеди и са осъществени като пример в живота на Христос. Те изразяват Божията любов, воля и цели относно човешкото поведение и взаимоотношения и са задължителни за всички хора от всяка епоха. Тези принципи са основа на Божия завет с Неговия народ и стандарт в Божия съд. Чрез посредничеството на Светия Дух те посочват греха и пробуждат чувството за необходимост от един Спасител. Спасението е изцяло по благодат, а не чрез дела, но неговият плод е послушание на заповедите. Това послушание развива християнски характер и спомага за човешкото благополучие. То е доказателство за нашата любов към Господ и за грижата ни към ближния. Послушанието чрез вяра спомага силата на Христос да преобразява живота и поради това укрепва християнското свидетелство. </source>
+        <target>The great principles of God's law are embodied in the Ten Commandments and demonstrated as an example in the life of Christ. They express God's love, will and purposes concerning human conduct and relationships and are binding on all people in every age. These principles are the foundation of God's covenant with His people and the standard in God's judgment. Through the ministry of the Holy Spirit they point out sin and awaken a sense of the need for a Savior. Salvation is wholly by grace, not by works, but its fruit is obedience to the commandments. This obedience develops Christian character and contributes to human well-being. It is evidence of our love for the Lord and our care for our neighbor. Obedience through faith allows Christ's power to transform lives and therefore strengthens Christian witness.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.theLawOfGod.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.theLawOfGod.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 270 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 270</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.theSabbath.title">
+      <segment>
+        <source>Съботата</source>
+        <target>The Sabbath</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.theSabbath.body">
+      <segment>
+        <source> След шестте дни на Сътворението благодетелният Творец си почива на седмия ден и учредява съботата за всички хора като паметник на Сътворението. Четвъртата заповед от Божия непроменим закон изисква съблюдаване на този седми ден – събота – като ден за почивка, поклонение и служба в съгласие с учението и практиката на Исус, Господаря на съботата. Съботата е ден за радостно общение на вярващите с Бог и един с друг. Тя е символ на нашето изкупление от Христос, белег за нашето освещение, знак за нашата вярност, предвкусване на вечното бъдеще в Божието царство. Съботата е Божи постоянен знак за вечния завет между Него и народа Му. Радостното съблюдаване на това свято време от вечер до вечер, от залез до залез слънце, е честване на Божието творческо и изкупително дело. </source>
+        <target>After the six days of Creation, the beneficent Creator rested on the seventh day and instituted the Sabbath for all people as a memorial of Creation. The fourth commandment of God's unchangeable law requires the observance of this seventh day, the Sabbath, as a day of rest, worship and service in harmony with the teaching and practice of Jesus, the Lord of the Sabbath. The Sabbath is a day of joyful fellowship of believers with God and with one another. It is a symbol of our redemption in Christ, a sign of our sanctification, a token of our loyalty and a foretaste of the eternal future in God's kingdom. The Sabbath is God's perpetual sign of the everlasting covenant between Him and His people. The joyful observance of this holy time from evening to evening, from sunset to sunset, is a celebration of God's creative and redemptive work.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.theSabbath.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.theSabbath.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 288 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 288</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.stewardship.title">
+      <segment>
+        <source>Настойничеството</source>
+        <target>Stewardship</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.stewardship.body">
+      <segment>
+        <source> Ние сме Божии настойници, на които са поверени време и възможности, способности и притежания, както и благословенията на земята и нейните богатства. Ние сме отговорни пред Бога за тяхното подходящо използване. Признаваме Божията собственост, като служим вярно на Него и на нашите ближни, като връщаме десятъците и даваме приношения за провъзгласяване на Неговото евангелие и за поддържане и развитие на Неговата църква. Настойничеството е привилегия, дадена ни от Бог, за да ни възпита в любов и победа над егоизма и алчността. Настойникът се радва на благословенията, които другите получават в резултат на верността му. </source>
+        <target>We are God's stewards, entrusted with time and opportunities, abilities and possessions, as well as the blessings of the earth and its riches. We are accountable to God for their proper use. We acknowledge God's ownership by serving Him and our neighbors faithfully, returning tithes and giving offerings for the proclamation of His gospel and for the support and advancement of His church. Stewardship is a privilege given to us by God to train us in love and victory over selfishness and greed. The steward rejoices in the blessings that others receive as a result of his faithfulness.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.stewardship.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.stewardship.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 310 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 310</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.christianBehavior.title">
+      <segment>
+        <source> Християнско поведение </source>
+        <target>Christian Behavior</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.christianBehavior.body">
+      <segment>
+        <source> Ние сме призовани да бъдем благочестиви хора, които мислят, чувстват и са в хармония с принципите на небето. За да може Духът да пресътвори в нас характера на нашия Господ, ние ще вършим тези неща, които ще дадат на живота ни христоподобна чистота, здраве и радост. Това означава, че нашите забавления би трябвало да бъдат съобразени с най-възвишените критерии за християнски вкус и красота. Докато признаваме различията в културата, облеклото ни трябва да бъде прилично, обикновено, скромно и чисто, подобаващо на хора, чиято истинска красота не се състои във външно украшение, а в нетленната красота на един благороден и смирен дух. Това означава също, че след като нашето тяло е храм на Светия Дух, ние трябва да се грижим за него разумно. Заедно с достатъчно упражнения и почивка трябва да възприемем възможно най-здравословната диета и да се въздържаме от нечистите и вредни храни, за които Писанието говори. Тъй като алкохолните напитки, тютюнът и своеволната употреба на лекарства и наркотици са опасни за нашето здраве, следва да се въздържаме и от тях. Ние трябва да приемаме нещата, които поставят нашите мисли и тела под ръководството и дисциплината на Христос, Който желае да бъдем здрави, радостни, разумни и добри. </source>
+        <target>We are called to be godly people who think, feel and live in harmony with the principles of heaven. So that the Spirit may recreate in us the character of our Lord, we will do those things that will bring Christlike purity, health and joy to our lives. This means that our entertainment should be in keeping with the highest standards of Christian taste and beauty. While acknowledging cultural differences, our clothing should be decent, simple, modest and clean, befitting people whose true beauty does not consist in outward adornment but in the imperishable beauty of a gentle and humble spirit. This also means that since our body is the temple of the Holy Spirit, we should care for it sensibly. Along with adequate exercise and rest, we should adopt the most healthful diet possible and abstain from unclean and harmful foods mentioned in Scripture. Since alcoholic beverages, tobacco and the arbitrary use of medicines and drugs are harmful to our health, we should abstain from them as well. We should accept those things that place our thoughts and bodies under the guidance and discipline of Christ, who desires us to be healthy, joyful, sensible and good.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.christianBehavior.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.christianBehavior.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 322 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 322</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.marriageAndFamily.title">
+      <segment>
+        <source> Бракът и семейството </source>
+        <target>Marriage and the Family</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.marriageAndFamily.body">
+      <segment>
+        <source> Бракът е учреден от Бог в Едем и утвърден от Исус като доживотен съюз на интимна връзка между мъжа и жената. За християнина бракът означава предаване както на Бог, така и на съпруга, и той би трябвало да бъде сключван само между партньори, които споделят една и съща вяра. Взаимната любов, почит, уважение и отговорност са тъканта на тази връзка, която трябва да отразява любовта, светостта, близостта и непреходността на връзката между Христос и Неговата църква. Относно развода Исус учи, че този, който се развежда, освен поради прелюбодейство, и сключва брак с друго лице, извършва прелюбодейство. Въпреки че някои семейни връзки не оправдават очакванията за този идеал, брачните партньори, които се посвещават напълно един на друг в Христос, могат да достигнат единство в любовта чрез ръководството на Духа и подкрепата на църквата. Бог благославя семейството и очаква неговите членове да си помагат взаимно по пътя към пълната зрелост. Родителите трябва да възпитават децата си да обичат Господ и да Му се покоряват. Чрез своя пример и думи те следва да ги учат, че Христос е обичащ и дисциплиниращ. Винаги нежен и грижовен, Той иска да станем членове на Неговото тяло, Божието семейство. Задълбочаващата се семейна близост е един от белезите на последната евангелска вест. </source>
+        <target>Marriage was instituted by God in Eden and confirmed by Jesus as a lifelong union of intimate companionship between a man and a woman. For the Christian, marriage means commitment both to God and to the spouse, and it should be entered into only between partners who share the same faith. Mutual love, honor, respect and responsibility are the fabric of this relationship, which should reflect the love, holiness, intimacy and permanence of the relationship between Christ and His church. Regarding divorce, Jesus taught that anyone who divorces, except for sexual immorality, and marries another commits adultery. Although some family relationships do not live up to the expectations of this ideal, married partners who are wholly committed to one another in Christ can achieve unity in love through the guidance of the Spirit and the support of the church. God blesses the family and expects its members to help one another on the path to full maturity. Parents should train their children to love the Lord and obey Him. By their example and words they should teach them that Christ is loving and disciplining. Always gentle and caring, He wants us to become members of His body, the family of God. Deepening family closeness is one of the marks of the final gospel message.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.marriageAndFamily.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.marriageAndFamily.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 340 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 340</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.seo.title">
+      <segment>
+        <source>Християнският живот</source>
+        <target>The Christian Life</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.seo.description">
+      <segment>
+        <source>Християнският живот се изразява в любов, послушание и служба. Научете основните библейски принципи за ежедневния живот с Бога.</source>
+        <target>The Christian life is expressed in love, obedience and service. Learn the basic biblical principles for daily life with God.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.seo.keyword.christianLife">
+      <segment>
+        <source>християнски живот</source>
+        <target>Christian life</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.seo.keyword.love">
+      <segment>
+        <source>любов</source>
+        <target>love</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.seo.keyword.obedience">
+      <segment>
+        <source>послушание</source>
+        <target>obedience</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.seo.keyword.service">
+      <segment>
+        <source>служба</source>
+        <target>service</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.living.seo.keyword.spiritualGrowth">
+      <segment>
+        <source>духовен растеж</source>
+        <target>spiritual growth</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.heading">
+      <segment>
+        <source>Доктрината за събитията от последното време</source>
+        <target>The Doctrine of Last-Day Events</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.christHeavenlySanctuary.title">
+      <segment>
+        <source> Службата на Христос в небесното светилище </source>
+        <target>Christ’s Ministry in the Heavenly Sanctuary</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.christHeavenlySanctuary.body">
+      <segment>
+        <source> В небето има светилище, истинското светилище, което Бог е установил, а не човек. В него Исус служи за нас, като предоставя на разположение на вярващите ползите, предлагани от Неговата изкупителна жертва, принесена веднъж завинаги на кръста. Въведен е в длъжност като наш велик Първосвещеник и започва Своята посредническа служба след възнесението Си. В 1844 г., в края на пророческия период от 2300 дни, Той навлиза във втората и последна фаза на изкупителната Си служба. Тя е дело на изследователен съд, част от окончателното ликвидиране на греха, символизирано чрез очистването на старото еврейско светилище в Деня на умилостивението. В тази символична служба светилището се е очиствало с кръв от жертвени животни, но небесните неща се очистват със съвършената жертва на Исусовата кръв. На небесните разумни същества изследователният съд открива кой измежду мъртвите е заспал в Христос и се счита достоен да има дял в първото възкресение. Открива кой измежду живите е пребъдвал в Христос, пазил е заповедите на Бог и вярата в Исус и чрез Него може да бъде преселен във вечното Му царство. Този съд защитава Божията справедливост, проявяваща се при спасяване на вярващите в Исус. Съдът обявява, че останалите верни на Бог ще приемат царството. С края на тази Христова служба приключва благодатното време преди Пришествието. </source>
+        <target>In heaven there is a sanctuary, the true sanctuary that God established, not man. In it Jesus ministers for us, making available to believers the benefits offered by His atoning sacrifice, offered once for all on the cross. He was inaugurated as our great High Priest and began His intercessory ministry after His ascension. In 1844, at the end of the prophetic period of 2300 days, He entered the second and final phase of His atoning ministry. It is a work of investigative judgment, part of the final elimination of sin, symbolized by the cleansing of the ancient Hebrew sanctuary on the Day of Atonement. In that symbolic service the sanctuary was cleansed with the blood of sacrificial animals, but the heavenly things are cleansed with the perfect sacrifice of Jesus' blood. To the heavenly intelligences, the investigative judgment reveals who among the dead have fallen asleep in Christ and are counted worthy to have part in the first resurrection. It reveals who among the living have abided in Christ, kept God's commandments and the faith of Jesus, and through Him can be translated into His eternal kingdom. This judgment vindicates God's justice as shown in saving believers in Jesus. It declares that the remaining faithful to God will receive the kingdom. With the end of this ministry of Christ, the time of grace before the coming ends.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.christHeavenlySanctuary.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.christHeavenlySanctuary.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 360 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 360</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.christSecondComing.title">
+      <segment>
+        <source> Второто идване на Христос </source>
+        <target>The Second Coming of Christ</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.christSecondComing.body">
+      <segment>
+        <source> Второто идване на Христос е блажената надежда на църквата, величествената кулминационна точка на евангелието. Идването на Спасителя ще бъде буквално, лично, видимо и всесветско. Когато Той дойде, праведните мъртви ще бъдат възкресени и заедно с праведните живи ще бъдат прославени и взети на небето, а нечестивите ще загинат. Почти пълното изпълнение на повечето страни от пророчеството, заедно с настоящото състояние на света, показват, че идването на Христос предстои. Времето за това събитие не е посочено и затова сме увещавани да бъдем готови по всяко време. </source>
+        <target>The second coming of Christ is the blessed hope of the church, the glorious climax of the gospel. The Savior's coming will be literal, personal, visible and worldwide. When He comes, the righteous dead will be resurrected and, together with the righteous living, will be glorified and taken to heaven, while the ungodly will perish. The near fulfillment of most aspects of prophecy, together with the present state of the world, shows that Christ's coming is near. The time of this event has not been revealed, and therefore we are exhorted to be ready at all times.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.christSecondComing.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.christSecondComing.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 382 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 382</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.deathAndResurrection.title">
+      <segment>
+        <source> Смърт и възкресение </source>
+        <target>Death and Resurrection</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.deathAndResurrection.body">
+      <segment>
+        <source> Заплатата на греха е смърт. Но Бог, Който единствен е безсмъртен, ще даде вечен живот на Своите изкупени. До този ден смъртта е несъзнателно състояние за всички хора. Когато Христос, нашият живот, се яви, възкресените и живите праведни ще бъдат прославени и грабнати да посрещнат своя Господ. Второто възкресение, възкресението на нечестивите, ще стане хиляда години по-късно. </source>
+        <target>The wages of sin is death. But God, who alone is immortal, will give eternal life to His redeemed. Until that day, death is an unconscious state for all people. When Christ, our life, appears, the resurrected and living righteous will be glorified and caught up to meet their Lord. The second resurrection, the resurrection of the ungodly, will take place a thousand years later.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.deathAndResurrection.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.deathAndResurrection.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 398 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 398</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.millennium.title">
+      <segment>
+        <source> Хилядолетието и краят на греха </source>
+        <target>The Millennium and the End of Sin</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.millennium.body">
+      <segment>
+        <source> Милениумът е хилядагодишното царуване на Христос с Неговите светии в небето между първото и второто възкресение. През това време нечестивите мъртви ще бъдат съдени; земята ще запустее съвсем, без човешки същества, но окупирана от Сатана и неговите ангели. В края Христос с Неговите светии и Светият град ще слязат от небето на Земятa. Неправедните мъртви ще бъдат възкресени и Сатана с ангелите му ще обкръжат града, но огън от Бог ще ги унищожи и ще очисти земята. Вселената по този начин ще бъде освободена от греха и грешниците завинаги. </source>
+        <target>The millennium is the thousand-year reign of Christ with His saints in heaven between the first and second resurrections. During this time the ungodly dead will be judged; the earth will be completely desolate, without human beings, but occupied by Satan and his angels. At the end, Christ with His saints and the holy city will descend from heaven to earth. The unrighteous dead will be resurrected, and Satan with his angels will surround the city, but fire from God will consume them and cleanse the earth. The universe will thus be freed from sin and sinners forever.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.millennium.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.millennium.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 412 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 412</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.newEarth.title">
+      <segment>
+        <source>Новата земя</source>
+        <target>The New Earth</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.newEarth.body">
+      <segment>
+        <source> На новата земя, в която ще обитава правда, Бог ще осигури вечен дом за изкупените и съвършена среда за вечен живот, любов, радост и познание в Неговото присъствие. Защото тук сам Бог ще обитава с народа Си, а страданието и смъртта ще са отминали. Великата борба ще бъде завършена и грях няма да има вече. Всички неща, живи и неодушевени, ще свидетелстват, че Бог е любов; и Той ще царува вечно. Амин. </source>
+        <target>On the new earth, in which righteousness will dwell, God will provide an eternal home for the redeemed and a perfect environment for eternal life, love, joy and knowledge in His presence. For here God Himself will dwell with His people, and suffering and death will have passed away. The great controversy will be ended, and sin will be no more. All things, living and inanimate, will declare that God is love; and He will reign forever. Amen.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.newEarth.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.newEarth.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 426 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 426</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.seo.title">
+      <segment>
+        <source>Последните събития</source>
+        <target>Last-Day Events</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.seo.description">
+      <segment>
+        <source>Библията говори за Второто пришествие, възкресението и новото творение. Вижте какво учи Писанието за последните събития.</source>
+        <target>The Bible speaks about the Second Coming, the resurrection and the new creation. See what Scripture teaches about last-day events.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.seo.keyword.lastDayEvents">
+      <segment>
+        <source>последни събития</source>
+        <target>last-day events</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.seo.keyword.secondComing">
+      <segment>
+        <source>Второ пришествие</source>
+        <target>Second Coming</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.seo.keyword.resurrection">
+      <segment>
+        <source>възкресение</source>
+        <target>resurrection</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.restoration.seo.keyword.newCreation">
+      <segment>
+        <source>ново творение</source>
+        <target>new creation</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.heading">
+      <segment>
+        <source>Доктрината за спасението</source>
+        <target>The Doctrine of Salvation</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.greatControversy.title">
+      <segment>
+        <source> Великата борба </source>
+        <target>The Great Controversy</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.greatControversy.body">
+      <segment>
+        <source> Цялото човечество сега е въвлечено в една велика борба между Христос и Сатана относно характера на Бог, на Неговия закон и на властта Му над Вселената. Този конфликт започва в небето, когато едно сътворено същество, надарено със свобода на избора, обзето от желание за себевъздигане, става сатана, противник на Бог, и повежда в бунт част от ангелите. Той въвежда бунтовнически дух в този свят, въвличайки Адам и Ева в грях. Този грях довежда до изкривяване на Божия образ в човека, до объркване в сътворения свят и унищожаването му по време на световния потоп. Наблюдаван от цялата Вселена, този свят става арена за конфликта на Вселената, в края на който Бог на любовта ще докаже Своята правда. За да помогне на народа Си в тази борба, Христос изпраща Светия Дух и верните Си ангели да го ръководят, закрилят и пазят по пътя към спасението. </source>
+        <target>All humanity is now involved in a great controversy between Christ and Satan over the character of God, His law and His authority over the universe. This conflict began in heaven when a created being endowed with freedom of choice, moved by a desire for self-exaltation, became Satan, God's adversary, and led a portion of the angels into rebellion. He introduced a spirit of rebellion into this world by leading Adam and Eve into sin. This sin led to the distortion of God's image in humanity, to disorder in the created world and to its destruction during the worldwide flood. Observed by the whole universe, this world has become the arena of the cosmic conflict, at the end of which the God of love will demonstrate His righteousness. To help His people in this struggle, Christ sends the Holy Spirit and His faithful angels to guide, protect and guard them on the way to salvation.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.greatControversy.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.greatControversy.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 110 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 110</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.lifeOfJesus.title">
+      <segment>
+        <source> Животът, смъртта и възкресението на Христос </source>
+        <target>The Life, Death and Resurrection of Christ</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.lifeOfJesus.body">
+      <segment>
+        <source> Чрез Христовия живот на съвършено послушание към Божията воля, чрез Христовото страдание, смърт и възкресението Бог осигурява единственото средство на умилостивение за човешкия грях, така че хората, които чрез вяра приемат тази жертва, да имат вечен живот, а цялото творение да може по-добре да разбере безкрайната и свята любов на Създателя. Тази съвършена жертва доказва справедливостта на Божия закон и благодатта на Неговия характер, защото тя не само осъжда греха ни, но и осигурява нашето прощение. Смъртта на Христос е заместническа и изкупителна, примиряваща и преобразяваща. Възкресението на Христос провъзгласява Божия триумф над силите на злото, а на онези, които приемат умилостивението, осигурява крайната победа над греха и смъртта. Тя декларира божествеността на Исус Христос, пред Когото всяко коляно на небесата и на земята ще се преклони. </source>
+        <target>Through Christ's life of perfect obedience to God's will, and through His suffering, death and resurrection, God provides the only means of atonement for human sin, so that those who by faith accept this sacrifice may have eternal life and all creation may better understand the infinite and holy love of the Creator. This perfect sacrifice proves the justice of God's law and the grace of His character, for it not only condemns our sin but also provides our forgiveness. The death of Christ is substitutionary and atoning, reconciling and transforming. The resurrection of Christ proclaims God's triumph over the forces of evil and gives those who accept the atonement the final victory over sin and death. It declares the divinity of Jesus Christ, before whom every knee in heaven and on earth will bow.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.lifeOfJesus.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.lifeOfJesus.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 120 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 120</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.experienceOfSalvation.title">
+      <segment>
+        <source> Опитността на спасението </source>
+        <target>The Experience of Salvation</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.experienceOfSalvation.body">
+      <segment>
+        <source> В безкрайната си любов и милост Бог е направил така, че Христос, Който не е познавал грях, да стане грях за нас, за да можем чрез Него ние да станем Божия правда. Водени от Светия Дух, чувстваме нашата нужда, признаваме греховността си, покайваме се от греховете си и упражняваме вяра в Исус като Господ и Христос, Заместник и Пример. Тази вяра, която води към спасение, идва чрез божествената сила на Словото и е дар на Божията благодат. Чрез Христос ние сме оправдани, осиновени като Божии синове и дъщери и освободени от господството на греха. Чрез Духа ние биваме новородени и осветени. Духът обновява умовете ни, изписва Божия закон на любовта в сърцата ни и ни дава сила да живеем свят живот. Пребъдвайки в Него, ставаме участници на Божественото естество и получаваме увереността, че ще бъдем спасени сега и в съда. </source>
+        <target>In His infinite love and mercy God made it possible for Christ, who knew no sin, to become sin for us, so that through Him we might become God's righteousness. Led by the Holy Spirit, we feel our need, acknowledge our sinfulness, repent of our sins and exercise faith in Jesus as Lord and Christ, Substitute and Example. This faith that leads to salvation comes through the divine power of the Word and is a gift of God's grace. Through Christ we are justified, adopted as God's sons and daughters and freed from the dominion of sin. Through the Spirit we are born again and sanctified. The Spirit renews our minds, writes God's law of love on our hearts and gives us power to live a holy life. Abiding in Him, we become partakers of the divine nature and receive the assurance that we are saved now and in the judgment.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.experienceOfSalvation.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.experienceOfSalvation.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 134 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 134</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.growingInChrist.title">
+      <segment>
+        <source> Израстване в Христос </source>
+        <target>Growing in Christ</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.growingInChrist.body">
+      <segment>
+        <source> Чрез смъртта Си на кръста Исус триумфира над силите на злото. Този, Който подчинява демонските духове по време на земната Си служба, съкрушава тяхната сила и осигурява окончателната им гибел. Исусовата победа ни прави победители над злите сили, които все още се стремят да ни контролират, когато живеем с Него в мир и имамe радост и увереност в любовта Му. Сега Светият Дух обитава в нас и ни дава сила. Когато сме непрестанно посветени на Исус като наш Спасител и Господ, ние биваме освободени от бремето на миналите си дела. Преставаме да живеем в тъмнина, страх от злите сили, невежество и обезсърчение от безсмислието на предишния ни начин на живот. В тази нова свобода в Исус ние сме призовани да израснем по подобие на Неговия характер, да общуваме с Него чрез ежедневна молитва, да се храним от Словото Му, да размишляваме върху него и върху Божието провидение, да Му пеем хваления, да се събираме за поклонение и да участваме в мисията на църквата. Когато се раздаваме и служим с любов на хората около нас, и свидетелстваме за Божието спасение, Неговото постоянно присъствие в нас чрез Духа превръща всеки миг от живота ни и всяка задача в духовно преживяване. </source>
+        <target>Through His death on the cross Jesus triumphed over the forces of evil. The One who subdued demonic spirits during His earthly ministry broke their power and secured their final doom. Jesus' victory makes us overcomers over the evil powers that still seek to control us when we live with Him in peace and have joy and assurance in His love. Now the Holy Spirit dwells in us and gives us strength. When we are continually surrendered to Jesus as our Savior and Lord, we are freed from the burden of past deeds. We cease living in darkness, fear of evil powers, ignorance and discouragement over the meaninglessness of our former way of life. In this new freedom in Jesus we are called to grow in the likeness of His character, to commune with Him through daily prayer, to feed on His Word, to meditate on it and on God's providence, to sing His praises, to gather for worship and to participate in the mission of the church. As we give of ourselves and serve the people around us in love, and witness to God's salvation, His constant presence in us through the Spirit turns every moment of our lives and every task into a spiritual experience.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.growingInChrist.refsLabel">
+      <segment>
+        <source>Библейски препратки:</source>
+        <target>Bible references:</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.growingInChrist.source">
+      <segment>
+        <source> Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 150 </source>
+        <target>Seventh-day Adventists Believe. Sofia, 2013: El Uay, p. 150</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.seo.title">
+      <segment>
+        <source>Спасението</source>
+        <target>Salvation</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.seo.description">
+      <segment>
+        <source>Спасението е дар по благодат чрез вяра в Исус Христос. Разберете Божия план за спасение, покаянието и новия живот.</source>
+        <target>Salvation is a gift by grace through faith in Jesus Christ. Understand God's plan of salvation, repentance and the new life.</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.seo.keyword.salvation">
+      <segment>
+        <source>спасение</source>
+        <target>salvation</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.seo.keyword.grace">
+      <segment>
+        <source>благодат</source>
+        <target>grace</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.seo.keyword.faithInJesus">
+      <segment>
+        <source>вяра в Исус</source>
+        <target>faith in Jesus</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.seo.keyword.repentance">
+      <segment>
+        <source>покаяние</source>
+        <target>repentance</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.salvation.seo.keyword.newLife">
+      <segment>
+        <source>нов живот</source>
+        <target>new life</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.doctrine.seo.keyword.adventistBeliefs">
+      <segment>
+        <source>адвентни вярвания</source>
+        <target>Adventist beliefs</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.doctrine.seo.keyword.biblicalTeachings">
+      <segment>
+        <source>библейски учения</source>
+        <target>biblical teachings</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.doctrine.seo.socialTitle">
+      <segment>
+        <source><ph id="0" equiv="doctrineTitle" disp="doctrine.title"/>: библейското учение</source>
+        <target><ph id="0" equiv="doctrineTitle" disp="doctrine.title"/>: Bible teaching</target>
+      </segment>
+    </unit>
     <unit id="blog.title">
       <segment>
         <source>Блог</source>
@@ -823,6 +1897,12 @@
         <target>Quarterly lessons for Sabbath School and group discussions. Study the Bible with us every Saturday.</target>
       </segment>
     </unit>
+    <unit id="common.bulgarianOnly">
+      <segment>
+        <source>Само на български</source>
+        <target>Bulgarian only</target>
+      </segment>
+    </unit>
     <unit id="shell.languageSwitcher.label">
       <segment>
         <source>Избор на език</source>
@@ -833,12 +1913,6 @@
       <segment>
         <source>Зареждане...</source>
         <target>Loading...</target>
-      </segment>
-    </unit>
-    <unit id="common.bulgarianOnly">
-      <segment>
-        <source>Само на български</source>
-        <target>Bulgarian only</target>
       </segment>
     </unit>
     <unit id="modal.close">
@@ -1023,7 +2097,7 @@
     </unit>
     <unit id="audioPlayer.seekValue">
       <segment>
-        <source><ph id="0" equiv="current" disp="this.formatTime(this.currentTime)"/> от <ph id="1" equiv="total" disp="this.formatTime(this.duration)"/></source>
+        <source><ph id="0" equiv="current" disp="current"/> от <ph id="1" equiv="total" disp="total"/></source>
         <target><ph id="0" equiv="current" disp="this.formatTime(this.currentTime)"/> of <ph id="1" equiv="total" disp="this.formatTime(this.duration)"/></target>
       </segment>
     </unit>

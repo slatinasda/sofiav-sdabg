@@ -49,7 +49,7 @@ import type { AppLocale } from '../../i18n/locale';
 
 const PREFERRED_BIBLE_TRANSLATIONS: Record<AppLocale, string> = {
   bg: 'RIBBD',
-  en: 'KJV',
+  en: 'NKJV',
 };
 // Lesson audio always targets the first day of the lesson.
 const AUDIO_TARGET_DAY = '01';

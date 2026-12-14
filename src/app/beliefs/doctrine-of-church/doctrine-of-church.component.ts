@@ -1,9 +1,11 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { SeoService } from '../../shared/services/seo.service';
+import { BibleGatewayUrlPipe, BibleRefLabelPipe } from '../bible-ref.pipe';
 import { doctrinePageMeta } from '../doctrine-seo';
 
 @Component({
   standalone: true,
+  imports: [BibleGatewayUrlPipe, BibleRefLabelPipe],
   selector: 'app-doctrine-of-church',
   templateUrl: './doctrine-of-church.component.html',
   styleUrls: ['./doctrine-of-church.component.scss'],
@@ -15,10 +17,15 @@ export class DoctrineOfChurchComponent implements OnInit {
     this.seo.setPageMeta(
       doctrinePageMeta({
         slug: 'church',
-        title: 'Църквата',
-        description:
-          'Църквата е Христовото тяло, общност от вярващи, призвана да обича, служи и свидетелства. Научете библейското учение за църквата.',
-        keywords: ['църква', 'Христовото тяло', 'общност', 'служене', 'свидетелство'],
+        title: $localize`:@@beliefs.church.seo.title:Църквата`,
+        description: $localize`:@@beliefs.church.seo.description:Църквата е Христовото тяло, общност от вярващи, призвана да обича, служи и свидетелства. Научете библейското учение за църквата.`,
+        keywords: [
+          $localize`:@@beliefs.church.seo.keyword.church:църква`,
+          $localize`:@@beliefs.church.seo.keyword.bodyOfChrist:Христовото тяло`,
+          $localize`:@@beliefs.church.seo.keyword.community:общност`,
+          $localize`:@@beliefs.church.seo.keyword.service:служене`,
+          $localize`:@@beliefs.church.seo.keyword.witness:свидетелство`,
+        ],
       }),
     );
   }

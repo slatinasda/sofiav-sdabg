@@ -1,15 +1,15 @@
 <div class="title-divider">
-  <h3><span>Доктрината за християнския живот</span></h3>
+  <h3><span i18n="@@beliefs.living.heading">Доктрината за християнския живот</span></h3>
 </div>
 
 <div class="teachings">
   <article class="teaching" id="the-law-of-god">
     <div class="teaching-header">
       <span class="teaching-number">19</span>
-      <h4 class="teaching-title">Божият закон</h4>
+      <h4 class="teaching-title" i18n="@@beliefs.living.theLawOfGod.title">Божият закон</h4>
     </div>
 
-    <p>
+    <p i18n="@@beliefs.living.theLawOfGod.body">
       Великите принципи на Божия закон са въплътени в Десетте заповеди и са осъществени като пример
       в живота на Христос. Те изразяват Божията любов, воля и цели относно човешкото поведение и
       взаимоотношения и са задължителни за всички хора от всяка епоха. Тези принципи са основа на
@@ -22,85 +22,100 @@
     </p>
 
     <p class="teaching-refs">
-      <span class="teaching-refs-label">Библейски препратки:</span>
-      <a
-        class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%98%D0%B7%D1%85%D0%BE%D0%B4%2020%3A1-17&version=BPB"
-        target="_blank"
-        >Изх. 20:1-17</a
+      <span class="teaching-refs-label" i18n="@@beliefs.living.theLawOfGod.refsLabel"
+        >Библейски препратки:</span
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%9F%D1%81%D0%B0%D0%BB%D0%BC%D0%B8%2040%3A7-8&version=BPB"
+        [href]="'Изход 20:1-17' | bibleGatewayUrl"
         target="_blank"
-        >Пс. 40:7-8</a
+        rel="noopener noreferrer"
+        >{{ 'Изх. 20:1-17' | bibleRefLabel: 'Изход 20:1-17' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%9C%D0%B0%D1%82%D0%B5%D0%B9%2022%3A36-40&version=BPB"
+        [href]="'Псалми 40:7-8' | bibleGatewayUrl"
         target="_blank"
-        >Мат. 22:36-40</a
+        rel="noopener noreferrer"
+        >{{ 'Пс. 40:7-8' | bibleRefLabel: 'Псалми 40:7-8' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%92%D1%82%D0%BE%D1%80%D0%BE%D0%B7%D0%B0%D0%BA%D0%BE%D0%BD%D0%B8%D0%B5%2028%3A1-14&version=BPB"
+        [href]="'Матей 22:36-40' | bibleGatewayUrl"
         target="_blank"
-        >Вт. 28:1-14</a
+        rel="noopener noreferrer"
+        >{{ 'Мат. 22:36-40' | bibleRefLabel: 'Матей 22:36-40' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%9C%D0%B0%D1%82%D0%B5%D0%B9%205%3A17-20&version=BPB"
+        [href]="'Второзаконие 28:1-14' | bibleGatewayUrl"
         target="_blank"
-        >Мат. 5:17-20</a
+        rel="noopener noreferrer"
+        >{{ 'Вт. 28:1-14' | bibleRefLabel: 'Второзаконие 28:1-14' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%95%D0%B2%D1%80%D0%B5%D0%B8%208%3A8-10&version=BPB"
+        [href]="'Матей 5:17-20' | bibleGatewayUrl"
         target="_blank"
-        >Евр. 8:8-10</a
+        rel="noopener noreferrer"
+        >{{ 'Мат. 5:17-20' | bibleRefLabel: 'Матей 5:17-20' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%99%D0%BE%D0%B0%D0%BD%2015%3A7-10&version=BPB"
+        [href]="'Евреи 8:8-10' | bibleGatewayUrl"
         target="_blank"
-        >Йоан 15:7-10</a
+        rel="noopener noreferrer"
+        >{{ 'Евр. 8:8-10' | bibleRefLabel: 'Евреи 8:8-10' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%95%D1%84%D0%B5%D1%81%D1%8F%D0%BD%D0%B8%202%3A8-10&version=BPB"
+        [href]="'Йоан 15:7-10' | bibleGatewayUrl"
         target="_blank"
-        >Еф. 2:8-10</a
+        rel="noopener noreferrer"
+        >{{ 'Йоан 15:7-10' | bibleRefLabel: 'Йоан 15:7-10' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=1%20%D0%99%D0%BE%D0%B0%D0%BD%205%3A3&version=BPB"
+        [href]="'Ефесяни 2:8-10' | bibleGatewayUrl"
         target="_blank"
-        >1 Йоан 5:3</a
+        rel="noopener noreferrer"
+        >{{ 'Еф. 2:8-10' | bibleRefLabel: 'Ефесяни 2:8-10' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%A0%D0%B8%D0%BC%D0%BB%D1%8F%D0%BD%D0%B8%208%3A3-4&version=BPB"
+        [href]="'1 Йоан 5:3' | bibleGatewayUrl"
         target="_blank"
-        >Рим. 8:3-4</a
+        rel="noopener noreferrer"
+        >{{ '1 Йоан 5:3' | bibleRefLabel: '1 Йоан 5:3' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%9F%D1%81%D0%B0%D0%BB%D0%BC%D0%B8%2019%3A7-14&version=BPB"
+        [href]="'Римляни 8:3-4' | bibleGatewayUrl"
         target="_blank"
-        >Пс. 19:7-14</a
+        rel="noopener noreferrer"
+        >{{ 'Рим. 8:3-4' | bibleRefLabel: 'Римляни 8:3-4' }}</a
+      >
+      <a
+        class="teaching-ref"
+        [href]="'Псалми 19:7-14' | bibleGatewayUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        >{{ 'Пс. 19:7-14' | bibleRefLabel: 'Псалми 19:7-14' }}</a
       >
     </p>
 
-    <p class="teaching-source">Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 270</p>
+    <p class="teaching-source" i18n="@@beliefs.living.theLawOfGod.source">
+      Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 270
+    </p>
   </article>
 
   <article class="teaching" id="the-sabbath">
     <div class="teaching-header">
       <span class="teaching-number">20</span>
-      <h4 class="teaching-title">Съботата</h4>
+      <h4 class="teaching-title" i18n="@@beliefs.living.theSabbath.title">Съботата</h4>
     </div>
 
-    <p>
+    <p i18n="@@beliefs.living.theSabbath.body">
       След шестте дни на Сътворението благодетелният Творец си почива на седмия ден и учредява
       съботата за всички хора като паметник на Сътворението. Четвъртата заповед от Божия непроменим
       закон изисква съблюдаване на този седми ден – събота – като ден за почивка, поклонение и
@@ -113,91 +128,107 @@
     </p>
 
     <p class="teaching-refs">
-      <span class="teaching-refs-label">Библейски препратки:</span>
-      <a
-        class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%91%D0%B8%D1%82%D0%B8%D0%B5%202%3A1-3&version=BPB"
-        target="_blank"
-        >Бит. 2:1-3</a
+      <span class="teaching-refs-label" i18n="@@beliefs.living.theSabbath.refsLabel"
+        >Библейски препратки:</span
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%98%D0%B7%D1%85%D0%BE%D0%B4%2020%3A8-11&version=BPB"
+        [href]="'Битие 2:1-3' | bibleGatewayUrl"
         target="_blank"
-        >Изх. 20:8-11</a
+        rel="noopener noreferrer"
+        >{{ 'Бит. 2:1-3' | bibleRefLabel: 'Битие 2:1-3' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%9B%D1%83%D0%BA%D0%B0%204%3A16&version=BPB"
+        [href]="'Изход 20:8-11' | bibleGatewayUrl"
         target="_blank"
-        >Лука 4:16</a
+        rel="noopener noreferrer"
+        >{{ 'Изх. 20:8-11' | bibleRefLabel: 'Изход 20:8-11' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%98%D1%81%D0%B0%D1%8F%2056%3A5-6&version=BPB"
+        [href]="'Лука 4:16' | bibleGatewayUrl"
         target="_blank"
-        >Ис. 56:5-6</a
+        rel="noopener noreferrer"
+        >{{ 'Лука 4:16' | bibleRefLabel: 'Лука 4:16' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%98%D1%81%D0%B0%D1%8F%2058%3A13-14&version=BPB"
+        [href]="'Исая 56:5-6' | bibleGatewayUrl"
         target="_blank"
-        >58:13-14</a
+        rel="noopener noreferrer"
+        >{{ 'Ис. 56:5-6' | bibleRefLabel: 'Исая 56:5-6' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%9C%D0%B0%D1%82%D0%B5%D0%B9%2012%3A1-12&version=BPB"
+        [href]="'Исая 58:13-14' | bibleGatewayUrl"
         target="_blank"
-        >Мат. 12:1-12</a
+        rel="noopener noreferrer"
+        >{{ '58:13-14' | bibleRefLabel: 'Исая 58:13-14' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%98%D0%B7%D1%85%D0%BE%D0%B4%2031%3A13-17&version=BPB"
+        [href]="'Матей 12:1-12' | bibleGatewayUrl"
         target="_blank"
-        >Изх. 31:13-17</a
+        rel="noopener noreferrer"
+        >{{ 'Мат. 12:1-12' | bibleRefLabel: 'Матей 12:1-12' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%99%D0%B5%D0%B7%D0%B5%D0%BA%D0%B8%D0%B8%D0%BB%2020%3A12%2C%2020&version=BPB"
+        [href]="'Изход 31:13-17' | bibleGatewayUrl"
         target="_blank"
-        >Йез. 20:12, 20</a
+        rel="noopener noreferrer"
+        >{{ 'Изх. 31:13-17' | bibleRefLabel: 'Изход 31:13-17' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%92%D1%82%D0%BE%D1%80%D0%BE%D0%B7%D0%B0%D0%BA%D0%BE%D0%BD%D0%B8%D0%B5%205%3A12-15&version=BPB"
+        [href]="'Йезекиил 20:12, 20' | bibleGatewayUrl"
         target="_blank"
-        >Вт. 5:12-15</a
+        rel="noopener noreferrer"
+        >{{ 'Йез. 20:12, 20' | bibleRefLabel: 'Йезекиил 20:12, 20' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%95%D0%B2%D1%80%D0%B5%D0%B8%204%3A1-11&version=BPB"
+        [href]="'Второзаконие 5:12-15' | bibleGatewayUrl"
         target="_blank"
-        >Евр. 4:1-11</a
+        rel="noopener noreferrer"
+        >{{ 'Вт. 5:12-15' | bibleRefLabel: 'Второзаконие 5:12-15' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%9B%D0%B5%D0%B2%D0%B8%D1%82%2023%3A32&version=BPB"
+        [href]="'Евреи 4:1-11' | bibleGatewayUrl"
         target="_blank"
-        >Лев. 23:32</a
+        rel="noopener noreferrer"
+        >{{ 'Евр. 4:1-11' | bibleRefLabel: 'Евреи 4:1-11' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%9C%D0%B0%D1%80%D0%BA%201%3A32&version=BPB"
+        [href]="'Левит 23:32' | bibleGatewayUrl"
         target="_blank"
-        >Марк 1:32</a
+        rel="noopener noreferrer"
+        >{{ 'Лев. 23:32' | bibleRefLabel: 'Левит 23:32' }}</a
+      >
+      <a
+        class="teaching-ref"
+        [href]="'Марк 1:32' | bibleGatewayUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        >{{ 'Марк 1:32' | bibleRefLabel: 'Марк 1:32' }}</a
       >
     </p>
 
-    <p class="teaching-source">Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 288</p>
+    <p class="teaching-source" i18n="@@beliefs.living.theSabbath.source">
+      Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 288
+    </p>
   </article>
 
   <article class="teaching" id="stewardship">
     <div class="teaching-header">
       <span class="teaching-number">21</span>
-      <h4 class="teaching-title">Настойничеството</h4>
+      <h4 class="teaching-title" i18n="@@beliefs.living.stewardship.title">Настойничеството</h4>
     </div>
 
-    <p>
+    <p i18n="@@beliefs.living.stewardship.body">
       Ние сме Божии настойници, на които са поверени време и възможности, способности и притежания,
       както и благословенията на земята и нейните богатства. Ние сме отговорни пред Бога за тяхното
       подходящо използване. Признаваме Божията собственост, като служим вярно на Него и на нашите
@@ -208,73 +239,88 @@
     </p>
 
     <p class="teaching-refs">
-      <span class="teaching-refs-label">Библейски препратки:</span>
-      <a
-        class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%91%D0%B8%D1%82%D0%B8%D0%B5%201%3A26-28&version=BPB"
-        target="_blank"
-        >Бит. 1:26-28</a
+      <span class="teaching-refs-label" i18n="@@beliefs.living.stewardship.refsLabel"
+        >Библейски препратки:</span
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%91%D0%B8%D1%82%D0%B8%D0%B5%202%3A15&version=BPB"
+        [href]="'Битие 1:26-28' | bibleGatewayUrl"
         target="_blank"
-        >2:15</a
+        rel="noopener noreferrer"
+        >{{ 'Бит. 1:26-28' | bibleRefLabel: 'Битие 1:26-28' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=1%20%D0%9B%D0%B5%D1%82%D0%BE%D0%BF%D0%B8%D1%81%D0%B8%2029%3A14&version=BPB"
+        [href]="'Битие 2:15' | bibleGatewayUrl"
         target="_blank"
-        >1 Лет. 29:14</a
+        rel="noopener noreferrer"
+        >{{ '2:15' | bibleRefLabel: 'Битие 2:15' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%90%D0%B3%D0%B5%D0%B9%201%3A3-11&version=BPB"
+        [href]="'1 Летописи 29:14' | bibleGatewayUrl"
         target="_blank"
-        >Аг. 1:3-11</a
+        rel="noopener noreferrer"
+        >{{ '1 Лет. 29:14' | bibleRefLabel: '1 Летописи 29:14' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%9C%D0%B0%D0%BB%D0%B0%D1%85%D0%B8%D1%8F%203%3A8-12&version=BPB"
+        [href]="'Агей 1:3-11' | bibleGatewayUrl"
         target="_blank"
-        >Мал. 3:8-12</a
+        rel="noopener noreferrer"
+        >{{ 'Аг. 1:3-11' | bibleRefLabel: 'Агей 1:3-11' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=1%20%D0%9A%D0%BE%D1%80%D0%B8%D0%BD%D1%82%D1%8F%D0%BD%D0%B8%209%3A9-14&version=BPB"
+        [href]="'Малахия 3:8-12' | bibleGatewayUrl"
         target="_blank"
-        >1 Кор. 9:9-14</a
+        rel="noopener noreferrer"
+        >{{ 'Мал. 3:8-12' | bibleRefLabel: 'Малахия 3:8-12' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%9C%D0%B0%D1%82%D0%B5%D0%B9%2023%3A23&version=BPB"
+        [href]="'1 Коринтяни 9:9-14' | bibleGatewayUrl"
         target="_blank"
-        >Мат. 23:23</a
+        rel="noopener noreferrer"
+        >{{ '1 Кор. 9:9-14' | bibleRefLabel: '1 Коринтяни 9:9-14' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=2%20%D0%9A%D0%BE%D1%80%D0%B8%D0%BD%D1%82%D1%8F%D0%BD%D0%B8%208%3A1-15&version=BPB"
+        [href]="'Матей 23:23' | bibleGatewayUrl"
         target="_blank"
-        >2 Кор. 8:1-15</a
+        rel="noopener noreferrer"
+        >{{ 'Мат. 23:23' | bibleRefLabel: 'Матей 23:23' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%A0%D0%B8%D0%BC%D0%BB%D1%8F%D0%BD%D0%B8%2015%3A26-27&version=BPB"
+        [href]="'2 Коринтяни 8:1-15' | bibleGatewayUrl"
         target="_blank"
-        >Рим. 15:26-27</a
+        rel="noopener noreferrer"
+        >{{ '2 Кор. 8:1-15' | bibleRefLabel: '2 Коринтяни 8:1-15' }}</a
+      >
+      <a
+        class="teaching-ref"
+        [href]="'Римляни 15:26-27' | bibleGatewayUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        >{{ 'Рим. 15:26-27' | bibleRefLabel: 'Римляни 15:26-27' }}</a
       >
     </p>
 
-    <p class="teaching-source">Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 310</p>
+    <p class="teaching-source" i18n="@@beliefs.living.stewardship.source">
+      Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 310
+    </p>
   </article>
 
   <article class="teaching" id="christian-behavior">
     <div class="teaching-header">
       <span class="teaching-number">22</span>
-      <h4 class="teaching-title">Християнско поведение</h4>
+      <h4 class="teaching-title" i18n="@@beliefs.living.christianBehavior.title">
+        Християнско поведение
+      </h4>
     </div>
 
-    <p>
+    <p i18n="@@beliefs.living.christianBehavior.body">
       Ние сме призовани да бъдем благочестиви хора, които мислят, чувстват и са в хармония с
       принципите на небето. За да може Духът да пресътвори в нас характера на нашия Господ, ние ще
       вършим тези неща, които ще дадат на живота ни христоподобна чистота, здраве и радост. Това
@@ -292,85 +338,102 @@
     </p>
 
     <p class="teaching-refs">
-      <span class="teaching-refs-label">Библейски препратки:</span>
-      <a
-        class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%A0%D0%B8%D0%BC%D0%BB%D1%8F%D0%BD%D0%B8%2012%3A1-2&version=BPB"
-        target="_blank"
-        >Рим. 12:1-2</a
+      <span class="teaching-refs-label" i18n="@@beliefs.living.christianBehavior.refsLabel"
+        >Библейски препратки:</span
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=1%20%D0%99%D0%BE%D0%B0%D0%BD%202%3A6&version=BPB"
+        [href]="'Римляни 12:1-2' | bibleGatewayUrl"
         target="_blank"
-        >1 Йоан 2:6</a
+        rel="noopener noreferrer"
+        >{{ 'Рим. 12:1-2' | bibleRefLabel: 'Римляни 12:1-2' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%95%D1%84%D0%B5%D1%81%D1%8F%D0%BD%D0%B8%205%3A1-21&version=BPB"
+        [href]="'1 Йоан 2:6' | bibleGatewayUrl"
         target="_blank"
-        >Еф. 5:1-21</a
+        rel="noopener noreferrer"
+        >{{ '1 Йоан 2:6' | bibleRefLabel: '1 Йоан 2:6' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%A4%D0%B8%D0%BB%D0%B8%D0%BF%D1%8F%D0%BD%D0%B8%204%3A8&version=BPB"
+        [href]="'Ефесяни 5:1-21' | bibleGatewayUrl"
         target="_blank"
-        >Фил. 4:8</a
+        rel="noopener noreferrer"
+        >{{ 'Еф. 5:1-21' | bibleRefLabel: 'Ефесяни 5:1-21' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=2%20%D0%9A%D0%BE%D1%80%D0%B8%D0%BD%D1%82%D1%8F%D0%BD%D0%B8%2010%3A5&version=BPB"
+        [href]="'Филипяни 4:8' | bibleGatewayUrl"
         target="_blank"
-        >2 Кор. 10:5</a
+        rel="noopener noreferrer"
+        >{{ 'Фил. 4:8' | bibleRefLabel: 'Филипяни 4:8' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=2%20%D0%9A%D0%BE%D1%80%D0%B8%D0%BD%D1%82%D1%8F%D0%BD%D0%B8%206%3A14-7%3A1&version=BPB"
+        [href]="'2 Коринтяни 10:5' | bibleGatewayUrl"
         target="_blank"
-        >6:14-7:1</a
+        rel="noopener noreferrer"
+        >{{ '2 Кор. 10:5' | bibleRefLabel: '2 Коринтяни 10:5' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=1%20%D0%9F%D0%B5%D1%82%D1%8A%D1%80%203%3A1-4&version=BPB"
+        [href]="'2 Коринтяни 6:14-7:1' | bibleGatewayUrl"
         target="_blank"
-        >1 Пет. 3:1-4</a
+        rel="noopener noreferrer"
+        >{{ '6:14-7:1' | bibleRefLabel: '2 Коринтяни 6:14-7:1' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=1%20%D0%9A%D0%BE%D1%80%D0%B8%D0%BD%D1%82%D1%8F%D0%BD%D0%B8%206%3A19-20&version=BPB"
+        [href]="'1 Петър 3:1-4' | bibleGatewayUrl"
         target="_blank"
-        >1 Кор. 6:19-20</a
+        rel="noopener noreferrer"
+        >{{ '1 Пет. 3:1-4' | bibleRefLabel: '1 Петър 3:1-4' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=1%20%D0%9A%D0%BE%D1%80%D0%B8%D0%BD%D1%82%D1%8F%D0%BD%D0%B8%2010%3A31&version=BPB"
+        [href]="'1 Коринтяни 6:19-20' | bibleGatewayUrl"
         target="_blank"
-        >10:31</a
+        rel="noopener noreferrer"
+        >{{ '1 Кор. 6:19-20' | bibleRefLabel: '1 Коринтяни 6:19-20' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%9B%D0%B5%D0%B2%D0%B8%D1%82%2011%3A1-47&version=BPB"
+        [href]="'1 Коринтяни 10:31' | bibleGatewayUrl"
         target="_blank"
-        >Лев. 11:1-47</a
+        rel="noopener noreferrer"
+        >{{ '10:31' | bibleRefLabel: '1 Коринтяни 10:31' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=3%20%D0%99%D0%BE%D0%B0%D0%BD%202&version=BPB"
+        [href]="'Левит 11:1-47' | bibleGatewayUrl"
         target="_blank"
-        >3 Йоан 2</a
+        rel="noopener noreferrer"
+        >{{ 'Лев. 11:1-47' | bibleRefLabel: 'Левит 11:1-47' }}</a
+      >
+      <a
+        class="teaching-ref"
+        [href]="'3 Йоан 2' | bibleGatewayUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        >{{ '3 Йоан 2' | bibleRefLabel: '3 Йоан 2' }}</a
       >
     </p>
 
-    <p class="teaching-source">Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 322</p>
+    <p class="teaching-source" i18n="@@beliefs.living.christianBehavior.source">
+      Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 322
+    </p>
   </article>
 
   <article class="teaching" id="marriage-and-family">
     <div class="teaching-header">
       <span class="teaching-number">23</span>
-      <h4 class="teaching-title">Бракът и семейството</h4>
+      <h4 class="teaching-title" i18n="@@beliefs.living.marriageAndFamily.title">
+        Бракът и семейството
+      </h4>
     </div>
 
-    <p>
+    <p i18n="@@beliefs.living.marriageAndFamily.body">
       Бракът е учреден от Бог в Едем и утвърден от Исус като доживотен съюз на интимна връзка между
       мъжа и жената. За християнина бракът означава предаване както на Бог, така и на съпруга, и той
       би трябвало да бъде сключван само между партньори, които споделят една и съща вяра. Взаимната
@@ -388,93 +451,111 @@
     </p>
 
     <p class="teaching-refs">
-      <span class="teaching-refs-label">Библейски препратки:</span>
-      <a
-        class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%91%D0%B8%D1%82%D0%B8%D0%B5%202%3A18-25&version=BPB"
-        target="_blank"
-        >Бит. 2:18-25</a
+      <span class="teaching-refs-label" i18n="@@beliefs.living.marriageAndFamily.refsLabel"
+        >Библейски препратки:</span
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%9C%D0%B0%D1%82%D0%B5%D0%B9%2019%3A3-9&version=BPB"
+        [href]="'Битие 2:18-25' | bibleGatewayUrl"
         target="_blank"
-        >Мат. 19:3-9</a
+        rel="noopener noreferrer"
+        >{{ 'Бит. 2:18-25' | bibleRefLabel: 'Битие 2:18-25' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%99%D0%BE%D0%B0%D0%BD%202%3A1-11&version=BPB"
+        [href]="'Матей 19:3-9' | bibleGatewayUrl"
         target="_blank"
-        >Йоан 2:1-11</a
+        rel="noopener noreferrer"
+        >{{ 'Мат. 19:3-9' | bibleRefLabel: 'Матей 19:3-9' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=2%20%D0%9A%D0%BE%D1%80%D0%B8%D0%BD%D1%82%D1%8F%D0%BD%D0%B8%206%3A14&version=BPB"
+        [href]="'Йоан 2:1-11' | bibleGatewayUrl"
         target="_blank"
-        >2 Кор. 6:14</a
+        rel="noopener noreferrer"
+        >{{ 'Йоан 2:1-11' | bibleRefLabel: 'Йоан 2:1-11' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%95%D1%84%D0%B5%D1%81%D1%8F%D0%BD%D0%B8%205%3A21-33&version=BPB"
+        [href]="'2 Коринтяни 6:14' | bibleGatewayUrl"
         target="_blank"
-        >Еф. 5:21-33</a
+        rel="noopener noreferrer"
+        >{{ '2 Кор. 6:14' | bibleRefLabel: '2 Коринтяни 6:14' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%9C%D0%B0%D1%82%D0%B5%D0%B9%205%3A31-32&version=BPB"
+        [href]="'Ефесяни 5:21-33' | bibleGatewayUrl"
         target="_blank"
-        >Мат. 5:31-32</a
+        rel="noopener noreferrer"
+        >{{ 'Еф. 5:21-33' | bibleRefLabel: 'Ефесяни 5:21-33' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%9C%D0%B0%D1%80%D0%BA%2010%3A11-12&version=BPB"
+        [href]="'Матей 5:31-32' | bibleGatewayUrl"
         target="_blank"
-        >Марк 10:11-12</a
+        rel="noopener noreferrer"
+        >{{ 'Мат. 5:31-32' | bibleRefLabel: 'Матей 5:31-32' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%9B%D1%83%D0%BA%D0%B0%2016%3A18&version=BPB"
+        [href]="'Марк 10:11-12' | bibleGatewayUrl"
         target="_blank"
-        >Лука 16:18</a
+        rel="noopener noreferrer"
+        >{{ 'Марк 10:11-12' | bibleRefLabel: 'Марк 10:11-12' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=1%20%D0%9A%D0%BE%D1%80%D0%B8%D0%BD%D1%82%D1%8F%D0%BD%D0%B8%207%3A10-11&version=BPB"
+        [href]="'Лука 16:18' | bibleGatewayUrl"
         target="_blank"
-        >1 Кор. 7:10-11</a
+        rel="noopener noreferrer"
+        >{{ 'Лука 16:18' | bibleRefLabel: 'Лука 16:18' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%98%D0%B7%D1%85%D0%BE%D0%B4%2020%3A12&version=BPB"
+        [href]="'1 Коринтяни 7:10-11' | bibleGatewayUrl"
         target="_blank"
-        >Изх. 20:12</a
+        rel="noopener noreferrer"
+        >{{ '1 Кор. 7:10-11' | bibleRefLabel: '1 Коринтяни 7:10-11' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%95%D1%84%D0%B5%D1%81%D1%8F%D0%BD%D0%B8%206%3A1-4&version=BPB"
+        [href]="'Изход 20:12' | bibleGatewayUrl"
         target="_blank"
-        >Еф. 6:1-4</a
+        rel="noopener noreferrer"
+        >{{ 'Изх. 20:12' | bibleRefLabel: 'Изход 20:12' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%92%D1%82%D0%BE%D1%80%D0%BE%D0%B7%D0%B0%D0%BA%D0%BE%D0%BD%D0%B8%D0%B5%206%3A5-9&version=BPB"
+        [href]="'Ефесяни 6:1-4' | bibleGatewayUrl"
         target="_blank"
-        >Вт. 6:5-9</a
+        rel="noopener noreferrer"
+        >{{ 'Еф. 6:1-4' | bibleRefLabel: 'Ефесяни 6:1-4' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%9F%D1%80%D0%B8%D1%82%D1%87%D0%B8%2022%3A6&version=BPB"
+        [href]="'Второзаконие 6:5-9' | bibleGatewayUrl"
         target="_blank"
-        >Пр. 22:6</a
+        rel="noopener noreferrer"
+        >{{ 'Вт. 6:5-9' | bibleRefLabel: 'Второзаконие 6:5-9' }}</a
       >
       <a
         class="teaching-ref"
-        href="https://www.biblegateway.com/passage/?search=%D0%9C%D0%B0%D0%BB%D0%B0%D1%85%D0%B8%D1%8F%204%3A5-6&version=BPB"
+        [href]="'Притчи 22:6' | bibleGatewayUrl"
         target="_blank"
-        >Мал. 4:5-6</a
+        rel="noopener noreferrer"
+        >{{ 'Пр. 22:6' | bibleRefLabel: 'Притчи 22:6' }}</a
+      >
+      <a
+        class="teaching-ref"
+        [href]="'Малахия 4:5-6' | bibleGatewayUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        >{{ 'Мал. 4:5-6' | bibleRefLabel: 'Малахия 4:5-6' }}</a
       >
     </p>
 
-    <p class="teaching-source">Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 340</p>
+    <p class="teaching-source" i18n="@@beliefs.living.marriageAndFamily.source">
+      Адвентистите от седмия ден вярват. София, 2013: Ел Уай, с. 340
+    </p>
   </article>
 </div>

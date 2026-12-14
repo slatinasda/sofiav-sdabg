@@ -4,10 +4,10 @@ import { RouterModule } from '@angular/router';
 import { getOgImage, SeoService } from '../shared/services/seo.service';
 
 interface BeliefCategory {
-  path: string;
-  title: string;
-  icon: string;
-  teachingsCount: number;
+  readonly path: string;
+  readonly title: string;
+  readonly icon: string;
+  readonly teachingsCount: number;
 }
 
 @Component({
@@ -20,15 +20,40 @@ interface BeliefCategory {
 export class BeliefsComponent implements OnInit {
   private readonly seo = inject(SeoService);
 
-  readonly categories: BeliefCategory[] = [
-    { path: 'god', title: 'Бог', icon: 'fa-dove', teachingsCount: 5 },
-    { path: 'humanity', title: 'Човека', icon: 'fa-users', teachingsCount: 2 },
-    { path: 'salvation', title: 'Спасението', icon: 'fa-life-ring', teachingsCount: 4 },
-    { path: 'church', title: 'Църквата', icon: 'fa-church', teachingsCount: 7 },
-    { path: 'living', title: 'Християнския живот', icon: 'fa-hands-helping', teachingsCount: 5 },
+  readonly categories: readonly BeliefCategory[] = [
+    {
+      path: 'god',
+      title: $localize`:@@beliefs.category.god:Бог`,
+      icon: 'fa-dove',
+      teachingsCount: 5,
+    },
+    {
+      path: 'humanity',
+      title: $localize`:@@beliefs.category.humanity:Човека`,
+      icon: 'fa-users',
+      teachingsCount: 2,
+    },
+    {
+      path: 'salvation',
+      title: $localize`:@@beliefs.category.salvation:Спасението`,
+      icon: 'fa-life-ring',
+      teachingsCount: 4,
+    },
+    {
+      path: 'church',
+      title: $localize`:@@beliefs.category.church:Църквата`,
+      icon: 'fa-church',
+      teachingsCount: 7,
+    },
+    {
+      path: 'living',
+      title: $localize`:@@beliefs.category.living:Християнския живот`,
+      icon: 'fa-hands-helping',
+      teachingsCount: 5,
+    },
     {
       path: 'restoration',
-      title: 'Събитията от последното време',
+      title: $localize`:@@beliefs.category.restoration:Събитията от последното време`,
       icon: 'fa-hourglass-half',
       teachingsCount: 5,
     },
@@ -36,18 +61,17 @@ export class BeliefsComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.setPageMeta({
-      title: 'Вярвания',
-      socialTitle: 'Вярвания: 28 библейски учения',
-      description:
-        '28-те основни библейски учения на Адвентистите от седмия ден, подредени в 6 теми: Бог, човекът, спасението, църквата, християнският живот и последните събития.',
+      title: $localize`:@@beliefs.seo.title:Вярвания`,
+      socialTitle: $localize`:@@beliefs.seo.socialTitle:Вярвания: 28 библейски учения`,
+      description: $localize`:@@beliefs.seo.description:28-те основни библейски учения на Адвентистите от седмия ден, подредени в 6 теми: Бог, човекът, спасението, църквата, християнският живот и последните събития.`,
       path: 'beliefs',
       image: getOgImage('beliefs'),
       keywords: [
-        'адвентни вярвания',
-        'библейски учения',
-        '28 учения',
-        'християнска вяра',
-        'адвентисти от седмия ден',
+        $localize`:@@beliefs.seo.keyword.adventistBeliefs:адвентни вярвания`,
+        $localize`:@@beliefs.seo.keyword.biblicalTeachings:библейски учения`,
+        $localize`:@@beliefs.seo.keyword.teachings28:28 учения`,
+        $localize`:@@beliefs.seo.keyword.christianFaith:християнска вяра`,
+        $localize`:@@beliefs.seo.keyword.seventhDayAdventist:адвентисти от седмия ден`,
       ],
     });
   }
