@@ -1,0 +1,37 @@
+<nav
+  class="language-switcher"
+  i18n-aria-label="@@shell.languageSwitcher.label"
+  aria-label="Избор на език"
+>
+  <ng-container *ngIf="currentLocale === 'bg'; else bgLink">
+    <span class="language-switcher__item is-active" aria-current="true" lang="bg" title="Български"
+      >BG</span
+    >
+  </ng-container>
+  <ng-template #bgLink>
+    <a
+      class="language-switcher__item"
+      [href]="hrefFor('bg')"
+      hreflang="bg"
+      lang="bg"
+      title="Български"
+      >BG</a
+    >
+  </ng-template>
+  <span class="language-switcher__separator" aria-hidden="true">|</span>
+  <ng-container *ngIf="currentLocale === 'en'; else enLink">
+    <span class="language-switcher__item is-active" aria-current="true" lang="en" title="English"
+      >EN</span
+    >
+  </ng-container>
+  <ng-template #enLink>
+    <a
+      class="language-switcher__item"
+      [href]="hrefFor('en')"
+      hreflang="en"
+      lang="en"
+      title="English"
+      >EN</a
+    >
+  </ng-template>
+</nav>

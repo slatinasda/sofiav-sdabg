@@ -1,5 +1,533 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <xliff version="2.0" xmlns="urn:oasis:names:tc:xliff:document:2.0" srcLang="bg" trgLang="en">
   <file id="ngi18n" original="ng.template">
+    <unit id="shell.homeTitle">
+      <segment>
+        <source>Начало</source>
+        <target>Home</target>
+      </segment>
+    </unit>
+    <unit id="shell.nav.home">
+      <segment>
+        <source>Начало</source>
+        <target>Home</target>
+      </segment>
+    </unit>
+    <unit id="shell.nav.beliefs.dataTitle">
+      <segment>
+        <source>Вярвания</source>
+        <target>Beliefs</target>
+      </segment>
+    </unit>
+    <unit id="shell.nav.beliefs">
+      <segment>
+        <source>Вярвания</source>
+        <target>Beliefs</target>
+      </segment>
+    </unit>
+    <unit id="shell.nav.songs.dataTitle">
+      <segment>
+        <source>Песни</source>
+        <target>Songs</target>
+      </segment>
+    </unit>
+    <unit id="shell.nav.songs">
+      <segment>
+        <source>Песни</source>
+        <target>Songs</target>
+      </segment>
+    </unit>
+    <unit id="shell.nav.lesson.dataTitle">
+      <segment>
+        <source>Урок</source>
+        <target>Lesson</target>
+      </segment>
+    </unit>
+    <unit id="shell.nav.lesson">
+      <segment>
+        <source>Урок</source>
+        <target>Lesson</target>
+      </segment>
+    </unit>
+    <unit id="shell.nav.sermons.dataTitle">
+      <segment>
+        <source>Проповеди</source>
+        <target>Sermons</target>
+      </segment>
+    </unit>
+    <unit id="shell.nav.sermons">
+      <segment>
+        <source>Проповеди</source>
+        <target>Sermons</target>
+      </segment>
+    </unit>
+    <unit id="shell.nav.blog.dataTitle">
+      <segment>
+        <source>Блог</source>
+        <target>Blog</target>
+      </segment>
+    </unit>
+    <unit id="shell.nav.blog">
+      <segment>
+        <source>Блог</source>
+        <target>Blog</target>
+      </segment>
+    </unit>
+    <unit id="shell.logoAlt">
+      <segment>
+        <source>Лого</source>
+        <target>Logo</target>
+      </segment>
+    </unit>
+    <unit id="schedule.title.prefix">
+      <segment>
+        <source>Посетете нашите</source>
+        <target>Visit our</target>
+      </segment>
+    </unit>
+    <unit id="schedule.title.highlight">
+      <segment>
+        <source>богослужения</source>
+        <target>services</target>
+      </segment>
+    </unit>
+    <unit id="schedule.contactCta">
+      <segment>
+        <source>Свържете се с нас</source>
+        <target>Contact us</target>
+      </segment>
+    </unit>
+    <unit id="schedule.time.summer">
+      <segment>
+        <source>Лятно часово време</source>
+        <target>Summer time (Sofia)</target>
+      </segment>
+    </unit>
+    <unit id="schedule.time.winter">
+      <segment>
+        <source>Зимно часово време</source>
+        <target>Winter time (Sofia)</target>
+      </segment>
+    </unit>
+    <unit id="schedule.time.range">
+      <segment>
+        <source>От <ph id="0" equiv="start" disp="start"/> до <ph id="1" equiv="end" disp="end"/> часа</source>
+        <target>From <ph id="0" equiv="start" disp="start"/> to <ph id="1" equiv="end" disp="end"/></target>
+      </segment>
+    </unit>
+    <unit id="lessonCard.today">
+      <segment>
+        <source>Днес</source>
+        <target>Today</target>
+      </segment>
+    </unit>
+    <unit id="lessonCard.startLesson">
+      <segment>
+        <source>Започнете урока</source>
+        <target>Start the lesson</target>
+      </segment>
+    </unit>
+    <unit id="lessonCard.readToday">
+      <segment>
+        <source>Прочетете днешния урок</source>
+        <target>Read today's lesson</target>
+      </segment>
+    </unit>
+    <unit id="lessonCard.readLesson">
+      <segment>
+        <source>Прочетете урока</source>
+        <target>Read the lesson</target>
+      </segment>
+    </unit>
+    <unit id="lessonCard.badge">
+      <segment>
+        <source>Съботно училище</source>
+        <target>Sabbath School</target>
+      </segment>
+    </unit>
+    <unit id="lessonCard.lessonNumber">
+      <segment>
+        <source> Урок <ph id="0" equiv="INTERPOLATION" disp="{{ lesson.lessonNumber }}"/> </source>
+        <target> Lesson <ph id="0" equiv="INTERPOLATION" disp="{{ lesson.lessonNumber }}"/> </target>
+      </segment>
+    </unit>
+    <unit id="lessonCard.fallback.kicker">
+      <segment>
+        <source>Съботно училище</source>
+        <target>Sabbath School</target>
+      </segment>
+    </unit>
+    <unit id="lessonCard.fallback.title">
+      <segment>
+        <source> Разгледайте текущия урок </source>
+        <target> Explore the current lesson </target>
+      </segment>
+    </unit>
+    <unit id="lessonCard.fallback.description">
+      <segment>
+        <source> Прочетете урока за тази седмица и елате в събота, за да го обсъдим на живо в малка група. </source>
+        <target> Read this week's lesson and join us on Saturday to discuss it in a small group. </target>
+      </segment>
+    </unit>
+    <unit id="lessonCard.fallback.cta">
+      <segment>
+        <source>Съботен урок</source>
+        <target>Sabbath School lesson</target>
+      </segment>
+    </unit>
+    <unit id="hero.lead">
+      <segment>
+        <source>Добре дошли! Опознайте Исус заедно с нас.</source>
+        <target>Welcome! Get to know Jesus with us.</target>
+      </segment>
+    </unit>
+    <unit id="hero.liveNow">
+      <segment>
+        <source>На живо сега</source>
+        <target>Live now</target>
+      </segment>
+    </unit>
+    <unit id="hero.visitLive">
+      <segment>
+        <source>Посетете ни</source>
+        <target>Visit us</target>
+      </segment>
+    </unit>
+    <unit id="hero.visitOffline">
+      <segment>
+        <source>Посетете ни</source>
+        <target>Visit us</target>
+      </segment>
+    </unit>
+    <unit id="hero.latestSermons">
+      <segment>
+        <source>Последни проповеди</source>
+        <target>Latest sermons</target>
+      </segment>
+    </unit>
+    <unit id="hero.meta.sabbath">
+      <segment>
+        <source>Събота · <ph id="0" equiv="INTERPOLATION" disp="{{ agenda.sabbathSchoolStartTime }}"/> библейска дискусия</source>
+        <target>Saturday · <ph id="0" equiv="INTERPOLATION" disp="{{ agenda.sabbathSchoolStartTime }}"/> Bible study</target>
+      </segment>
+    </unit>
+    <unit id="hero.meta.service">
+      <segment>
+        <source><ph id="0" equiv="INTERPOLATION" disp="{{ agenda.centralServiceStartTime }}"/> богослужение</source>
+        <target><ph id="0" equiv="INTERPOLATION" disp="{{ agenda.centralServiceStartTime }}"/> worship service</target>
+      </segment>
+    </unit>
+    <unit id="home.social.title">
+      <segment>
+        <source> Социални мрежи </source>
+        <target> Social media </target>
+      </segment>
+    </unit>
+    <unit id="home.social.subtitle">
+      <segment>
+        <source> Следете ни в социалните мрежи за да се информирате за събитията в нашата църква </source>
+        <target> Follow us on social media to stay informed about events in our church </target>
+      </segment>
+    </unit>
+    <unit id="home.contact.title">
+      <segment>
+        <source> Посетете ни </source>
+        <target> Visit us </target>
+      </segment>
+    </unit>
+    <unit id="home.contact.subtitle">
+      <segment>
+        <source> Участвайте в нашите богослужения за да изучаваме Библията заедно </source>
+        <target> Join our services to study the Bible together </target>
+      </segment>
+    </unit>
+    <unit id="home.contact.addressTitle">
+      <segment>
+        <source>Адрес</source>
+        <target>Address</target>
+      </segment>
+    </unit>
+    <unit id="home.contact.address">
+      <segment>
+        <source> София, кв. Слатина, ул. Гео Милев № 136 - Читалище Светлина </source>
+        <target> Sofia, Slatina, 136 Geo Milev St - Svetlina Community Center </target>
+      </segment>
+    </unit>
+    <unit id="home.contact.mapTitle">
+      <segment>
+        <source>Карта до църквата</source>
+        <target>Map to the church</target>
+      </segment>
+    </unit>
+    <unit id="home.contact.email">
+      <segment>
+        <source>Пишете ни по имейл</source>
+        <target>Email us</target>
+      </segment>
+    </unit>
+    <unit id="home.seo.title">
+      <segment>
+        <source>Адвентна църква в София - Слатина | Богослужения в събота</source>
+        <target>Seventh-day Adventist Church in Sofia - Slatina | Saturday Worship</target>
+      </segment>
+    </unit>
+    <unit id="home.seo.socialTitle">
+      <segment>
+        <source>Съботно училище, богослужение и проповеди на живо</source>
+        <target>Sabbath School, worship service and live sermons</target>
+      </segment>
+    </unit>
+    <unit id="home.seo.description">
+      <segment>
+        <source>В кв. Слатина, София. Всяка събота: съботно училище и богослужение; през седмицата: проповеди, песни и блог. Заповядайте!</source>
+        <target>In Slatina, Sofia. Every Saturday: Sabbath School and worship service; during the week: sermons, songs and blog. Join us!</target>
+      </segment>
+    </unit>
+    <unit id="home.seo.keyword.adventistChurch">
+      <segment>
+        <source>адвентна църква София</source>
+        <target>Adventist Church Sofia</target>
+      </segment>
+    </unit>
+    <unit id="home.seo.keyword.churchSlatina">
+      <segment>
+        <source>църква Слатина</source>
+        <target>church Slatina</target>
+      </segment>
+    </unit>
+    <unit id="home.seo.keyword.sabbathSchool">
+      <segment>
+        <source>съботно училище</source>
+        <target>Sabbath School</target>
+      </segment>
+    </unit>
+    <unit id="home.seo.keyword.worshipSofia">
+      <segment>
+        <source>богослужение София</source>
+        <target>worship Sofia</target>
+      </segment>
+    </unit>
+    <unit id="home.seo.keyword.seventhDayAdventist">
+      <segment>
+        <source>адвентисти от седмия ден</source>
+        <target>Seventh-day Adventist</target>
+      </segment>
+    </unit>
+    <unit id="latestPosts.title">
+      <segment>
+        <source>Блог</source>
+        <target>Blog</target>
+      </segment>
+    </unit>
+    <unit id="latestPosts.subtitle">
+      <segment>
+        <source> Прочетете нашите последни статии на духовна тематика </source>
+        <target> Read our latest articles on spiritual topics </target>
+      </segment>
+    </unit>
+    <unit id="latestPosts.all">
+      <segment>
+        <source>Всички публикации</source>
+        <target>All posts</target>
+      </segment>
+    </unit>
+    <unit id="latestSermons.title">
+      <segment>
+        <source> Предишни теми </source>
+        <target> Recent sermons </target>
+      </segment>
+    </unit>
+    <unit id="latestSermons.subtitle">
+      <segment>
+        <source> Гледайте последните ни проповеди и богослужения </source>
+        <target> Watch our latest sermons and services </target>
+      </segment>
+    </unit>
+    <unit id="latestSermons.all">
+      <segment>
+        <source>Всички проповеди</source>
+        <target>All sermons</target>
+      </segment>
+    </unit>
+    <unit id="live.title">
+      <segment>
+        <source>На живо</source>
+        <target>Live</target>
+      </segment>
+    </unit>
+    <unit id="live.subtitle">
+      <segment>
+        <source>Следете нашите преки излъчвания всяка събота от</source>
+        <target>Watch our live streams every Saturday from</target>
+      </segment>
+    </unit>
+    <unit id="live.iframeTitle">
+      <segment>
+        <source>Предаване на живо</source>
+        <target>Live stream</target>
+      </segment>
+    </unit>
+    <unit id="agenda.fridayEvening">
+      <segment>
+        <source>Петък вечер</source>
+        <target>Friday evening</target>
+      </segment>
+    </unit>
+    <unit id="agenda.saturdayMorning">
+      <segment>
+        <source>Събота сутрин</source>
+        <target>Saturday morning</target>
+      </segment>
+    </unit>
+    <unit id="agenda.saturdayEvening">
+      <segment>
+        <source>Събота вечер</source>
+        <target>Saturday evening</target>
+      </segment>
+    </unit>
+    <unit id="agenda.prayerService">
+      <segment>
+        <source>Богослужение и молитвен час</source>
+        <target>Worship and prayer time</target>
+      </segment>
+    </unit>
+    <unit id="agenda.sabbathSchool.lead">
+      <segment>
+        <source>Групова дискусия върху</source>
+        <target>Group discussion on</target>
+      </segment>
+    </unit>
+    <unit id="agenda.sabbathSchool.link">
+      <segment>
+        <source>съботно училищния урок</source>
+        <target>the Sabbath School lesson</target>
+      </segment>
+    </unit>
+    <unit id="agenda.centralService">
+      <segment>
+        <source>Централно богослужение</source>
+        <target>Main worship service</target>
+      </segment>
+    </unit>
+    <unit id="notFound.error">
+      <segment>
+        <source>Възникна грешка.</source>
+        <target>An error occurred.</target>
+      </segment>
+    </unit>
+    <unit id="notFound.message">
+      <segment>
+        <source>Страницата не може да бъде намерена!</source>
+        <target>The page could not be found!</target>
+      </segment>
+    </unit>
+    <unit id="notFound.home">
+      <segment>
+        <source>Начало</source>
+        <target>Home</target>
+      </segment>
+    </unit>
+    <unit id="notFound.seo.title">
+      <segment>
+        <source>Страницата не е намерена</source>
+        <target>Page not found</target>
+      </segment>
+    </unit>
+    <unit id="notFound.seo.description">
+      <segment>
+        <source>Страницата, която търсите, не съществува или е преместена.</source>
+        <target>The page you are looking for does not exist or has been moved.</target>
+      </segment>
+    </unit>
+    <unit id="shell.languageSwitcher.label">
+      <segment>
+        <source>Избор на език</source>
+        <target>Language selection</target>
+      </segment>
+    </unit>
+    <unit id="common.loading">
+      <segment>
+        <source>Зареждане...</source>
+        <target>Loading...</target>
+      </segment>
+    </unit>
+    <unit id="modal.close">
+      <segment>
+        <source>Затвори</source>
+        <target>Close</target>
+      </segment>
+    </unit>
+    <unit id="reader.theme.group">
+      <segment>
+        <source>Тема на четене</source>
+        <target>Reading theme</target>
+      </segment>
+    </unit>
+    <unit id="reader.decreaseFont">
+      <segment>
+        <source>Намали шрифта</source>
+        <target>Decrease font size</target>
+      </segment>
+    </unit>
+    <unit id="reader.increaseFont">
+      <segment>
+        <source>Увеличи шрифта</source>
+        <target>Increase font size</target>
+      </segment>
+    </unit>
+    <unit id="reader.theme.light">
+      <segment>
+        <source>Светла</source>
+        <target>Light</target>
+      </segment>
+    </unit>
+    <unit id="reader.theme.sepia">
+      <segment>
+        <source>Сепия</source>
+        <target>Sepia</target>
+      </segment>
+    </unit>
+    <unit id="reader.theme.dark">
+      <segment>
+        <source>Тъмна</source>
+        <target>Dark</target>
+      </segment>
+    </unit>
+    <unit id="theme.button.title">
+      <segment>
+        <source>Тема</source>
+        <target>Theme</target>
+      </segment>
+    </unit>
+    <unit id="theme.modal.title">
+      <segment>
+        <source>Тема</source>
+        <target>Theme</target>
+      </segment>
+    </unit>
+    <unit id="theme.intro">
+      <segment>
+        <source>Задайте нова тема по подразбиране</source>
+        <target>Set a new default theme</target>
+      </segment>
+    </unit>
+    <unit id="theme.mode.system">
+      <segment>
+        <source>Системна тема</source>
+        <target>System theme</target>
+      </segment>
+    </unit>
+    <unit id="theme.mode.light">
+      <segment>
+        <source>Светла тема</source>
+        <target>Light theme</target>
+      </segment>
+    </unit>
+    <unit id="theme.mode.dark">
+      <segment>
+        <source>Тъмна тема</source>
+        <target>Dark theme</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

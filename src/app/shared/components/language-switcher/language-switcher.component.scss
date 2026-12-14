@@ -1,0 +1,36 @@
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.language-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.language-switcher__item {
+  color: inherit;
+  opacity: 0.6;
+  text-decoration: none;
+  padding: 0.25rem 0;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+    text-decoration: underline;
+  }
+
+  &.is-active {
+    opacity: 1;
+  }
+}
+
+.language-switcher__separator {
+  opacity: 0.35;
+}

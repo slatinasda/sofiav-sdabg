@@ -2,13 +2,20 @@
   type="button"
   class="btn btn-link btn-icon header-btn float-end"
   title="Тема"
+  i18n-title="@@theme.button.title"
   (click)="modalOpen = true"
 >
   <i class="fa" [ngClass]="currentIcon"></i>
 </button>
 
-<app-modal [(open)]="modalOpen" title="Тема" size="lg" urlFragment="theme">
-  <p class="theme-intro">Задайте нова тема по подразбиране</p>
+<app-modal
+  [(open)]="modalOpen"
+  title="Тема"
+  i18n-title="@@theme.modal.title"
+  size="lg"
+  urlFragment="theme"
+>
+  <p class="theme-intro" i18n="@@theme.intro">Задайте нова тема по подразбиране</p>
   <div class="theme-cards">
     <button
       *ngFor="let theme of themeModes"

@@ -22,11 +22,13 @@
     <div *ngIf="!coverVisible()" class="lesson-card__cover-placeholder" aria-hidden="true">
       <i class="fas fa-book"></i>
     </div>
-    <span class="lesson-card__badge">Съботно училище</span>
+    <span class="lesson-card__badge" i18n="@@lessonCard.badge">Съботно училище</span>
   </div>
 
   <div class="lesson-card__body">
-    <p class="lesson-card__kicker">Урок {{ lesson.lessonNumber }}</p>
+    <p class="lesson-card__kicker" i18n="@@lessonCard.lessonNumber">
+      Урок {{ lesson.lessonNumber }}
+    </p>
     <h3 class="lesson-card__title">{{ lesson.lessonTitle }}</h3>
     <p class="lesson-card__today">
       <span>{{ lesson.dayLabel }}</span> · {{ lesson.dayTitle }}
@@ -43,13 +45,16 @@
 
 <article *ngIf="!isLessonLoading() && !currentLesson()" class="lesson-card lesson-card--fallback">
   <div class="lesson-card__body">
-    <p class="lesson-card__kicker">Съботно училище</p>
-    <h3 class="lesson-card__title">Разгледайте текущия урок</h3>
-    <p class="lesson-card__today">
+    <p class="lesson-card__kicker" i18n="@@lessonCard.fallback.kicker">Съботно училище</p>
+    <h3 class="lesson-card__title" i18n="@@lessonCard.fallback.title">Разгледайте текущия урок</h3>
+    <p class="lesson-card__today" i18n="@@lessonCard.fallback.description">
       Прочетете урока за тази седмица и елате в събота, за да го обсъдим на живо в малка група.
     </p>
-    <a [routerLink]="currentQuarterLink()" class="btn btn-primary btn-rounded px-4">
-      Съботен урок
-    </a>
+    <a
+      [routerLink]="currentQuarterLink()"
+      class="btn btn-primary btn-rounded px-4"
+      i18n="@@lessonCard.fallback.cta"
+      >Съботен урок</a
+    >
   </div>
 </article>

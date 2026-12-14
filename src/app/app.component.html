@@ -9,7 +9,12 @@
         <div class="header-inner container">
           <!--branding/logo -->
           <div class="header-brand">
-            <a routerLink="/" class="header-brand-text" title="Начало">
+            <a
+              routerLink="/"
+              class="header-brand-text"
+              title="Начало"
+              i18n-title="@@shell.homeTitle"
+            >
               <h1 class="h5">
                 <img
                   src="assets/img/logos/sda-logo-bg.svg"
@@ -30,6 +35,7 @@
             >
               <i class="fa fa-bars"></i>
             </button>
+            <app-language-switcher class="d-none d-lg-inline-flex me-2"></app-language-switcher>
             <app-theme-switcher></app-theme-switcher>
           </div>
 
@@ -40,35 +46,69 @@
               <ul class="nav navbar-nav navbar-nav-onepager">
                 <li class="nav-item">
                   <a routerLink="/" (click)="hideMobileMenu()" class="nav-link">
-                    <i class="fa fa-home nav-link-icon"></i><span class="ms-2">Начало</span>
+                    <i class="fa fa-home nav-link-icon"></i
+                    ><span class="ms-2" i18n="@@shell.nav.home">Начало</span>
                   </a>
                 </li>
                 <li class="nav-item">
                   <a routerLink="/beliefs" (click)="hideMobileMenu()" class="nav-link">
-                    <span class="nav-link-inner" data-title="Вярвания">Вярвания</span>
+                    <span
+                      class="nav-link-inner"
+                      data-title="Вярвания"
+                      i18n-data-title="@@shell.nav.beliefs.dataTitle"
+                      i18n="@@shell.nav.beliefs"
+                      >Вярвания</span
+                    >
                   </a>
                 </li>
                 <li class="nav-item">
                   <a routerLink="/songbook" (click)="hideMobileMenu()" class="nav-link">
-                    <span class="nav-link-inner" data-title="Песни">Песни</span>
+                    <span
+                      class="nav-link-inner"
+                      data-title="Песни"
+                      i18n-data-title="@@shell.nav.songs.dataTitle"
+                      i18n="@@shell.nav.songs"
+                      >Песни</span
+                    >
                   </a>
                 </li>
                 <li class="nav-item">
                   <a [routerLink]="sabbathSchoolLink" (click)="hideMobileMenu()" class="nav-link">
-                    <span class="nav-link-inner" data-title="Урок">Урок</span>
+                    <span
+                      class="nav-link-inner"
+                      data-title="Урок"
+                      i18n-data-title="@@shell.nav.lesson.dataTitle"
+                      i18n="@@shell.nav.lesson"
+                      >Урок</span
+                    >
                   </a>
                 </li>
                 <li class="nav-item">
                   <a routerLink="/video-archive" (click)="hideMobileMenu()" class="nav-link">
-                    <span class="nav-link-inner" data-title="Проповеди">Проповеди</span>
+                    <span
+                      class="nav-link-inner"
+                      data-title="Проповеди"
+                      i18n-data-title="@@shell.nav.sermons.dataTitle"
+                      i18n="@@shell.nav.sermons"
+                      >Проповеди</span
+                    >
                   </a>
                 </li>
                 <li class="nav-item">
                   <a routerLink="/blog" (click)="hideMobileMenu()" class="nav-link">
-                    <span class="nav-link-inner" data-title="Блог">Блог</span>
+                    <span
+                      class="nav-link-inner"
+                      data-title="Блог"
+                      i18n-data-title="@@shell.nav.blog.dataTitle"
+                      i18n="@@shell.nav.blog"
+                      >Блог</span
+                    >
                   </a>
                 </li>
               </ul>
+              <div class="d-lg-none px-3 pb-3 pt-1">
+                <app-language-switcher></app-language-switcher>
+              </div>
             </div>
             <!--/.navbar-collapse -->
           </div>
@@ -142,7 +182,7 @@
   <aside class="l-wrap__sabbath l-sabbath">
     <div class="l-sabbath__logo">
       <div class="l-sabbath__logo--inner">
-        <img src="assets/img/logos/logo-sda-square.svg" alt="Лого {{ churchName }}" />
+        <img src="assets/img/logos/logo-sda-square.svg" [alt]="logoAlt" />
       </div>
     </div>
   </aside>

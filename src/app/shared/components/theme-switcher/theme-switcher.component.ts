@@ -4,9 +4,9 @@ import { ThemeService, ThemeMode } from '../../../theme.service';
 import { ModalComponent } from '../modal/modal.component';
 
 export const THEME_MODES: { value: ThemeMode; label: string; icon: string }[] = [
-  { value: 'system', label: 'Системна тема', icon: 'fa-desktop' },
-  { value: 'light', label: 'Светла тема', icon: 'fa-sun' },
-  { value: 'dark', label: 'Тъмна тема', icon: 'fa-moon' },
+  { value: 'system', label: $localize`:@@theme.mode.system:Системна тема`, icon: 'fa-desktop' },
+  { value: 'light', label: $localize`:@@theme.mode.light:Светла тема`, icon: 'fa-sun' },
+  { value: 'dark', label: $localize`:@@theme.mode.dark:Тъмна тема`, icon: 'fa-moon' },
 ];
 
 const DEFAULT_THEME_ICON = THEME_MODES[0].icon;

@@ -6,6 +6,7 @@ import { RouteProgressComponent } from './shared/components/route-progress/route
 import { CurrentQuarterService } from './sabbath-school/current-quarter.service';
 import { injectChurchInfo } from './shared/church-info';
 import { SeoService } from './shared/services/seo.service';
+import { LanguageSwitcherComponent } from './shared/components/language-switcher/language-switcher.component';
 import { ThemeSwitcherComponent } from './shared/components/theme-switcher/theme-switcher.component';
 
 @Component({
@@ -14,6 +15,7 @@ import { ThemeSwitcherComponent } from './shared/components/theme-switcher/theme
     CommonModule,
     RouterModule,
     NgbCollapse,
+    LanguageSwitcherComponent,
     ThemeSwitcherComponent,
     RouteProgressComponent,
   ],
@@ -30,6 +32,7 @@ export class AppComponent {
   readonly churchFamilyName = this.churchInfo.familyName;
   readonly churchPlaceName = this.churchInfo.placeName;
   readonly churchAbbreviation = this.churchInfo.abbreviation;
+  readonly logoAlt = `${$localize`:@@shell.logoAlt:Лого`} ${this.churchName}`;
 
   readonly today = Date.now();
   readonly sabbathSchoolLink: string;

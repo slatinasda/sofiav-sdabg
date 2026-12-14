@@ -27,19 +27,18 @@ export class HomeComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.setPageMeta({
-      title: 'Адвентна църква в София - Слатина | Богослужения в събота',
+      title: $localize`:@@home.seo.title:Адвентна църква в София - Слатина | Богослужения в събота`,
       appendSiteName: false,
-      socialTitle: 'Съботно училище, богослужение и проповеди на живо',
-      description:
-        'В кв. Слатина, София. Всяка събота: съботно училище и богослужение; през седмицата: проповеди, песни и блог. Заповядайте!',
+      socialTitle: $localize`:@@home.seo.socialTitle:Съботно училище, богослужение и проповеди на живо`,
+      description: $localize`:@@home.seo.description:В кв. Слатина, София. Всяка събота: съботно училище и богослужение; през седмицата: проповеди, песни и блог. Заповядайте!`,
       path: '',
       image: getOgImage('default'),
       keywords: [
-        'адвентна църква София',
-        'църква Слатина',
-        'съботно училище',
-        'богослужение София',
-        'адвентисти от седмия ден',
+        $localize`:@@home.seo.keyword.adventistChurch:адвентна църква София`,
+        $localize`:@@home.seo.keyword.churchSlatina:църква Слатина`,
+        $localize`:@@home.seo.keyword.sabbathSchool:съботно училище`,
+        $localize`:@@home.seo.keyword.worshipSofia:богослужение София`,
+        $localize`:@@home.seo.keyword.seventhDayAdventist:адвентисти от седмия ден`,
       ],
     });
   }

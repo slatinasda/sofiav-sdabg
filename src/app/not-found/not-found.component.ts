@@ -14,8 +14,8 @@ export class NotFoundComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.setPageMeta({
-      title: 'Страницата не е намерена',
-      description: 'Страницата, която търсите, не съществува или е преместена.',
+      title: $localize`:@@notFound.seo.title:Страницата не е намерена`,
+      description: $localize`:@@notFound.seo.description:Страницата, която търсите, не съществува или е преместена.`,
       path: this.router.url,
       noIndex: true,
     });

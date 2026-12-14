@@ -39,6 +39,6 @@ import { NgIf } from '@angular/common';
 })
 export class LoadingComponent {
   readonly variant = input<'spinner' | 'skeleton'>('spinner');
-  readonly label = input('Зареждане...');
+  readonly label = input($localize`:@@common.loading:Зареждане...`);
   readonly delay = input(200);
 }

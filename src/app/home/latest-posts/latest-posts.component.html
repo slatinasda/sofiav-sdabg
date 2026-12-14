@@ -3,8 +3,8 @@
   <div class="container">
     <div>
       <hr class="hr-lg mt-0 mb-3 w-10 mx-auto hr-primary" />
-      <h2 class="text-center text-uppercase fw-bold my-0">Блог</h2>
-      <h5 class="text-center fw-light mt-2 mb-0 text-muted">
+      <h2 class="text-center text-uppercase fw-bold my-0" i18n="@@latestPosts.title">Блог</h2>
+      <h5 class="text-center fw-light mt-2 mb-0 text-muted" i18n="@@latestPosts.subtitle">
         Прочетете нашите последни статии на духовна тематика
       </h5>
       <hr class="section-content-gap w-50 mx-auto" />
@@ -15,9 +15,12 @@
       </div>
     </div>
     <div class="text-center section-action">
-      <a routerLink="/blog" class="btn btn-primary btn-rounded btn-lg py-lg-3 px-lg-5">
-        Всички публикации
-      </a>
+      <a
+        routerLink="/blog"
+        class="btn btn-primary btn-rounded btn-lg py-lg-3 px-lg-5"
+        i18n="@@latestPosts.all"
+        >Всички публикации</a
+      >
     </div>
   </div>
 </div>

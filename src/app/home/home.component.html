@@ -15,8 +15,10 @@
     <div class="container">
       <div>
         <hr class="hr-lg mt-0 mb-3 w-10 mx-auto hr-primary" />
-        <h2 class="text-center text-uppercase fw-bold my-0">Социални мрежи</h2>
-        <h5 class="text-center fw-light mt-2 mb-0 text-muted">
+        <h2 class="text-center text-uppercase fw-bold my-0" i18n="@@home.social.title">
+          Социални мрежи
+        </h2>
+        <h5 class="text-center fw-light mt-2 mb-0 text-muted" i18n="@@home.social.subtitle">
           Следете ни в социалните мрежи за да се информирате за събитията в нашата църква
         </h5>
         <hr class="section-content-gap w-50 mx-auto" />
@@ -64,8 +66,10 @@
     <div class="container p-4 py-lg-5">
       <div>
         <hr class="hr-lg mt-0 mb-3 w-10 mx-auto hr-primary" />
-        <h2 class="text-center text-uppercase fw-bold my-0">Посетете ни</h2>
-        <h5 class="text-center fw-light mt-2 mb-0 text-muted">
+        <h2 class="text-center text-uppercase fw-bold my-0" i18n="@@home.contact.title">
+          Посетете ни
+        </h2>
+        <h5 class="text-center fw-light mt-2 mb-0 text-muted" i18n="@@home.contact.subtitle">
           Участвайте в нашите богослужения за да изучаваме Библията заедно
         </h5>
         <hr class="mb-3 w-50 mx-auto" />
@@ -74,11 +78,14 @@
         <div class="col-md-12 mb-5">
           <div class="col-md-12 mb-4 text-center">
             <p class="mb-1">
-              <abbr title="Адрес"><i class="fas fa-map-marker-alt pe-2"></i></abbr>
+              <abbr title="Адрес" i18n-title="@@home.contact.addressTitle"
+                ><i class="fas fa-map-marker-alt pe-2"></i
+              ></abbr>
               <a
                 href="https://www.openstreetmap.org/?mlat=42.68020&amp;mlon=23.37398#map=18/42.68019/23.37398"
                 target="_blank"
                 rel="noopener noreferrer"
+                i18n="@@home.contact.address"
               >
                 София, кв. Слатина, ул. Гео Милев № 136 - Читалище Светлина
               </a>
@@ -89,6 +96,7 @@
               width="600"
               height="450"
               title="Карта до църквата"
+              i18n-title="@@home.contact.mapTitle"
               loading="lazy"
               frameborder="0"
               scrolling="no"
@@ -104,7 +112,7 @@
               class="btn btn-primary btn-rounded btn-lg py-lg-3 px-lg-5"
             >
               <i class="fas fa-envelope me-2" aria-hidden="true"></i>
-              Пишете ни по имейл
+              <span i18n="@@home.contact.email">Пишете ни по имейл</span>
             </a>
           </div>
         </div>

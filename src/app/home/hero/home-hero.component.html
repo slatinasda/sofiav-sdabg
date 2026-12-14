@@ -5,32 +5,49 @@
         <div class="col-12 col-lg-7">
           <p class="hero-kicker">{{ churchFamilyName }}</p>
           <h2 class="hero-title">{{ churchPlaceName }}</h2>
-          <p class="hero-lead">Добре дошли! Опознайте Исус заедно с нас.</p>
+          <p class="hero-lead" i18n="@@hero.lead">Добре дошли! Опознайте Исус заедно с нас.</p>
 
           <div class="hero-actions">
             <ng-container *ngIf="isLiveNow(); else offlineActions">
               <a href="#live-stream" class="btn btn-primary btn-rounded">
                 <span class="live-dot" aria-hidden="true"></span>
-                На живо сега
+                <span i18n="@@hero.liveNow">На живо сега</span>
               </a>
-              <a href="#church-schedule" class="btn btn-outline-light btn-rounded"> Посетете ни </a>
+              <a
+                href="#church-schedule"
+                class="btn btn-outline-light btn-rounded"
+                i18n="@@hero.visitLive"
+                >Посетете ни</a
+              >
             </ng-container>
             <ng-template #offlineActions>
-              <a href="#church-schedule" class="btn btn-primary btn-rounded"> Посетете ни </a>
-              <a routerLink="/video-archive" class="btn btn-outline-light btn-rounded">
-                Последни проповеди
-              </a>
+              <a
+                href="#church-schedule"
+                class="btn btn-primary btn-rounded"
+                i18n="@@hero.visitOffline"
+                >Посетете ни</a
+              >
+              <a
+                routerLink="/video-archive"
+                class="btn btn-outline-light btn-rounded"
+                i18n="@@hero.latestSermons"
+                >Последни проповеди</a
+              >
             </ng-template>
           </div>
 
           <div class="hero-meta">
             <span class="hero-meta__item">
               <i class="fas fa-calendar-day" aria-hidden="true"></i>
-              Събота · {{ agenda.sabbathSchoolStartTime }} библейска дискусия
+              <span i18n="@@hero.meta.sabbath"
+                >Събота · {{ agenda.sabbathSchoolStartTime }} библейска дискусия</span
+              >
             </span>
             <span class="hero-meta__item">
               <i class="fas fa-church" aria-hidden="true"></i>
-              {{ agenda.centralServiceStartTime }} богослужение
+              <span i18n="@@hero.meta.service"
+                >{{ agenda.centralServiceStartTime }} богослужение</span
+              >
             </span>
             <a href="#contact" class="hero-meta__item hero-meta__item--link">
               <i class="fas fa-map-marker-alt" aria-hidden="true"></i>

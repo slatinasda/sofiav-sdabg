@@ -3,7 +3,12 @@
 
   <div class="dropdown-menu dropdown-menu-end reader-settings-panel">
     <div class="reader-settings-group">
-      <div class="reader-theme-options" role="group" aria-label="Тема на четене">
+      <div
+        class="reader-theme-options"
+        role="group"
+        aria-label="Тема на четене"
+        i18n-aria-label="@@reader.theme.group"
+      >
         <button
           *ngFor="let theme of themes"
           type="button"
@@ -25,6 +30,7 @@
           [disabled]="settings.size() <= minSize"
           (click)="decreaseSize()"
           aria-label="Намали шрифта"
+          i18n-aria-label="@@reader.decreaseFont"
         >
           -<span class="reader-size-label reader-size-label-sm">A</span>
         </button>
@@ -34,6 +40,7 @@
           [disabled]="settings.size() >= maxSize"
           (click)="increaseSize()"
           aria-label="Увеличи шрифта"
+          i18n-aria-label="@@reader.increaseFont"
         >
           +<span class="reader-size-label reader-size-label-lg">A</span>
         </button>

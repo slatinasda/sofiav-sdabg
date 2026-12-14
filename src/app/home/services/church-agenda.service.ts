@@ -1,5 +1,4 @@
 import { Injectable, inject } from '@angular/core';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import moment from 'moment-timezone';
 
 import { CurrentQuarterService } from '../../sabbath-school/current-quarter.service';
@@ -26,11 +25,18 @@ type ServiceTimes = Record<ServiceTimeKey, number[]>;
 const serviceTimes = serviceTimesJson as ServiceTimes;
 const serviceTimesDST = serviceTimesDSTJson as ServiceTimes;
 
+const FRIDAY_EVENING = $localize`:@@agenda.fridayEvening:Петък вечер`;
+const SATURDAY_MORNING = $localize`:@@agenda.saturdayMorning:Събота сутрин`;
+const SATURDAY_EVENING = $localize`:@@agenda.saturdayEvening:Събота вечер`;
+const PRAYER_SERVICE = $localize`:@@agenda.prayerService:Богослужение и молитвен час`;
+const SABBATH_SCHOOL_LEAD = $localize`:@@agenda.sabbathSchool.lead:Групова дискусия върху`;
+const SABBATH_SCHOOL_LINK = $localize`:@@agenda.sabbathSchool.link:съботно училищния урок`;
+const CENTRAL_SERVICE = $localize`:@@agenda.centralService:Централно богослужение`;
+
 @Injectable()
 export class ChurchAgendaService {
   private readonly worshipTimeService = inject(WorshipTimeService);
   private readonly quarterService = inject(CurrentQuarterService);
-  private readonly sanitizer = inject(DomSanitizer);
 
   readonly isDaylightSaving = this.worshipTimeService.isDaylightSaving();
 
@@ -72,31 +78,33 @@ export class ChurchAgendaService {
   private buildChurchServiceAgenda(): IChurchServiceAgenda[] {
     return [
       this.agendaItem(
-        'Петък вечер',
-        'Богослужение и молитвен час',
+        FRIDAY_EVENING,
+        PRAYER_SERVICE,
         this.agenda.fridayEveningSermonStart,
         this.agenda.fridayEveningSermonEnd,
         'fas fa-book',
       ),
       this.agendaItem(
-        'Събота сутрин',
-        this.sanitizer.bypassSecurityTrustHtml(
-          `Групова дискусия върху <a href="/sabbath-school/${this.quarterService.yearAndQuarter()}">съботно училищния урок</a>`,
-        ),
+        SATURDAY_MORNING,
+        SABBATH_SCHOOL_LEAD,
         this.agenda.saturdayMorningSchoolStart,
         this.agenda.saturdayMorningSchoolEnd,
         'fas fa-comments',
+        {
+          routerLink: ['/sabbath-school', this.quarterService.yearAndQuarter()],
+          label: SABBATH_SCHOOL_LINK,
+        },
       ),
       this.agendaItem(
-        'Събота сутрин',
-        'Централно богослужение',
+        SATURDAY_MORNING,
+        CENTRAL_SERVICE,
         this.agenda.saturdayMorningSermonStart,
         this.agenda.saturdayMorningSermonEnd,
         'fas fa-book-open',
       ),
       this.agendaItem(
-        'Събота вечер',
-        'Богослужение и молитвен час',
+        SATURDAY_EVENING,
+        PRAYER_SERVICE,
         this.agenda.saturdayEveningSermonStart,
         this.agenda.saturdayEveningSermonEnd,
         'fas fa-user-friends',
@@ -106,14 +114,16 @@ export class ChurchAgendaService {
 
   private agendaItem(
     day: string,
-    label: string | SafeHtml,
+    label: string,
     start: moment.Moment,
     end: moment.Moment,
     icon: string,
+    link?: IChurchServiceAgenda['link'],
   ): IChurchServiceAgenda {
     return {
       day,
       label,
+      ...(link ? { link } : {}),
       time: { startHour: start.format('HH:mm'), endHour: end.format('HH:mm') },
       icon,
     };

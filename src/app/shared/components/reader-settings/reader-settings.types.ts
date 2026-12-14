@@ -9,9 +9,9 @@ export interface ReaderThemeOption {
 }
 
 export const READER_THEMES: readonly ReaderThemeOption[] = [
-  { value: 'light', label: 'Светла' },
-  { value: 'sepia', label: 'Сепия' },
-  { value: 'dark', label: 'Тъмна' },
+  { value: 'light', label: $localize`:@@reader.theme.light:Светла` },
+  { value: 'sepia', label: $localize`:@@reader.theme.sepia:Сепия` },
+  { value: 'dark', label: $localize`:@@reader.theme.dark:Тъмна` },
 ];
 
 export const MIN_READER_SIZE: ReaderSize = 1;

@@ -75,9 +75,13 @@ export class CurrentLessonService {
       cover: lesson.cover || quarter.cover || quarter.splash || '',
       lessonNumber: String(Number.parseInt(lesson.id, 10) || lesson.id),
       lessonTitle: lesson.title,
-      dayLabel: hasToday ? 'Днес' : 'Започнете урока',
+      dayLabel: hasToday
+        ? $localize`:@@lessonCard.today:Днес`
+        : $localize`:@@lessonCard.startLesson:Започнете урока`,
       dayTitle: day.title || lesson.title,
-      ctaLabel: hasToday ? 'Прочетете днешния урок' : 'Прочетете урока',
+      ctaLabel: hasToday
+        ? $localize`:@@lessonCard.readToday:Прочетете днешния урок`
+        : $localize`:@@lessonCard.readLesson:Прочетете урока`,
       route: `/sabbath-school/${quarter.id}/lessons/${lesson.id}/${dayNumber}`,
     };
   }
