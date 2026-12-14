@@ -79,6 +79,264 @@
         <target>Logo</target>
       </segment>
     </unit>
+    <unit id="blog.title">
+      <segment>
+        <source>Блог</source>
+        <target>Blog</target>
+      </segment>
+    </unit>
+    <unit id="blog.search.label">
+      <segment>
+        <source>Търсене в блога</source>
+        <target>Search the blog</target>
+      </segment>
+    </unit>
+    <unit id="blog.search.clear">
+      <segment>
+        <source>Изчисти търсенето</source>
+        <target>Clear search</target>
+      </segment>
+    </unit>
+    <unit id="blog.search.fullTextTitle">
+      <segment>
+        <source>Търси и в пълния текст на статиите</source>
+        <target>Also search the full text of articles</target>
+      </segment>
+    </unit>
+    <unit id="blog.search.fullText">
+      <segment>
+        <source>И в текста</source>
+        <target>Full text</target>
+      </segment>
+    </unit>
+    <unit id="blog.categories.label">
+      <segment>
+        <source>Категории</source>
+        <target>Categories</target>
+      </segment>
+    </unit>
+    <unit id="blog.empty.searchTitle">
+      <segment>
+        <source>Няма намерени резултати</source>
+        <target>No results found</target>
+      </segment>
+    </unit>
+    <unit id="blog.empty.noPosts">
+      <segment>
+        <source>Все още няма публикации</source>
+        <target>No posts yet</target>
+      </segment>
+    </unit>
+    <unit id="blog.empty.searchHint">
+      <segment>
+        <source>Опитайте с друга дума или изчистете филтъра по категория.</source>
+        <target>Try another search term or clear the category filter.</target>
+      </segment>
+    </unit>
+    <unit id="blog.empty.noPostsHint">
+      <segment>
+        <source>Очаквайте нови статии скоро.</source>
+        <target>New articles coming soon.</target>
+      </segment>
+    </unit>
+    <unit id="blog.empty.clearFilters">
+      <segment>
+        <source> Изчисти филтрите </source>
+        <target> Clear filters </target>
+      </segment>
+    </unit>
+    <unit id="blog.list.bulgarianOnly">
+      <segment>
+        <source>Само на български</source>
+        <target>Bulgarian only</target>
+      </segment>
+    </unit>
+    <unit id="blog.card.readMore">
+      <segment>
+        <source>Прочети</source>
+        <target>Read</target>
+      </segment>
+    </unit>
+    <unit id="blog.categories.all">
+      <segment>
+        <source>Всички</source>
+        <target>All</target>
+      </segment>
+    </unit>
+    <unit id="blog.categories.less">
+      <segment>
+        <source>По-малко</source>
+        <target>Less</target>
+      </segment>
+    </unit>
+    <unit id="blog.categories.more">
+      <segment>
+        <source>още</source>
+        <target>more</target>
+      </segment>
+    </unit>
+    <unit id="blog.search.placeholder.full">
+      <segment>
+        <source>Заглавие и текст…</source>
+        <target>Title and text…</target>
+      </segment>
+    </unit>
+    <unit id="blog.search.placeholder.title">
+      <segment>
+        <source>По заглавие…</source>
+        <target>By title…</target>
+      </segment>
+    </unit>
+    <unit id="blog.seo.categoryTitle">
+      <segment>
+        <source>Категория: <ph id="0" equiv="PH" disp="this.currentCategoryLabel"/></source>
+        <target>Category: <ph id="0" equiv="PH" disp="this.currentCategoryLabel"/></target>
+      </segment>
+    </unit>
+    <unit id="blog.seo.pageTitle">
+      <segment>
+        <source>Блог - страница <ph id="0" equiv="PH" disp="this.page"/></source>
+        <target>Blog - page <ph id="0" equiv="PH" disp="this.page"/></target>
+      </segment>
+    </unit>
+    <unit id="blog.seo.title">
+      <segment>
+        <source>Блог</source>
+        <target>Blog</target>
+      </segment>
+    </unit>
+    <unit id="blog.seo.socialTitle">
+      <segment>
+        <source>Блог: новини и статии от църквата</source>
+        <target>Blog: church news and articles</target>
+      </segment>
+    </unit>
+    <unit id="blog.seo.description">
+      <segment>
+        <source>Новини, статии и размишления за вярата, Библията и живота на църквата в Слатина.</source>
+        <target>News, articles and reflections on faith, the Bible and church life in Slatina.</target>
+      </segment>
+    </unit>
+    <unit id="blog.seo.categoryDescription">
+      <segment>
+        <source>Публикации по темата „<ph id="0" equiv="PH" disp="this.currentCategoryLabel"/>“ в блога на църквата в Слатина.</source>
+        <target>Posts on the topic “<ph id="0" equiv="PH" disp="this.currentCategoryLabel"/>” in the church blog in Slatina.</target>
+      </segment>
+    </unit>
+    <unit id="blog.seo.keyword.blog">
+      <segment>
+        <source>блог</source>
+        <target>blog</target>
+      </segment>
+    </unit>
+    <unit id="blog.seo.keyword.news">
+      <segment>
+        <source>църковни новини</source>
+        <target>church news</target>
+      </segment>
+    </unit>
+    <unit id="blog.seo.keyword.faithArticles">
+      <segment>
+        <source>статии за вярата</source>
+        <target>faith articles</target>
+      </segment>
+    </unit>
+    <unit id="blog.seo.keyword.adventistChurchSofia">
+      <segment>
+        <source>адвентна църква София</source>
+        <target>Adventist church Sofia</target>
+      </segment>
+    </unit>
+    <unit id="blog.card.bulgarianOnly">
+      <segment>
+        <source>Само на български</source>
+        <target>Bulgarian only</target>
+      </segment>
+    </unit>
+    <unit id="blog.post.allPosts">
+      <segment>
+        <source>Всички публикации</source>
+        <target>All posts</target>
+      </segment>
+    </unit>
+    <unit id="blog.post.readerSettings">
+      <segment>
+        <source>Настройки на четене</source>
+        <target>Reading settings</target>
+      </segment>
+    </unit>
+    <unit id="blog.post.bulgarianOnly">
+      <segment>
+        <source> Тази статия е достъпна само на български. </source>
+        <target> This article is only available in Bulgarian. </target>
+      </segment>
+    </unit>
+    <unit id="blog.share.facebook">
+      <segment>
+        <source>Сподели във Facebook</source>
+        <target>Share on Facebook</target>
+      </segment>
+    </unit>
+    <unit id="blog.share.x">
+      <segment>
+        <source>Сподели в X</source>
+        <target>Share on X</target>
+      </segment>
+    </unit>
+    <unit id="blog.share.email">
+      <segment>
+        <source>Сподели по имейл</source>
+        <target>Share by email</target>
+      </segment>
+    </unit>
+    <unit id="blog.share.whatsapp">
+      <segment>
+        <source>Сподели в WhatsApp</source>
+        <target>Share on WhatsApp</target>
+      </segment>
+    </unit>
+    <unit id="blog.share.viber">
+      <segment>
+        <source>Сподели във Viber</source>
+        <target>Share on Viber</target>
+      </segment>
+    </unit>
+    <unit id="blog.post.relatedTitle">
+      <segment>
+        <source> Други интересни статии </source>
+        <target> Related articles </target>
+      </segment>
+    </unit>
+    <unit id="blog.post.notFound">
+      <segment>
+        <source> Публикацията не е намерена </source>
+        <target> Post not found </target>
+      </segment>
+    </unit>
+    <unit id="blog.post.backToBlog">
+      <segment>
+        <source>Обратно към блога</source>
+        <target>Back to blog</target>
+      </segment>
+    </unit>
+    <unit id="blog.post.keyword.blog">
+      <segment>
+        <source>блог</source>
+        <target>blog</target>
+      </segment>
+    </unit>
+    <unit id="blog.post.keyword.article">
+      <segment>
+        <source>статия</source>
+        <target>article</target>
+      </segment>
+    </unit>
+    <unit id="blog.post.keyword.adventistChurchSofia">
+      <segment>
+        <source>адвентна църква София</source>
+        <target>Adventist church Sofia</target>
+      </segment>
+    </unit>
     <unit id="schedule.title.prefix">
       <segment>
         <source>Посетете нашите</source>
@@ -159,7 +417,7 @@
     </unit>
     <unit id="lessonCard.fallback.title">
       <segment>
-        <source> Разгледайте текущия урок </source>
+        <source>Разгледайте текущия урок</source>
         <target> Explore the current lesson </target>
       </segment>
     </unit>

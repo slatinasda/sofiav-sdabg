@@ -1,20 +1,20 @@
 import {
+  ChangeDetectorRef,
   Component,
-  Inject,
-  OnDestroy,
+  DestroyRef,
+  LOCALE_ID,
   OnInit,
   PLATFORM_ID,
   ViewEncapsulation,
-  ChangeDetectorRef,
   inject,
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { DomSanitizer, SafeHtml, SafeUrl } from '@angular/platform-browser';
-import { Subscription } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { BlogApiService } from '../blog-api.service';
 import { getOgImage, SeoService } from '../../shared/services/seo.service';
-import { BlogPost, BlogPostSummary } from '../interfaces/blog-post.interface';
+import type { BlogPost, BlogPostSummary } from '../interfaces/blog-post.interface';
 import { BlogPostCardComponent } from '../blog-post-card/blog-post-card.component';
 import { ReaderSettingsComponent } from '../../shared/components/reader-settings/reader-settings.component';
 import { ReaderSettingsTriggerDirective } from '../../shared/components/reader-settings/reader-settings-trigger.directive';
@@ -22,6 +22,9 @@ import {
   ReaderSettingsService,
   provideReaderSettings,
 } from '../../shared/components/reader-settings/reader-settings.service';
+import { LanguageAlternatesService } from '../../i18n/language-alternates.service';
+import { resolveAppLocale } from '../../i18n/locale';
+import type { AppLocale } from '../../i18n/locale';
 
 interface ShareLinks {
   facebook: SafeUrl;
@@ -47,8 +50,17 @@ interface ShareLinks {
   encapsulation: ViewEncapsulation.None,
   providers: [provideReaderSettings('blog')],
 })
-export class BlogPostComponent implements OnInit, OnDestroy {
+export class BlogPostComponent implements OnInit {
   readonly readerSettings = inject(ReaderSettingsService);
+  private readonly api = inject(BlogApiService);
+  private readonly route = inject(ActivatedRoute);
+  private readonly sanitizer = inject(DomSanitizer);
+  private readonly seo = inject(SeoService);
+  private readonly cdr = inject(ChangeDetectorRef);
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly alternates = inject(LanguageAlternatesService);
+  private readonly locale: AppLocale = resolveAppLocale(inject(LOCALE_ID));
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   post: BlogPost | null = null;
   notFound = false;
@@ -56,39 +68,35 @@ export class BlogPostComponent implements OnInit, OnDestroy {
   contentHtml: SafeHtml = '';
   shareLinks: ShareLinks | null = null;
 
-  private readonly isBrowser: boolean;
-  private routeSub!: Subscription;
+  constructor() {
+    this.destroyRef.onDestroy(() => {
+      this.alternates.clear();
+      this.seo.setJsonLd(null);
+    });
+  }
 
-  constructor(
-    private api: BlogApiService,
-    private route: ActivatedRoute,
-    private sanitizer: DomSanitizer,
-    private seo: SeoService,
-    private cdr: ChangeDetectorRef,
-    @Inject(PLATFORM_ID) platformId: object,
-  ) {
-    this.isBrowser = isPlatformBrowser(platformId);
+  get isFallback(): boolean {
+    return this.post !== null && this.post.lang !== this.locale;
+  }
+
+  private canonicalTarget(post: BlogPost): { locale: AppLocale; path: string } {
+    if (post.lang === 'bg') {
+      return { locale: 'bg', path: post.alternates.bg ?? post.path };
+    }
+    return { locale: 'en', path: post.path };
   }
 
   ngOnInit(): void {
     // Post data comes from blogPostResolver (see blog.routes.ts), which the Router
     // re-runs and race-guards on every navigation - no manual guarding needed here.
-    this.routeSub = this.route.data.subscribe((data) => {
-      const post = (data['post'] as BlogPost | null) ?? null;
-      this.applyPost(post);
-    });
-  }
-
-  ngOnDestroy(): void {
-    this.routeSub?.unsubscribe();
-    this.seo.setJsonLd(null);
+    this.route.data
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((data) => this.applyPost((data['post'] as BlogPost | null) ?? null));
   }
 
   private applyPost(post: BlogPost | null): void {
     if (!post) {
-      this.post = null;
-      this.notFound = true;
-      this.cdr.markForCheck();
+      this.showNotFound();
       return;
     }
 
@@ -96,6 +104,8 @@ export class BlogPostComponent implements OnInit, OnDestroy {
     this.notFound = false;
     this.contentHtml = this.sanitizer.bypassSecurityTrustHtml(post.contentHtml);
     this.relatedPosts = this.api.getRelatedPosts(post.slug);
+    // Untranslated posts have no target-locale path; send the switcher to the blog index.
+    this.alternates.set(post.alternates, 'blog');
     this.shareLinks = this.buildShareLinks(post);
     this.updateSeo(post);
     this.cdr.markForCheck();
@@ -105,8 +115,20 @@ export class BlogPostComponent implements OnInit, OnDestroy {
     }
   }
 
+  private showNotFound(): void {
+    this.post = null;
+    this.notFound = true;
+    this.relatedPosts = [];
+    this.contentHtml = '';
+    this.shareLinks = null;
+    this.alternates.clear();
+    this.seo.setJsonLd(null);
+    this.cdr.markForCheck();
+  }
+
   private buildShareLinks(post: BlogPost): ShareLinks {
-    const url = this.seo.pageUrl(post.path);
+    const canonical = this.canonicalTarget(post);
+    const url = this.seo.pageUrl(canonical.path, canonical.locale);
     const encodedUrl = encodeURIComponent(url);
     const encodedTitle = encodeURIComponent(post.title);
 
@@ -130,30 +152,44 @@ export class BlogPostComponent implements OnInit, OnDestroy {
   }
 
   private updateSeo(post: BlogPost): void {
-    const url = this.seo.pageUrl(post.path);
+    const canonical = this.canonicalTarget(post);
     const image = post.cover ?? getOgImage('default');
     this.seo.setPageMeta({
       title: post.title,
       description: post.description,
       path: post.path,
+      canonicalPath: canonical.path,
+      canonicalLocale: canonical.locale,
+      alternatePaths: post.alternates,
       image,
       imageAlt: post.title,
       type: 'article',
       publishedTime: post.date,
       modifiedTime: post.updated,
-      tags: [post.category],
-      keywords: [post.category, 'блог', 'статия', 'адвентна църква София'],
+      tags: [post.categoryLabel],
+      keywords: [
+        post.categoryLabel,
+        $localize`:@@blog.post.keyword.blog:блог`,
+        $localize`:@@blog.post.keyword.article:статия`,
+        $localize`:@@blog.post.keyword.adventistChurchSofia:адвентна църква София`,
+      ],
     });
+
+    if (post.lang !== this.locale) {
+      this.seo.setJsonLd(null);
+      return;
+    }
+
     this.seo.setJsonLd({
       headline: post.title,
       description: post.description,
-      url,
+      url: this.seo.pageUrl(post.path, this.locale),
       datePublished: post.date,
       dateModified: post.updated,
       image: this.seo.absoluteUrl(image),
       authorName: post.author,
-      section: post.category,
-      keywords: [post.category],
+      section: post.categoryLabel,
+      keywords: [post.categoryLabel],
     });
   }
 }

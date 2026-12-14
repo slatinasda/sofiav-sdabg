@@ -1,7 +1,10 @@
-<article class="blog-card" [class.blog-card-featured]="size === 'featured'">
-  <a [routerLink]="post.path" class="blog-card-cover-link">
-    <img *ngIf="post.cover" [src]="post.cover" [alt]="post.title" class="blog-card-cover" />
-    <div *ngIf="!post.cover" class="blog-card-cover blog-cover-placeholder" aria-hidden="true">
+<article class="blog-card" [class.blog-card-featured]="size() === 'featured'">
+  <span *ngIf="isFallback()" class="blog-card-lang-badge" i18n="@@blog.card.bulgarianOnly"
+    >Само на български</span
+  >
+  <a [routerLink]="post().path" class="blog-card-cover-link">
+    <img *ngIf="post().cover" [src]="post().cover" [alt]="post().title" class="blog-card-cover" />
+    <div *ngIf="!post().cover" class="blog-card-cover blog-cover-placeholder" aria-hidden="true">
       <i class="fa fa-image"></i>
     </div>
   </a>
@@ -10,18 +13,21 @@
     <span class="blog-avatar"
       ><img src="/assets/img/logos/logo-sda-square.svg" alt="" class="blog-avatar-logo"
     /></span>
-    <span class="blog-card-author">{{ post.author }}</span>
+    <span class="blog-card-author">{{ post().author }}</span>
     <span class="blog-card-dot">&middot;</span>
-    <time [attr.datetime]="post.date">{{ post.date | date: 'dd MMM, y' }}</time>
+    <time [attr.datetime]="post().date">{{ post().date | date: 'dd MMM, y' }}</time>
   </div>
 
   <h3 class="blog-card-title">
-    <a [routerLink]="post.path">{{ post.title }}</a>
+    <a [routerLink]="post().path" [attr.lang]="isFallback() ? 'bg' : null">{{ post().title }}</a>
   </h3>
 
-  <p class="blog-card-excerpt">{{ post.description }}</p>
+  <p class="blog-card-excerpt" [attr.lang]="isFallback() ? 'bg' : null">
+    {{ post().description }}
+  </p>
 
-  <a *ngIf="showReadMore" [routerLink]="post.path" class="blog-card-read-more pressable">
-    Прочети <i class="fa fa-chevron-right"></i>
+  <a *ngIf="showReadMore()" [routerLink]="post().path" class="blog-card-read-more pressable">
+    <span i18n="@@blog.card.readMore">Прочети</span>
+    <i class="fa fa-chevron-right"></i>
   </a>
 </article>

@@ -2,6 +2,7 @@ export const DEFAULT_LOCALE = 'bg' as const;
 export const SUPPORTED_LOCALES = ['bg', 'en'] as const;
 
 export type AppLocale = (typeof SUPPORTED_LOCALES)[number];
+export type LocaleAlternates = Partial<Record<AppLocale, string>>;
 
 interface LocalizeGlobal {
   $localize?: {
@@ -20,6 +21,11 @@ export function isAppLocale(value: string | null | undefined): value is AppLocal
 export function getRuntimeLocale(): AppLocale {
   const locale = (globalThis as LocalizeGlobal).$localize?.locale;
   return isAppLocale(locale) ? locale : DEFAULT_LOCALE;
+}
+
+/** Normalizes an injected LOCALE_ID to a supported app locale. */
+export function resolveAppLocale(localeId: string | null | undefined): AppLocale {
+  return isAppLocale(localeId) ? localeId : getRuntimeLocale();
 }
 
 function isExternalUrl(path: string): boolean {

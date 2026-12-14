@@ -2,7 +2,8 @@
   <div class="container blog-post-container" *ngIf="post">
     <div class="d-flex align-items-center justify-content-between mb-4">
       <a routerLink="/blog" class="blog-back-pill pressable">
-        <i class="fa fa-arrow-left me-1"></i> Всички публикации
+        <i class="fa fa-arrow-left me-1"></i>
+        <span i18n="@@blog.post.allPosts">Всички публикации</span>
       </a>
       <app-reader-settings>
         <button
@@ -10,13 +11,25 @@
           type="button"
           class="blog-reader-trigger pressable"
           aria-label="Настройки на четене"
+          i18n-aria-label="@@blog.post.readerSettings"
         >
           Aa
         </button>
       </app-reader-settings>
     </div>
 
-    <h1 class="fw-bold blog-post-title">{{ post.title }}</h1>
+    <div
+      *ngIf="isFallback"
+      class="blog-fallback-banner"
+      role="note"
+      i18n="@@blog.post.bulgarianOnly"
+    >
+      Тази статия е достъпна само на български.
+    </div>
+
+    <h1 class="fw-bold blog-post-title" [attr.lang]="isFallback ? 'bg' : null">
+      {{ post.title }}
+    </h1>
     <p class="text-muted blog-post-byline">
       <span class="blog-avatar"
         ><img src="/assets/img/logos/logo-sda-square.svg" alt="" class="blog-avatar-logo"
@@ -35,6 +48,7 @@
 
     <div
       class="blog-post-content"
+      [attr.lang]="isFallback ? 'bg' : null"
       [class.reader-theme-light]="readerSettings.theme() === 'light'"
       [class.reader-theme-sepia]="readerSettings.theme() === 'sepia'"
       [class.reader-theme-dark]="readerSettings.theme() === 'dark'"
@@ -46,8 +60,8 @@
     <div
       class="d-flex align-items-center justify-content-between flex-wrap mt-4 pt-3 blog-post-footer"
     >
-      <a [routerLink]="['/blog/category', post.category]" class="blog-category-pill">
-        {{ post.category }}
+      <a [routerLink]="['/blog/category', post.categorySlug]" class="blog-category-pill">
+        {{ post.categoryLabel }}
       </a>
       <div *ngIf="shareLinks" class="blog-share-links">
         <a
@@ -55,13 +69,24 @@
           target="_blank"
           rel="noopener"
           aria-label="Сподели във Facebook"
+          i18n-aria-label="@@blog.share.facebook"
         >
           <i class="fab fa-facebook-f"></i>
         </a>
-        <a [href]="shareLinks.x" target="_blank" rel="noopener" aria-label="Сподели в X">
+        <a
+          [href]="shareLinks.x"
+          target="_blank"
+          rel="noopener"
+          aria-label="Сподели в X"
+          i18n-aria-label="@@blog.share.x"
+        >
           <i class="fa-brands fa-x-twitter"></i>
         </a>
-        <a [href]="shareLinks.email" aria-label="Сподели по имейл">
+        <a
+          [href]="shareLinks.email"
+          aria-label="Сподели по имейл"
+          i18n-aria-label="@@blog.share.email"
+        >
           <i class="fa fa-envelope"></i>
         </a>
         <a
@@ -69,17 +94,25 @@
           target="_blank"
           rel="noopener"
           aria-label="Сподели в WhatsApp"
+          i18n-aria-label="@@blog.share.whatsapp"
         >
           <i class="fab fa-whatsapp"></i>
         </a>
-        <a [href]="shareLinks.viber" rel="noopener" aria-label="Сподели във Viber">
+        <a
+          [href]="shareLinks.viber"
+          rel="noopener"
+          aria-label="Сподели във Viber"
+          i18n-aria-label="@@blog.share.viber"
+        >
           <i class="fab fa-viber"></i>
         </a>
       </div>
     </div>
 
     <div *ngIf="relatedPosts.length" class="mt-6">
-      <h3 class="related-posts-title fw-bold mb-3">Други интересни статии</h3>
+      <h3 class="related-posts-title fw-bold mb-3" i18n="@@blog.post.relatedTitle">
+        Други интересни статии
+      </h3>
       <div class="row">
         <div *ngFor="let related of relatedPosts" class="col-12 col-md-6">
           <app-blog-post-card [post]="related" [showReadMore]="false"></app-blog-post-card>
@@ -93,10 +126,17 @@
       <div class="col-md-12">
         <div class="mt-5">
           <h2 class="text-center display-1">404</h2>
-          <h3 class="text-center fw-light mt-2 mb-0 text-muted">Публикацията не е намерена</h3>
+          <h3 class="text-center fw-light mt-2 mb-0 text-muted" i18n="@@blog.post.notFound">
+            Публикацията не е намерена
+          </h3>
           <hr class="mb-5 w-50 mx-auto" />
           <div class="text-center text-white mb-5">
-            <a routerLink="/blog" class="btn btn-xlg btn-rounded btn-primary">Обратно към блога</a>
+            <a
+              routerLink="/blog"
+              class="btn btn-xlg btn-rounded btn-primary"
+              i18n="@@blog.post.backToBlog"
+              >Обратно към блога</a
+            >
           </div>
         </div>
       </div>

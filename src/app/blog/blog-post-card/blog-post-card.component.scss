@@ -16,6 +16,19 @@
   }
 }
 
+.blog-card-lang-badge {
+  align-self: flex-start;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #6b4e00;
+  background: #fff3cd;
+}
+
 .blog-card-cover {
   width: 100%;
   aspect-ratio: 16 / 9;

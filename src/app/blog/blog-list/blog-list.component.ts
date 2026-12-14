@@ -4,6 +4,7 @@ import {
   DestroyRef,
   OnInit,
   PLATFORM_ID,
+  LOCALE_ID,
   inject,
 } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
@@ -14,8 +15,11 @@ import { Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 import { BlogApiService } from '../blog-api.service';
 import { getOgImage, SeoService } from '../../shared/services/seo.service';
-import { BlogPostSummary } from '../interfaces/blog-post.interface';
+import type { BlogCategory, BlogPostSummary } from '../interfaces/blog-post.interface';
 import { BlogPostCardComponent } from '../blog-post-card/blog-post-card.component';
+import { LanguageAlternatesService } from '../../i18n/language-alternates.service';
+import { resolveAppLocale } from '../../i18n/locale';
+import type { AppLocale, LocaleAlternates } from '../../i18n/locale';
 import { CategoryChipsFitDirective } from './category-chips-fit.directive';
 
 type BlogListFilter = { type: 'none' } | { type: 'category'; value: string };
@@ -41,9 +45,9 @@ export class BlogListComponent implements OnInit {
   page = 1;
   totalPages = 1;
   filter: BlogListFilter = { type: 'none' };
-  categories: string[] = [];
-  // Subset of `categories` that fits on one line next to "Всички" and the "+N още" pill.
-  visibleCategories: string[] = [];
+  categories: BlogCategory[] = [];
+  // Subset of `categories` that fits on one line next to "All" and the "+N more" pill.
+  visibleCategories: BlogCategory[] = [];
 
   searchQuery = '';
   categoriesExpanded = false;
@@ -52,11 +56,17 @@ export class BlogListComponent implements OnInit {
   fullTextSearch = false;
   fullTextIndexLoading = false;
 
+  protected readonly allCategoryLabel = $localize`:@@blog.categories.all:Всички`;
+  protected readonly lessLabel = $localize`:@@blog.categories.less:По-малко`;
+  protected readonly moreLabel = $localize`:@@blog.categories.more:още`;
+
   private fullTextIndex: Map<string, string> | null = null;
+  private readonly locale: AppLocale = resolveAppLocale(inject(LOCALE_ID));
   private readonly api = inject(BlogApiService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly seo = inject(SeoService);
+  private readonly alternates = inject(LanguageAlternatesService);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly destroyRef = inject(DestroyRef);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
@@ -64,11 +74,26 @@ export class BlogListComponent implements OnInit {
   private pageParam = 1;
   private readonly searchInput$ = new Subject<string>();
 
+  get rssHref(): string {
+    return this.seo.rssPath;
+  }
+
+  get searchPlaceholder(): string {
+    return this.fullTextSearch
+      ? $localize`:@@blog.search.placeholder.full:Заглавие и текст…`
+      : $localize`:@@blog.search.placeholder.title:По заглавие…`;
+  }
+
+  protected isFallback(post: BlogPostSummary): boolean {
+    return post.lang !== this.locale;
+  }
+
   ngOnInit(): void {
     if (this.isBrowser) {
       window.scrollTo(0, 0);
     }
 
+    this.destroyRef.onDestroy(() => this.alternates.clear());
     this.loadFullTextPreference();
     this.loadCategories();
 
@@ -113,7 +138,7 @@ export class BlogListComponent implements OnInit {
   }
 
   // Expanded shows every category (wrapping); collapsed shows only what fits on one line.
-  get shownCategories(): string[] {
+  get shownCategories(): BlogCategory[] {
     return this.categoriesExpanded ? this.categories : this.visibleCategories;
   }
 
@@ -139,10 +164,27 @@ export class BlogListComponent implements OnInit {
   // keep the category-specific text without repeating it in the visible h2.
   private get seoTitle(): string {
     if (this.filter.type === 'category') {
-      return `Категория: ${this.filter.value}`;
+      return $localize`:@@blog.seo.categoryTitle:Категория: ${this.currentCategoryLabel}`;
     }
 
-    return this.page > 1 ? `Блог - страница ${this.page}` : 'Блог';
+    return this.page > 1
+      ? $localize`:@@blog.seo.pageTitle:Блог - страница ${this.page}`
+      : $localize`:@@blog.seo.title:Блог`;
+  }
+
+  private get currentCategory(): BlogCategory | undefined {
+    if (this.filter.type !== 'category') {
+      return undefined;
+    }
+    const categorySlug = this.filter.value;
+    return this.categories.find((category) => category.slug === categorySlug);
+  }
+
+  private get currentCategoryLabel(): string {
+    if (this.filter.type !== 'category') {
+      return '';
+    }
+    return this.currentCategory?.label ?? this.filter.value;
   }
 
   get isSearching(): boolean {
@@ -223,31 +265,36 @@ export class BlogListComponent implements OnInit {
     this.searchQuery = '';
     this.categoriesExpanded = false;
     void this.applyDisplay();
-    this.updateSeo();
+
+    const alternatePaths = this.currentCategory
+      ? this.api.getCategoryAlternates(this.currentCategory.key)
+      : undefined;
+    this.updateLanguageAlternates(alternatePaths);
+    this.updateSeo(alternatePaths);
   }
 
-  private applyFilter(category: string | null): void {
-    if (!category) {
+  private applyFilter(categorySlug: string | null): void {
+    if (!categorySlug) {
       this.filter = { type: 'none' };
       this.routeFilteredPosts = this.api.getPosts();
       return;
     }
 
-    this.filter = { type: 'category', value: category };
-    this.routeFilteredPosts = this.api.getPostsByCategory(category);
+    this.filter = { type: 'category', value: categorySlug };
+    this.routeFilteredPosts = this.api.getPostsByCategory(categorySlug);
   }
 
   private loadCategories(): void {
     const categoryCounts: Record<string, number> = {};
     for (const post of this.api.getPosts()) {
-      categoryCounts[post.category] = (categoryCounts[post.category] ?? 0) + 1;
+      categoryCounts[post.categoryKey] = (categoryCounts[post.categoryKey] ?? 0) + 1;
     }
     this.categoryCounts = categoryCounts;
 
     // Most-used first so the few pills that fit on one line are the most useful ones.
     // Array.sort is stable: ties keep the service's order (newest post first).
     this.categories = [...this.api.getCategories()].sort(
-      (a, b) => (categoryCounts[b] ?? 0) - (categoryCounts[a] ?? 0),
+      (a, b) => (categoryCounts[b.key] ?? 0) - (categoryCounts[a.key] ?? 0),
     );
     this.visibleCategories = this.categories;
   }
@@ -274,18 +321,32 @@ export class BlogListComponent implements OnInit {
     return this.page > 1 ? `blog/page/${this.page}` : 'blog';
   }
 
-  private updateSeo(): void {
+  private updateLanguageAlternates(alternatePaths: LocaleAlternates | undefined): void {
+    if (!alternatePaths) {
+      this.alternates.clear();
+      return;
+    }
+    this.alternates.set(alternatePaths);
+  }
+
+  private updateSeo(alternatePaths: LocaleAlternates | undefined): void {
     this.seo.setPageMeta({
       title: this.seoTitle,
-      socialTitle: 'Блог: новини и статии от църквата',
+      socialTitle: $localize`:@@blog.seo.socialTitle:Блог: новини и статии от църквата`,
       description:
         this.filter.type === 'none'
-          ? 'Новини, статии и размишления за вярата, Библията и живота на църквата в Слатина.'
-          : `Публикации по темата „${this.filter.value}“ в блога на църквата в Слатина.`,
+          ? $localize`:@@blog.seo.description:Новини, статии и размишления за вярата, Библията и живота на църквата в Слатина.`
+          : $localize`:@@blog.seo.categoryDescription:Публикации по темата „${this.currentCategoryLabel}“ в блога на църквата в Слатина.`,
       path: this.path,
+      alternatePaths,
       type: 'website',
       image: getOgImage('blog'),
-      keywords: ['блог', 'църковни новини', 'статии за вярата', 'адвентна църква София'],
+      keywords: [
+        $localize`:@@blog.seo.keyword.blog:блог`,
+        $localize`:@@blog.seo.keyword.news:църковни новини`,
+        $localize`:@@blog.seo.keyword.faithArticles:статии за вярата`,
+        $localize`:@@blog.seo.keyword.adventistChurchSofia:адвентна църква София`,
+      ],
     });
     this.seo.setJsonLd(null);
   }

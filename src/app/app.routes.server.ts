@@ -1,22 +1,31 @@
+import { LOCALE_ID, inject } from '@angular/core';
 import { RenderMode, ServerRoute } from '@angular/ssr';
-import { BLOG_PAGE_SIZE } from './blog/blog-api.service';
-import { BlogPostSummary } from './blog/interfaces/blog-post.interface';
-import generatedIndex from '../assets/blog/generated/posts-index.json';
+import { BLOG_PAGE_SIZE, getBlogPostsForLocale } from './blog/blog-api.service';
+import type { BlogPostSummary } from './blog/interfaces/blog-post.interface';
+import { resolveAppLocale } from './i18n/locale';
 
-const BLOG_POSTS = generatedIndex as BlogPostSummary[];
+function currentBlogPosts(): BlogPostSummary[] {
+  return getBlogPostsForLocale(resolveAppLocale(inject(LOCALE_ID)));
+}
 
 async function blogPostParams() {
-  return BLOG_POSTS.map((post) => ({ year: post.year, month: post.month, slug: post.slug }));
+  return currentBlogPosts().map((post) => ({
+    year: post.year,
+    month: post.month,
+    slug: post.slug,
+  }));
 }
 
 async function blogPageParams() {
-  const totalPages = Math.max(1, Math.ceil(BLOG_POSTS.length / BLOG_PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(currentBlogPosts().length / BLOG_PAGE_SIZE));
   // Page 1 redirects to /blog (see blog.routes.ts), so only 2..totalPages need prerendering.
   return Array.from({ length: totalPages - 1 }, (_, i) => ({ page: String(i + 2) }));
 }
 
 async function blogCategoryParams() {
-  return [...new Set(BLOG_POSTS.map((post) => post.category))].map((category) => ({ category }));
+  return [...new Set(currentBlogPosts().map((post) => post.categorySlug))].map((category) => ({
+    category,
+  }));
 }
 
 export const serverRoutes: ServerRoute[] = [

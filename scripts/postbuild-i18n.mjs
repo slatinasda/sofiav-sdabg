@@ -2,7 +2,8 @@
 
 /**
  * Verifies the localized build output, cleans files Angular copies into each
- * locale subPath, and adds localized fallback head metadata to the CSR shells.
+ * locale subPath, adds localized fallback head metadata to the CSR shells, and
+ * copies English-only generated static files from the blog build staging dir.
  */
 
 import fs from 'node:fs';
@@ -11,6 +12,7 @@ import { getChurchInfo } from './church-info.mjs';
 
 const SITE_URL = process.env.SITE_URL || 'https://sofia-v.sdabg.net';
 const browserDir = path.resolve('dist/sofiav-sdabg/browser');
+const enStaticDir = path.resolve('tmp/i18n-static/en');
 const bgIndex = path.join(browserDir, 'index.html');
 const bgCsrShell = path.join(browserDir, 'index.csr.html');
 const enIndex = path.join(browserDir, 'en/index.html');
@@ -178,9 +180,20 @@ for (const file of [bgIndex, bgCsrShell, enIndex, enCsrShell]) {
 fs.rmSync(path.join(browserDir, 'en/en'), { recursive: true, force: true });
 
 // These files are generated for the BG site at the root. Angular copies public/*
-// into every locale subPath, so remove the stray /en/ duplicates.
+// into every locale subPath, so remove the stray /en/ duplicates before placing
+// the real English-only generated files.
 for (const file of ['sitemap.xml', 'robots.txt', 'rss.xml', 'llms.txt']) {
   fs.rmSync(path.join(browserDir, 'en', file), { force: true });
+}
+
+for (const file of ['rss.xml', 'llms.txt']) {
+  const source = path.join(enStaticDir, file);
+  if (!fs.existsSync(source)) {
+    fail(
+      `Missing English static file ${path.relative(process.cwd(), source)}. Run prebuild:blog first.`,
+    );
+  }
+  fs.copyFileSync(source, path.join(browserDir, 'en', file));
 }
 
 injectCsrHead(bgCsrShell, 'bg');

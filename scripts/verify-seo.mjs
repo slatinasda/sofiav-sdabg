@@ -4,9 +4,10 @@
  * Verifies localized SEO output in dist/sofiav-sdabg/browser:
  * - html lang, title, description, robots, canonical per locale
  * - og:locale / og:locale:alternate and localized og:site_name
- * - reciprocal bg/en hreflang links plus x-default -> BG
+ * - reciprocal bg/en hreflang links plus x-default -> BG (fallback EN posts canonicalize to BG)
  * - localized site JSON-LD
  * - localized fallback head in CSR shells
+ * - sitemap alternates, exclusion of EN fallback post URLs, EN RSS/llms files
  */
 
 import fs from 'node:fs';
@@ -34,6 +35,7 @@ const LOCALE_CONFIG = {
 };
 
 const errors = [];
+const fallbackEnPaths = [];
 
 function fail(file, message) {
   errors.push(`${path.relative(browserDir, file)}: ${message}`);
@@ -54,16 +56,18 @@ function getMeta(html, key, value) {
   return tag ? getAttr(tag, 'content') : null;
 }
 
-function getAllMeta(html, key, value) {
-  const tags = html.match(/<meta\b[^>]*>/gi) ?? [];
-  return tags
-    .filter((tag) => getAttr(tag, key)?.toLowerCase() === value.toLowerCase())
-    .map((tag) => getAttr(tag, 'content'));
-}
-
 function getLinks(html, rel) {
   const tags = html.match(/<link\b[^>]*>/gi) ?? [];
   return tags.filter((tag) => getAttr(tag, 'rel')?.toLowerCase() === rel.toLowerCase());
+}
+
+function verifyFileIncludes(file, expected, message) {
+  if (!fs.existsSync(file)) {
+    return;
+  }
+  if (!fs.readFileSync(file, 'utf8').includes(expected)) {
+    fail(file, message);
+  }
 }
 
 function decodePathname(pathname) {
@@ -108,6 +112,42 @@ function normalizeUrlPath(pathname) {
   return decoded.replace(/\/+$/, '');
 }
 
+function verifyCanonical(file, html, locale, routePath) {
+  const canonicalLinks = getLinks(html, 'canonical');
+  if (canonicalLinks.length !== 1) {
+    fail(file, `expected 1 canonical link, found ${canonicalLinks.length}`);
+    return false;
+  }
+
+  const href = getAttr(canonicalLinks[0], 'href');
+  if (!href) {
+    fail(file, 'canonical missing href');
+    return false;
+  }
+
+  const url = new URL(href);
+  if (url.origin !== new URL(SITE_URL).origin) {
+    fail(file, `canonical has wrong origin: ${href}`);
+  }
+
+  const canonicalPath = normalizeUrlPath(url.pathname);
+  const expectedEnPath = normalizeUrlPath(expectedRoute('en', routePath));
+  const expectedBgPath = normalizeUrlPath(routePath);
+  if (locale === 'en' && canonicalPath === expectedBgPath && canonicalPath !== expectedEnPath) {
+    fallbackEnPaths.push(expectedEnPath);
+    if (!/<div(?=[^>]*class="[^"]*blog-post-content[^"]*")(?=[^>]*lang="bg")[^>]*>/i.test(html)) {
+      fail(file, 'EN fallback post is missing lang="bg" article content');
+    }
+    return true;
+  }
+
+  const expectedPath = normalizeUrlPath(expectedRoute(locale, routePath));
+  if (canonicalPath !== expectedPath) {
+    fail(file, `canonical path ${url.pathname} != expected ${expectedPath}`);
+  }
+  return false;
+}
+
 function verifyPrerenderedPage(file) {
   const html = fs.readFileSync(file, 'utf8');
   if (/<meta http-equiv="refresh"/i.test(html)) {
@@ -140,7 +180,11 @@ function verifyPrerenderedPage(file) {
   if (getMeta(html, 'property', 'og:locale') !== config.ogLocale) {
     fail(file, `expected og:locale ${config.ogLocale}`);
   }
-  if (getMeta(html, 'property', 'og:locale:alternate') !== config.alternateOgLocale) {
+  const alternateOgLocale = getMeta(html, 'property', 'og:locale:alternate');
+  if (
+    alternateOgLocale !== config.alternateOgLocale &&
+    !(locale === 'bg' && alternateOgLocale === null)
+  ) {
     fail(file, `expected og:locale:alternate ${config.alternateOgLocale}`);
   }
   if (getMeta(html, 'property', 'og:site_name') !== church.shortName) {
@@ -153,48 +197,36 @@ function verifyPrerenderedPage(file) {
     fail(file, 'missing absolute og:image');
   }
 
-  const canonicalLinks = getLinks(html, 'canonical');
-  if (canonicalLinks.length !== 1) {
-    fail(file, `expected 1 canonical link, found ${canonicalLinks.length}`);
-  } else {
-    const href = getAttr(canonicalLinks[0], 'href');
-    if (!href) {
-      fail(file, 'canonical missing href');
-    } else {
-      const url = new URL(href);
-      const expectedPath = normalizeUrlPath(expectedRoute(locale, routePath));
-      if (url.origin !== new URL(SITE_URL).origin) {
-        fail(file, `canonical has wrong origin: ${href}`);
-      }
-      if (normalizeUrlPath(url.pathname) !== expectedPath) {
-        fail(file, `canonical path ${url.pathname} != expected ${expectedPath}`);
-      }
-    }
-  }
+  const isFallbackEnPage = verifyCanonical(file, html, locale, routePath);
 
   const hreflangLinks = getLinks(html, 'alternate').filter((tag) => getAttr(tag, 'hreflang'));
   const byLang = new Map(
     hreflangLinks.map((tag) => [getAttr(tag, 'hreflang'), getAttr(tag, 'href')]),
   );
-  for (const required of ['bg-BG', 'en', 'x-default']) {
+  for (const required of ['bg-BG', 'x-default']) {
     if (!byLang.get(required)) {
       fail(file, `missing hreflang=${required}`);
     }
+  }
+  const requiresEnHreflang = locale === 'en' ? !isFallbackEnPage : alternateOgLocale === 'en_US';
+  if (requiresEnHreflang && !byLang.get('en')) {
+    fail(file, 'missing hreflang=en');
+  }
+  if (isFallbackEnPage && byLang.get('en')) {
+    fail(file, 'EN fallback post should not declare an EN hreflang alternate');
   }
 
   const bgHref = byLang.get('bg-BG');
   const enHref = byLang.get('en');
   const xDefaultHref = byLang.get('x-default');
-  if (bgHref && enHref && xDefaultHref) {
-    if (xDefaultHref !== bgHref) {
-      fail(file, 'x-default should point to the BG URL');
-    }
-    if (!bgHref.startsWith(`${SITE_URL}/`) && bgHref !== SITE_URL) {
-      fail(file, `bg hreflang has wrong URL: ${bgHref}`);
-    }
-    if (!enHref.startsWith(`${SITE_URL}/en`)) {
-      fail(file, `en hreflang has wrong URL: ${enHref}`);
-    }
+  if (bgHref && xDefaultHref && xDefaultHref !== bgHref) {
+    fail(file, 'x-default should point to the BG URL');
+  }
+  if (bgHref && !bgHref.startsWith(`${SITE_URL}/`) && bgHref !== SITE_URL) {
+    fail(file, `bg hreflang has wrong URL: ${bgHref}`);
+  }
+  if (enHref && !enHref.startsWith(`${SITE_URL}/en`)) {
+    fail(file, `en hreflang has wrong URL: ${enHref}`);
   }
 
   const rssLink = getLinks(html, 'alternate').find(
@@ -258,6 +290,42 @@ function verifyCsrShell(file, locale) {
   }
 }
 
+function verifyGeneratedSeoFiles() {
+  const sitemapPath = path.join(browserDir, 'sitemap.xml');
+  const enRssPath = path.join(browserDir, 'en/rss.xml');
+  const bgRssPath = path.join(browserDir, 'rss.xml');
+  const enLlmsPath = path.join(browserDir, 'en/llms.txt');
+  const bgLlmsPath = path.join(browserDir, 'llms.txt');
+
+  for (const file of [sitemapPath, enRssPath, bgRssPath, enLlmsPath, bgLlmsPath]) {
+    if (!fs.existsSync(file)) {
+      errors.push(`${path.relative(browserDir, file)}: missing generated file`);
+    }
+  }
+  if (!fs.existsSync(sitemapPath)) {
+    return;
+  }
+
+  const sitemap = fs.readFileSync(sitemapPath, 'utf8');
+  if (!sitemap.includes(`<loc>${SITE_URL}/en/blog</loc>`)) {
+    fail(sitemapPath, 'missing EN blog URL');
+  }
+  if (!sitemap.includes('hreflang="en"')) {
+    fail(sitemapPath, 'missing xhtml hreflang alternates');
+  }
+  for (const fallbackPath of fallbackEnPaths) {
+    const url = `${SITE_URL}${fallbackPath}`;
+    if (sitemap.includes(`<loc>${url}</loc>`)) {
+      fail(sitemapPath, `EN fallback post URL must not be in sitemap: ${url}`);
+    }
+  }
+
+  verifyFileIncludes(enRssPath, '<language>en-us</language>', 'expected language en-us');
+  verifyFileIncludes(bgRssPath, '<language>bg-bg</language>', 'expected language bg-bg');
+  verifyFileIncludes(enLlmsPath, `${SITE_URL}/en/`, 'expected English site links');
+  verifyFileIncludes(bgLlmsPath, `${SITE_URL}/en/llms.txt`, 'expected link to English llms.txt');
+}
+
 const htmlFiles = walkHtml(browserDir);
 for (const file of htmlFiles) {
   const relative = path.relative(browserDir, file).split(path.sep).join('/');
@@ -274,8 +342,15 @@ for (const file of htmlFiles) {
   }
 }
 
+verifyGeneratedSeoFiles();
+
 if (fs.existsSync(path.join(browserDir, 'en/en'))) {
   errors.push('en/en directory must not exist');
+}
+for (const stray of ['en/sitemap.xml', 'en/robots.txt']) {
+  if (fs.existsSync(path.join(browserDir, stray))) {
+    errors.push(`${stray} must not exist`);
+  }
 }
 
 if (errors.length) {

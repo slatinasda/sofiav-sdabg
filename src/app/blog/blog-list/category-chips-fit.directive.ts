@@ -12,20 +12,21 @@ import {
 } from '@angular/core';
 
 import { MAX_VISIBLE_CATEGORIES, getVisibleCategoryIndices } from './category-chip-layout';
+import type { BlogCategory } from '../interfaces/blog-post.interface';
 
 /**
  * Fits category pills on one line by measuring an invisible twin row.
  * The host element is the visible row; `measureContainer` must contain one
- * measuring pill per category, plus "Всички" first and the "+N още" pill last.
+ * measuring pill per category, plus the "all" pill first and the "+N more" pill last.
  */
 @Directive({
   selector: '[appCategoryChipsFit]',
 })
 export class CategoryChipsFitDirective {
-  readonly categories = input.required<readonly string[]>();
+  readonly categories = input.required<readonly BlogCategory[]>();
   readonly activeCategory = input<string | null>(null);
   readonly measureContainer = input.required<HTMLElement>();
-  readonly visibleCategoriesChange = output<string[]>();
+  readonly visibleCategoriesChange = output<BlogCategory[]>();
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly zone = inject(NgZone);
@@ -34,7 +35,7 @@ export class CategoryChipsFitDirective {
   private viewReady = false;
   private destroyed = false;
   private fitScheduled = false;
-  private lastVisible: string[] = [];
+  private lastVisible: BlogCategory[] = [];
 
   constructor() {
     this.destroyRef.onDestroy(() => {
@@ -107,7 +108,9 @@ export class CategoryChipsFitDirective {
     }
 
     const activeCategory = this.activeCategory();
-    const activeIndex = activeCategory ? categories.indexOf(activeCategory) : -1;
+    const activeIndex = activeCategory
+      ? categories.findIndex((category) => category.slug === activeCategory)
+      : -1;
     const indices = getVisibleCategoryIndices({
       allWidth: widths[0],
       moreWidth: widths[widths.length - 1],
@@ -127,10 +130,13 @@ export class CategoryChipsFitDirective {
     this.visibleCategoriesChange.emit(visible);
   }
 
-  private isSameCategories(next: readonly string[], previous: readonly string[]): boolean {
+  private isSameCategories(
+    next: readonly BlogCategory[],
+    previous: readonly BlogCategory[],
+  ): boolean {
     return (
       next.length === previous.length &&
-      next.every((category, index) => category === previous[index])
+      next.every((category, index) => category.slug === previous[index].slug)
     );
   }
 }

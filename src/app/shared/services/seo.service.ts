@@ -5,12 +5,12 @@ import { AppTitleService } from '../../app-title.service';
 import { ChurchInfo, getChurchInfo } from '../church-info';
 import { environment } from '../../../environments/environment';
 import {
-  AppLocale,
   SUPPORTED_LOCALES,
   getRuntimeLocale,
-  isAppLocale,
   localePath,
+  resolveAppLocale,
 } from '../../i18n/locale';
+import type { AppLocale, LocaleAlternates } from '../../i18n/locale';
 
 export interface BlogPostingSchema {
   headline: string;
@@ -33,7 +33,7 @@ export interface PageMeta {
   path: string;
   canonicalPath?: string;
   canonicalLocale?: AppLocale;
-  alternatePaths?: Partial<Record<AppLocale, string>>;
+  alternatePaths?: LocaleAlternates;
   image?: string;
   imageAlt?: string;
   imageWidth?: number;
@@ -169,7 +169,7 @@ export class SeoService {
     @Inject(DOCUMENT) private document: Document,
     @Inject(LOCALE_ID) localeId: string,
   ) {
-    this.locale = isAppLocale(localeId) ? localeId : getRuntimeLocale();
+    this.locale = resolveAppLocale(localeId);
     this.churchInfo = getChurchInfo(this.locale);
   }
 
@@ -185,6 +185,11 @@ export class SeoService {
   /** Absolute public URL for an app-relative page path in the given locale. */
   pageUrl(path: string, locale: AppLocale = this.locale): string {
     return this.absoluteUrl(localePath(locale, path));
+  }
+
+  /** Locale-specific RSS path, e.g. `/rss.xml` or `/en/rss.xml`. */
+  get rssPath(): string {
+    return localePath(this.locale, 'rss.xml');
   }
 
   setPageMeta(pageMeta: PageMeta): void {
@@ -394,7 +399,7 @@ export class SeoService {
     this.document.head.querySelector('link[rel="canonical"]')?.remove();
   }
 
-  private setHreflangLinks(alternates: Partial<Record<AppLocale, string>>): void {
+  private setHreflangLinks(alternates: LocaleAlternates): void {
     this.removeHreflangLinks();
 
     for (const locale of SUPPORTED_LOCALES) {
@@ -427,7 +432,7 @@ export class SeoService {
   }
 
   private setRssLink(): void {
-    const href = this.pageUrl('rss.xml');
+    const href = this.absoluteUrl(this.rssPath);
     const title = SITE_SCHEMA_COPY[this.locale].rssTitle;
     let link = this.document.head.querySelector<HTMLLinkElement>(`link[${RSS_LINK_ATTR}]`);
 
