@@ -1201,12 +1201,6 @@
         <target> Clear filters </target>
       </segment>
     </unit>
-    <unit id="blog.list.bulgarianOnly">
-      <segment>
-        <source>Само на български</source>
-        <target>Bulgarian only</target>
-      </segment>
-    </unit>
     <unit id="blog.card.readMore">
       <segment>
         <source>Прочети</source>
@@ -1301,12 +1295,6 @@
       <segment>
         <source>адвентна църква София</source>
         <target>Adventist church Sofia</target>
-      </segment>
-    </unit>
-    <unit id="blog.card.bulgarianOnly">
-      <segment>
-        <source>Само на български</source>
-        <target>Bulgarian only</target>
       </segment>
     </unit>
     <unit id="blog.post.allPosts">

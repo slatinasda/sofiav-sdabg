@@ -27,6 +27,10 @@
   }
 }
 
+.yt-card__cover {
+  position: relative;
+}
+
 .yt-card__thumb {
   display: block;
   position: relative;
@@ -95,10 +99,6 @@
 .yt-card__meta {
   min-width: 0;
   flex: 1;
-}
-
-.yt-card__lang-badge {
-  margin-bottom: 6px;
 }
 
 .yt-card__title {

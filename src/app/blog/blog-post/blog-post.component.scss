@@ -18,10 +18,10 @@
 .blog-fallback-banner {
   margin-bottom: 1.25rem;
   padding: 0.65rem 1rem;
-  border: 1px solid #ffe69c;
+  border: 1px solid c.$ui-brand-accent-lighter;
   border-radius: 0.5rem;
-  background: #fff3cd;
-  color: #6b4e00;
+  background: c.$ui-surface-sunk;
+  color: c.$ui-text-muted;
   font-size: 0.9rem;
 }
 
@@ -216,6 +216,12 @@
 }
 
 [data-bs-theme='dark'] {
+  .blog-fallback-banner {
+    background: c.$ui-dark-surface;
+    border-color: c.$ui-dark-border;
+    color: c.$ui-dark-text;
+  }
+
   // Re-declared with plain selectors: :host-context() in _blog-meta.scss doesn't match under this component's ViewEncapsulation.None.
   .blog-avatar {
     border-color: c.$ui-dark-border;

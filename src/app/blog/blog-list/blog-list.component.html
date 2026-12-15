@@ -148,17 +148,21 @@
 
     <div *ngFor="let post of restPosts" class="row blog-row-item align-items-center">
       <div class="col-12 col-sm-4">
-        <a [routerLink]="post.path" class="blog-row-cover-link">
-          <img *ngIf="post.cover" [src]="post.cover" class="blog-row-cover" [alt]="post.title" />
-          <div *ngIf="!post.cover" class="blog-row-cover blog-cover-placeholder" aria-hidden="true">
-            <i class="fa fa-image"></i>
-          </div>
-        </a>
+        <div class="blog-cover-wrap">
+          <a [routerLink]="post.path" class="blog-row-cover-link">
+            <img *ngIf="post.cover" [src]="post.cover" class="blog-row-cover" [alt]="post.title" />
+            <div
+              *ngIf="!post.cover"
+              class="blog-row-cover blog-cover-placeholder"
+              aria-hidden="true"
+            >
+              <i class="fa fa-image"></i>
+            </div>
+          </a>
+          <app-bulgarian-only-badge *ngIf="isFallback(post)" variant="overlay" />
+        </div>
       </div>
       <div class="col-12 col-sm-8 mt-3 mt-sm-0">
-        <span *ngIf="isFallback(post)" class="blog-card-lang-badge" i18n="@@blog.list.bulgarianOnly"
-          >Само на български</span
-        >
         <div class="blog-card-meta">
           <span class="blog-avatar"
             ><img src="/assets/img/logos/logo-sda-square.svg" alt="" class="blog-avatar-logo"

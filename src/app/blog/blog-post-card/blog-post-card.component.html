@@ -1,13 +1,13 @@
 <article class="blog-card" [class.blog-card-featured]="size() === 'featured'">
-  <span *ngIf="isFallback()" class="blog-card-lang-badge" i18n="@@blog.card.bulgarianOnly"
-    >Само на български</span
-  >
-  <a [routerLink]="post().path" class="blog-card-cover-link">
-    <img *ngIf="post().cover" [src]="post().cover" [alt]="post().title" class="blog-card-cover" />
-    <div *ngIf="!post().cover" class="blog-card-cover blog-cover-placeholder" aria-hidden="true">
-      <i class="fa fa-image"></i>
-    </div>
-  </a>
+  <div class="blog-cover-wrap">
+    <a [routerLink]="post().path" class="blog-card-cover-link">
+      <img *ngIf="post().cover" [src]="post().cover" [alt]="post().title" class="blog-card-cover" />
+      <div *ngIf="!post().cover" class="blog-card-cover blog-cover-placeholder" aria-hidden="true">
+        <i class="fa fa-image"></i>
+      </div>
+    </a>
+    <app-bulgarian-only-badge *ngIf="isFallback()" variant="overlay" />
+  </div>
 
   <div class="blog-card-meta">
     <span class="blog-avatar"

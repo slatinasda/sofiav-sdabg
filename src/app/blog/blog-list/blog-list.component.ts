@@ -21,6 +21,7 @@ import { LanguageAlternatesService } from '../../i18n/language-alternates.servic
 import { resolveAppLocale } from '../../i18n/locale';
 import type { AppLocale, LocaleAlternates } from '../../i18n/locale';
 import { CategoryChipsFitDirective } from './category-chips-fit.directive';
+import { BulgarianOnlyBadgeComponent } from '../../shared/components/bulgarian-only-badge/bulgarian-only-badge.component';
 
 type BlogListFilter = { type: 'none' } | { type: 'category'; value: string };
 
@@ -35,6 +36,7 @@ const FULL_TEXT_SEARCH_KEY = 'blog-full-text-search';
     FormsModule,
     BlogPostCardComponent,
     CategoryChipsFitDirective,
+    BulgarianOnlyBadgeComponent,
   ],
   selector: 'app-blog-list',
   templateUrl: './blog-list.component.html',
