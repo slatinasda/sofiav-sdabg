@@ -15,13 +15,20 @@ import { provideRouter, withViewTransitions } from '@angular/router';
 
 import { AppTitleService } from './app-title.service';
 import { appRoutes } from './app-routes';
+import { skipSamePageTransition } from './view-transition';
 import { DEFAULT_LOCALE, getRuntimeLocale, isAppLocale } from './i18n/locale';
 import { setMomentLocale } from './i18n/moment-locale';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    // Cross-fades route changes via the View Transitions API (no-op where unsupported/SSR).
-    provideRouter(appRoutes, withViewTransitions({ skipInitialTransition: true })),
+    // Cross-fade page changes; skip fragment/query-only updates on the same page (tabs, steppers).
+    provideRouter(
+      appRoutes,
+      withViewTransitions({
+        skipInitialTransition: true,
+        onViewTransitionCreated: skipSamePageTransition,
+      }),
+    ),
     provideHttpClient(withFetch(), withInterceptorsFromDi()),
     provideZoneChangeDetection(),
     AppTitleService,

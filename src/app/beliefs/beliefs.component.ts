@@ -1,63 +1,37 @@
-import { Component, inject, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ElementRef, OnInit, afterNextRender, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { getOgImage, SeoService } from '../shared/services/seo.service';
 
-interface BeliefCategory {
-  readonly path: string;
-  readonly title: string;
-  readonly icon: string;
-  readonly teachingsCount: number;
-}
+import { provideReaderSettings } from '../shared/components/reader-settings/reader-settings.service';
+import { getOgImage, SeoService } from '../shared/services/seo.service';
+import { BELIEF_CATEGORIES, BeliefCategory } from './beliefs-categories';
 
 @Component({
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [RouterModule],
   selector: 'app-beliefs',
   templateUrl: './beliefs.component.html',
   styleUrls: ['./beliefs.component.scss'],
+  // Shared reader settings across categories.
+  providers: [provideReaderSettings('beliefs')],
 })
 export class BeliefsComponent implements OnInit {
   private readonly seo = inject(SeoService);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
-  readonly categories: readonly BeliefCategory[] = [
-    {
-      path: 'god',
-      title: $localize`:@@beliefs.category.god:Бог`,
-      icon: 'fa-dove',
-      teachingsCount: 5,
-    },
-    {
-      path: 'humanity',
-      title: $localize`:@@beliefs.category.humanity:Човека`,
-      icon: 'fa-users',
-      teachingsCount: 2,
-    },
-    {
-      path: 'salvation',
-      title: $localize`:@@beliefs.category.salvation:Спасението`,
-      icon: 'fa-life-ring',
-      teachingsCount: 4,
-    },
-    {
-      path: 'church',
-      title: $localize`:@@beliefs.category.church:Църквата`,
-      icon: 'fa-church',
-      teachingsCount: 7,
-    },
-    {
-      path: 'living',
-      title: $localize`:@@beliefs.category.living:Християнския живот`,
-      icon: 'fa-hands-helping',
-      teachingsCount: 5,
-    },
-    {
-      path: 'restoration',
-      title: $localize`:@@beliefs.category.restoration:Събитията от последното време`,
-      icon: 'fa-hourglass-half',
-      teachingsCount: 5,
-    },
-  ];
+  readonly categories = BELIEF_CATEGORIES;
+
+  constructor() {
+    // Keep the active pill visible in the horizontal scroller.
+    afterNextRender(() =>
+      this.host.nativeElement
+        .querySelector('.belief-pill.is-active')
+        ?.scrollIntoView({ inline: 'center', block: 'nearest' }),
+    );
+  }
+
+  protected trackByPath(_index: number, category: BeliefCategory): string {
+    return category.path;
+  }
 
   ngOnInit(): void {
     this.seo.setPageMeta({

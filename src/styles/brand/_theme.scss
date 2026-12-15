@@ -12,24 +12,6 @@
   text-shadow: 1px 1px 1px rgba(c.$ui-white, 0.5);
 }
 
-// Diagonal-hatch line with heading text masking it out.
-.title-divider {
-  text-align: left;
-  margin-bottom: 1em;
-  padding: 0;
-  background: url('/assets/img/bg_divider.png') left center repeat-x;
-
-  span {
-    background: c.$ui-white;
-    padding-right: 0.5em;
-  }
-}
-
-[data-bs-theme='dark'] .title-divider span {
-  background: c.$ui-dark-bg;
-  color: c.$ui-dark-text;
-}
-
 .card {
   margin-bottom: 1rem;
 }

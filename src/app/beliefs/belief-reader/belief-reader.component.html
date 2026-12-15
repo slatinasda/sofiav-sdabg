@@ -1,0 +1,168 @@
+<div class="reader__head">
+  <div class="reader__heading">
+    <h2 class="reader__title"><ng-content select="[beliefHeading]" /></h2>
+    <p class="reader__meta">
+      <span i18n="@@beliefs.reader.count">{teachings().length, plural,
+        =1 {1 учение}
+        other {{{ teachings().length }} учения}
+      }</span>
+      <span aria-hidden="true">·</span>
+      <span i18n="@@beliefs.reader.readingTime">~{{ readingMinutes() }} мин четене</span>
+    </p>
+  </div>
+
+  <app-reader-settings>
+    <button
+      readerSettingsTrigger
+      type="button"
+      class="reader__aa pressable"
+      aria-label="Настройки на четене"
+      i18n-aria-label="@@beliefs.reader.settings"
+    >
+      Aa
+    </button>
+  </app-reader-settings>
+</div>
+
+<div
+  #bar
+  class="reader__bar"
+  role="group"
+  aria-label="Учения"
+  i18n-aria-label="@@beliefs.reader.teachings"
+>
+  <button
+    *ngFor="let teaching of teachings(); let i = index; trackBy: trackByTeachingId"
+    type="button"
+    class="reader__seg"
+    [class.is-done]="i < currentIndex()"
+    [class.is-current]="i === currentIndex()"
+    [attr.aria-current]="i === currentIndex() ? 'step' : null"
+    [attr.aria-label]="teaching.number + '. ' + teaching.title"
+    [title]="teaching.title"
+    (click)="goTo(i)"
+  ></button>
+</div>
+
+<div class="reader__row">
+  <p class="reader__position" i18n="@@beliefs.reader.position">
+    Учение {{ currentIndex() + 1 }} от {{ teachings().length }}
+  </p>
+  <button
+    type="button"
+    class="reader__share pressable"
+    aria-label="Копирай връзка към учението"
+    i18n-aria-label="@@beliefs.reader.copyLink"
+    title="Копирай връзка към учението"
+    i18n-title="@@beliefs.reader.copyLink"
+    (click)="copyLink()"
+  >
+    <i class="fa" [class.fa-link]="!copied()" [class.fa-check]="copied()" aria-hidden="true"></i>
+  </button>
+</div>
+
+<div #stage class="reader__stage">
+  <ng-content />
+</div>
+
+<!-- Tablet+ navigation -->
+<div class="reader__nav">
+  <ng-container [ngTemplateOutlet]="back" />
+  <ng-container [ngTemplateOutlet]="next" />
+</div>
+
+<!-- Phone dock -->
+<div
+  class="reader__dock"
+  role="toolbar"
+  aria-label="Навигация между учения"
+  i18n-aria-label="@@beliefs.reader.dock"
+>
+  <ng-container [ngTemplateOutlet]="back" />
+  <button
+    type="button"
+    class="reader__count pressable"
+    aria-haspopup="dialog"
+    aria-label="Всички учения в темата"
+    i18n-aria-label="@@beliefs.reader.openList"
+    (click)="openList()"
+  >
+    <span>{{ currentIndex() + 1 }} / {{ teachings().length }}</span>
+    <i class="fa fa-chevron-up" aria-hidden="true"></i>
+  </button>
+  <ng-container [ngTemplateOutlet]="next" />
+</div>
+
+<ng-template #back>
+  <button
+    type="button"
+    class="reader-btn reader-btn--prev"
+    [class.is-topic]="navigation().leavesTopicBackwards"
+    [disabled]="!navigation().canGoBack"
+    [attr.aria-label]="navigation().backLabel"
+    [title]="navigation().backLabel"
+    (click)="step(-1)"
+  >
+    <i class="fa fa-arrow-left" aria-hidden="true"></i>
+    <span i18n="@@beliefs.reader.back">Назад</span>
+  </button>
+</ng-template>
+
+<ng-template #next>
+  <button
+    type="button"
+    class="reader-btn reader-btn--next"
+    [class.is-topic]="navigation().leavesTopicForwards"
+    [disabled]="!navigation().canGoNext"
+    [attr.aria-label]="navigation().nextLabel"
+    [title]="navigation().nextLabel"
+    (click)="step(1)"
+  >
+    <ng-container *ngIf="navigation().isEnd; else nextLabel">
+      <span i18n="@@beliefs.reader.end">Край</span>
+    </ng-container>
+    <ng-template #nextLabel>
+      <span i18n="@@beliefs.reader.next">Напред</span>
+    </ng-template>
+    <i class="fa fa-arrow-right" aria-hidden="true"></i>
+  </button>
+</ng-template>
+
+<dialog
+  #listDialog
+  class="reader-sheet"
+  aria-label="Учения в темата"
+  i18n-aria-label="@@beliefs.reader.listTitle"
+  (close)="closeList()"
+  (click)="onListClick($event)"
+>
+  <ng-container *ngIf="listOpen()">
+    <div class="reader-sheet__head">
+      <strong i18n="@@beliefs.reader.listTitle">Учения в темата</strong>
+      <button
+        type="button"
+        class="reader-sheet__close"
+        aria-label="Затвори"
+        i18n-aria-label="@@modal.close"
+        (click)="closeList()"
+      >
+        <i class="fa fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <ol class="reader-sheet__list">
+      <li *ngFor="let teaching of teachings(); let i = index; trackBy: trackByTeachingId">
+        <button
+          type="button"
+          class="reader-sheet__item"
+          [class.is-active]="i === currentIndex()"
+          [attr.aria-current]="i === currentIndex() ? 'step' : null"
+          (click)="goTo(i)"
+        >
+          <span class="reader-sheet__number">{{ teaching.number }}</span>
+          <span class="reader-sheet__title">{{ teaching.title }}</span>
+          <i *ngIf="i === currentIndex()" class="fa fa-book-open" aria-hidden="true"></i>
+        </button>
+      </li>
+    </ol>
+  </ng-container>
+</dialog>

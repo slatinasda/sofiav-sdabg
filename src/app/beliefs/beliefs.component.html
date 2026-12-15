@@ -1,34 +1,26 @@
 <div class="container page">
   <header class="page-header">
     <h1 i18n="@@beliefs.title">Вярвания</h1>
-    <p class="page-header__lead d-none d-md-block" i18n="@@beliefs.lead.desktop">
-      Адвентистите от седмия ден приемаме Библията като единствен източник на истина за нашата вяра.
-      Смятаме, че нашето движение се е сформирало като резултат от Протестантското убеждение "sola
-      scriptura" ("единствено писанието") – Библията като единствен стандарт за вярата и практиката
-      на християните.
-    </p>
-    <p class="page-header__lead d-md-none" i18n="@@beliefs.lead.mobile">
+    <p class="page-header__lead" i18n="@@beliefs.lead">
       Адвентистите от седмия ден приемаме Библията като единствен източник на истина за нашата вяра
       - 28 основни учения, организирани в следните 6 категории.
     </p>
   </header>
 
-  <div class="row g-3 g-md-4 mb-6">
-    <div class="col-6 col-md-6 col-lg-4" *ngFor="let category of categories">
-      <a class="category-card" [routerLink]="['/beliefs', category.path]" routerLinkActive="active">
-        <i class="fa {{ category.icon }} category-card-icon"></i>
-        <h4 class="category-card-title">{{ category.title }}</h4>
-        <span
-          class="category-card-count"
-          i18n="@@beliefs.category.count"
-          >{category.teachingsCount, plural,
-            =1 {{{ category.teachingsCount }} учение}
-            other {{{ category.teachingsCount }} учения}
-          }</span
-        >
+  <nav class="belief-pills" aria-label="Категории" i18n-aria-label="@@beliefs.categories.label">
+    <div class="belief-pills__track">
+      <a
+        *ngFor="let category of categories; trackBy: trackByPath"
+        class="belief-pill pressable"
+        [routerLink]="['/beliefs', category.path]"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+      >
+        <i class="fa" [class]="category.icon" aria-hidden="true"></i>
+        <span>{{ category.shortTitle }}</span>
       </a>
     </div>
-  </div>
+  </nav>
 
   <!-- Used to render the subcomponents of this component -->
   <router-outlet></router-outlet>

@@ -1,86 +1,120 @@
 @use '../../styles/tokens/colors' as c;
 
-.category-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  height: 100%;
-  padding: 1.25rem 0.75rem;
-  text-align: center;
+// Half the Bootstrap container gutter.
+$edge: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
+
+:host {
+  --pills-bg: #{c.$ui-white};
+}
+
+:host-context([data-bs-theme='dark']) {
+  --pills-bg: #{c.$ui-dark-bg};
+}
+
+// Sticky category pills.
+.belief-pills {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  margin: 0 calc(#{$edge} * -1) 1.25rem;
+  padding: 0.65rem $edge;
+  background: color-mix(in srgb, var(--pills-bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid c.$ui-border-light;
 
   @media (min-width: 768px) {
-    gap: 0.75rem;
-    padding: 2.5rem 1.5rem;
+    margin-bottom: 1.75rem;
   }
+}
+
+.belief-pills__track {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  // Fade the right edge on narrow screens.
+  @media (max-width: 991.98px) {
+    padding-right: 2rem;
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+}
+
+.belief-pill {
+  flex: none;
+  scroll-snap-align: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid c.$ui-border-light;
+  border-radius: 999px;
+  background: c.$ui-surface-light;
+  color: c.$ui-header-text;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
   text-decoration: none;
-  color: c.$ui-text-muted;
-  background-color: c.$ui-white;
-  border: 1px solid c.$ui-border-muted;
-  border-radius: 0.5rem;
-  box-shadow: 0 4px 6px 0 rgba(c.$ui-shadow-color, 0.1);
   transition:
-    transform var(--transition-base),
-    border-color var(--transition-fast),
-    box-shadow var(--transition-base);
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+
+  > i {
+    font-size: 0.85rem;
+    color: c.$ui-brand-primary-invert;
+  }
 
   &:hover {
-    transform: translateY(-5px);
-    border-color: c.$ui-brand-primary-invert;
-    box-shadow: 0 8px 16px 0 rgba(c.$ui-shadow-color, 0.12);
+    background: c.$ui-brand-accent-lighter;
+    color: c.$ui-header-text;
     text-decoration: none;
-    color: c.$ui-text-muted;
   }
 
-  &.active {
+  &.is-active,
+  &.is-active:hover {
     border-color: c.$ui-brand-primary;
-    border-width: 2px;
-  }
-}
+    background: c.$ui-brand-primary;
+    color: c.$ui-white;
 
-.category-card-icon {
-  font-size: 2rem;
-  color: c.$ui-brand-primary-invert;
-
-  @media (min-width: 768px) {
-    font-size: 3.25rem;
-  }
-}
-
-.category-card-title {
-  font-weight: 700;
-  margin: 0;
-  font-size: 0.95rem;
-
-  @media (min-width: 768px) {
-    font-size: 1.25rem;
-  }
-}
-
-.category-card-count {
-  font-size: 0.7rem;
-  color: c.$ui-text-secondary;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-
-  @media (min-width: 768px) {
-    font-size: 0.85rem;
+    > i {
+      color: c.$ui-white;
+    }
   }
 }
 
 :host-context([data-bs-theme='dark']) {
-  .category-card {
-    background-color: c.$ui-dark-surface;
+  .belief-pills {
+    border-bottom-color: c.$ui-dark-border;
+  }
+
+  .belief-pill {
+    background: c.$ui-dark-surface;
     border-color: c.$ui-dark-border;
     color: c.$ui-dark-text;
 
+    > i {
+      color: c.$ui-dark-link;
+    }
+
     &:hover {
+      background: c.$ui-dark-surface-hover;
       color: c.$ui-dark-text;
     }
-  }
 
-  .category-card-count {
-    color: c.$ui-dark-text-muted;
+    &.is-active,
+    &.is-active:hover {
+      border-color: c.$ui-brand-primary;
+      background: c.$ui-brand-primary;
+      color: c.$ui-white;
+
+      > i {
+        color: c.$ui-white;
+      }
+    }
   }
 }

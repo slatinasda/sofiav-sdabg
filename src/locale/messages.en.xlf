@@ -67,24 +67,6 @@
         <target>Beliefs</target>
       </segment>
     </unit>
-    <unit id="beliefs.lead.desktop">
-      <segment>
-        <source> Адвентистите от седмия ден приемаме Библията като единствен източник на истина за нашата вяра. Смятаме, че нашето движение се е сформирало като резултат от Протестантското убеждение &quot;sola scriptura&quot; (&quot;единствено писанието&quot;) – Библията като единствен стандарт за вярата и практиката на християните. </source>
-        <target> Seventh-day Adventists accept the Bible as the only source of truth for our faith. We believe that our movement arose as a result of the Protestant conviction “sola scriptura” (“Scripture alone”): the Bible as the only standard of faith and practice for Christians. </target>
-      </segment>
-    </unit>
-    <unit id="beliefs.lead.mobile">
-      <segment>
-        <source> Адвентистите от седмия ден приемаме Библията като единствен източник на истина за нашата вяра - 28 основни учения, организирани в следните 6 категории. </source>
-        <target> Seventh-day Adventists accept the Bible as the only source of truth for our faith - 28 fundamental teachings, organized into the following 6 categories. </target>
-      </segment>
-    </unit>
-    <unit id="beliefs.category.count">
-      <segment>
-        <source>{VAR_PLURAL, plural, =1 {<ph id="0" equiv="INTERPOLATION"/> учение} other {<ph id="1" equiv="INTERPOLATION"/> учения}}</source>
-        <target>{VAR_PLURAL, plural, =1 {<ph id="0" equiv="INTERPOLATION"/> teaching} other {<ph id="1" equiv="INTERPOLATION"/> teachings}}</target>
-      </segment>
-    </unit>
     <unit id="beliefs.category.god">
       <segment>
         <source>Бог</source>
@@ -119,6 +101,126 @@
       <segment>
         <source>Събитията от последното време</source>
         <target>Last-Day Events</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.lead">
+      <segment>
+        <source> Адвентистите от седмия ден приемаме Библията като единствен източник на истина за нашата вяра - 28 основни учения, организирани в следните 6 категории. </source>
+        <target> Seventh-day Adventists accept the Bible as the only source of truth for our faith - 28 fundamental teachings, organized into the following 6 categories. </target>
+      </segment>
+    </unit>
+    <unit id="beliefs.categories.label">
+      <segment>
+        <source>Категории</source>
+        <target>Categories</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.category.living.short">
+      <segment>
+        <source>Християнски живот</source>
+        <target>Christian Life</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.category.restoration.short">
+      <segment>
+        <source>Последни събития</source>
+        <target>Last-Day Events</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.reader.count">
+      <segment>
+        <source>{VAR_PLURAL, plural, =1 {1 учение} other {<ph id="0" equiv="INTERPOLATION"/> учения}}</source>
+        <target>{VAR_PLURAL, plural, =1 {1 teaching} other {<ph id="0" equiv="INTERPOLATION"/> teachings}}</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.reader.readingTime">
+      <segment>
+        <source>~<ph id="0" equiv="INTERPOLATION" disp="{{ readingMinutes() }}"/> мин четене</source>
+        <target>~<ph id="0" equiv="INTERPOLATION" disp="{{ readingMinutes() }}"/> min read</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.reader.settings">
+      <segment>
+        <source>Настройки на четене</source>
+        <target>Reading settings</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.reader.teachings">
+      <segment>
+        <source>Учения</source>
+        <target>Teachings</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.reader.position">
+      <segment>
+        <source> Учение <ph id="0" equiv="INTERPOLATION" disp="{{ currentIndex() + 1 }}"/> от <ph id="1" equiv="INTERPOLATION_1" disp="{{ teachings().length }}"/> </source>
+        <target> Teaching <ph id="0" equiv="INTERPOLATION" disp="{{ currentIndex() + 1 }}"/> of <ph id="1" equiv="INTERPOLATION_1" disp="{{ teachings().length }}"/> </target>
+      </segment>
+    </unit>
+    <unit id="beliefs.reader.copyLink">
+      <segment>
+        <source>Копирай връзка към учението</source>
+        <target>Copy link to this teaching</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.reader.dock">
+      <segment>
+        <source>Навигация между учения</source>
+        <target>Navigation between teachings</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.reader.openList">
+      <segment>
+        <source>Всички учения в темата</source>
+        <target>All teachings in this topic</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.reader.back">
+      <segment>
+        <source>Назад</source>
+        <target>Back</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.reader.next">
+      <segment>
+        <source>Напред</source>
+        <target>Next</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.reader.end">
+      <segment>
+        <source>Край</source>
+        <target>End</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.reader.listTitle">
+      <segment>
+        <source>Учения в темата</source>
+        <target>Teachings in this topic</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.reader.backToTopic">
+      <segment>
+        <source>Назад към темата „<ph id="0" equiv="topic" disp="previousTopic.title"/>“</source>
+        <target>Back to the topic “<ph id="0" equiv="topic" disp="previousTopic.title"/>”</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.reader.nextToTopic">
+      <segment>
+        <source>Напред към темата „<ph id="0" equiv="topic" disp="nextTopic.title"/>“</source>
+        <target>Next: the topic “<ph id="0" equiv="topic" disp="nextTopic.title"/>”</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.reader.previousTeaching">
+      <segment>
+        <source>Предишно учение</source>
+        <target>Previous teaching</target>
+      </segment>
+    </unit>
+    <unit id="beliefs.reader.nextTeaching">
+      <segment>
+        <source>Следващо учение</source>
+        <target>Next teaching</target>
       </segment>
     </unit>
     <unit id="beliefs.seo.title">

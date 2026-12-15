@@ -1,11 +1,13 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { SeoService } from '../../shared/services/seo.service';
 import { BibleGatewayUrlPipe, BibleRefLabelPipe } from '../bible-ref.pipe';
+import { BeliefReaderComponent } from '../belief-reader/belief-reader.component';
 import { doctrinePageMeta } from '../doctrine-seo';
+import { TeachingDirective } from '../teaching.directive';
 
 @Component({
   standalone: true,
-  imports: [BibleGatewayUrlPipe, BibleRefLabelPipe],
+  imports: [BeliefReaderComponent, TeachingDirective, BibleGatewayUrlPipe, BibleRefLabelPipe],
   selector: 'app-doctrine-of-god',
   templateUrl: './doctrine-of-god.component.html',
   styleUrls: ['./doctrine-of-god.component.scss'],
