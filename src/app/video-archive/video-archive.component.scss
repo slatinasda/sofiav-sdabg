@@ -1,11 +1,210 @@
 @use '../../styles/tokens/colors' as c;
 
+.va-page {
+  padding-block: 1.5rem 3rem;
+
+  @media (min-width: 768px) {
+    padding-block: 2.5rem 4.5rem;
+  }
+}
+
+// Centered header; max-width keeps the lead to two lines on tablets.
+.va-header {
+  max-width: 38rem;
+  margin: 0 auto 1.5rem;
+  text-align: center;
+
+  h1 {
+    margin-bottom: 0.75rem;
+  }
+
+  @media (min-width: 768px) {
+    margin-bottom: 2rem;
+  }
+}
+
+.va-lead {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: c.$ui-text-muted;
+
+  @media (min-width: 576px) {
+    font-size: 1.2rem;
+  }
+}
+
+// Tabs
+.va-tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+
+  @media (min-width: 768px) {
+    margin-bottom: 1.75rem;
+  }
+}
+
+.va-tablist {
+  display: flex;
+  gap: 0.25rem;
+  max-width: 100%;
+  padding: 0.3rem;
+  border: 1px solid c.$ui-border-light;
+  border-radius: 999px;
+  background: c.$ui-surface-light;
+}
+
+.va-tab {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.6rem;
+  padding: 0.4rem 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: c.$ui-navbar-link;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+
+  &:hover {
+    background: c.$ui-brand-accent-lighter;
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(c.$ui-brand-primary, 0.45);
+    outline-offset: 2px;
+  }
+
+  &[aria-selected='true'] {
+    background: c.$ui-brand-primary;
+    color: c.$ui-white;
+    box-shadow: 0 2px 6px rgba(c.$ui-brand-primary, 0.4);
+  }
+}
+
+.va-tab__icon {
+  flex: none;
+  font-size: 1.05rem;
+}
+
+// Truncate long labels before they push the badge out of the pill.
+.va-tab__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.va-tab__count {
+  flex: none;
+  min-width: 1.5rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: c.$ui-surface-sunk;
+  color: c.$ui-brand-text;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.va-tab[aria-selected='true'] .va-tab__count {
+  background: rgba(c.$ui-white, 0.25);
+  color: c.$ui-white;
+}
+
+// Panel
+.va-panel {
+  animation: va-panel-in var(--motion-base) var(--ease-enter);
+
+  &:focus-visible {
+    outline: 3px solid rgba(c.$ui-brand-primary, 0.45);
+    outline-offset: 4px;
+    border-radius: 0.5rem;
+  }
+}
+
+@keyframes va-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.va-panel-intro {
+  margin: 0 auto 1.25rem;
+  max-width: 32rem;
+  text-align: center;
+  color: c.$ui-text-muted;
+  font-size: 0.875rem;
+
+  @media (min-width: 768px) {
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+// Shorts grid
+.short-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+
+  // From 576px: centered fixed-width tiles so few shorts don't hug the left edge.
+  @media (min-width: 576px) {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 210px));
+    justify-content: center;
+  }
+
+  @media (min-width: 768px) {
+    gap: 1.5rem;
+  }
+}
+
+.short-skeleton {
+  aspect-ratio: 9 / 16;
+  border-radius: 16px;
+}
+
+// View-all CTA: full width below 576px, auto-sized pill above.
+.va-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+
+  .btn {
+    max-width: 100%;
+  }
+
+  @media (max-width: 575.98px) {
+    .btn {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 768px) {
+    margin-top: 3rem;
+  }
+}
+
+// Empty / error state
 .video-empty-state {
-  padding: 3rem 1.5rem;
-  margin-bottom: 2rem;
+  padding: 2.5rem 1.25rem;
+  margin-bottom: 0;
   border: 1px solid c.$ui-border-light;
   border-radius: 0.75rem;
   background: c.$ui-surface-light;
+
+  @media (min-width: 768px) {
+    padding: 3rem 1.5rem;
+  }
 }
 
 .video-empty-state-icon {
@@ -21,7 +220,72 @@
   font-size: 1.5rem;
 }
 
+// Phones: full-width tablist; tabs share space and may shrink.
+@media (max-width: 575.98px) {
+  .va-tablist {
+    width: 100%;
+  }
+
+  .va-tab {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0.4rem 0.5rem;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+  }
+
+  .va-tab__count {
+    min-width: 1.35rem;
+    padding: 0.05rem 0.35rem;
+    font-size: 0.72rem;
+  }
+}
+
+// <= 400px: hide icons; label and badge carry the meaning.
+@media (max-width: 400px) {
+  .va-tab__icon {
+    display: none;
+  }
+}
+
 :host-context([data-bs-theme='dark']) {
+  .va-lead {
+    color: c.$ui-dark-text-muted;
+  }
+
+  .va-tablist {
+    border-color: c.$ui-dark-border;
+    background: c.$ui-dark-surface;
+  }
+
+  .va-tab {
+    color: c.$ui-dark-text;
+
+    &:hover {
+      background: c.$ui-dark-surface-hover;
+    }
+
+    // Keep after hover so the selected state wins (same specificity).
+    &[aria-selected='true'] {
+      background: c.$ui-brand-primary;
+      color: c.$ui-white;
+    }
+  }
+
+  .va-tab__count {
+    background: c.$ui-dark-bg;
+    color: c.$ui-dark-link;
+  }
+
+  .va-tab[aria-selected='true'] .va-tab__count {
+    background: rgba(c.$ui-white, 0.25);
+    color: c.$ui-white;
+  }
+
+  .va-panel-intro {
+    color: c.$ui-dark-text-muted;
+  }
+
   .video-empty-state {
     border-color: c.$ui-dark-border;
     background: c.$ui-dark-bg;

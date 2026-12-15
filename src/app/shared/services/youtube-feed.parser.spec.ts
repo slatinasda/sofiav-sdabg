@@ -49,7 +49,7 @@ const VIDEO_ENTRY = `<entry>
 </entry>`;
 
 describe('parseYouTubeFeed', () => {
-  it('maps videos, excludes live streams and Shorts, and extracts the next live stream', () => {
+  it('maps videos, separates Shorts and live streams, and extracts the next live stream', () => {
     const result = parseYouTubeFeed(buildFeed(`${LIVE_ENTRY}${SHORTS_ENTRY}${VIDEO_ENTRY}`));
 
     expect(result.videos).toEqual([
@@ -65,6 +65,12 @@ describe('parseYouTubeFeed', () => {
         channelAvatar: CHANNEL_AVATAR_URL,
       },
     ]);
+    expect(result.shorts).toHaveLength(1);
+    expect(result.shorts[0]).toMatchObject({
+      title: 'Shorts clip',
+      link: 'https://www.youtube.com/shorts/short123',
+      videoId: 'short123',
+    });
     expect(result.nextLiveStream).toEqual({
       title: 'Богослужение НА ЖИВО',
       url: 'https://www.youtube.com/watch?v=live123',
@@ -79,6 +85,12 @@ describe('parseYouTubeFeed', () => {
 
     expect(result.videos).toHaveLength(1);
     expect(result.nextLiveStream).toBeNull();
+  });
+
+  it('returns no Shorts when the feed has none', () => {
+    const result = parseYouTubeFeed(buildFeed(VIDEO_ENTRY));
+
+    expect(result.shorts).toEqual([]);
   });
 
   it('throws on malformed XML', () => {

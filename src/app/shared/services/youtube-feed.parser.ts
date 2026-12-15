@@ -10,8 +10,13 @@ const YOUTUBE_VIDEO_ID_PREFIX = 'yt:video:';
 export const CHANNEL_AVATAR_URL =
   'https://yt3.googleusercontent.com/ujTpn4mA5nxmE2RSrnq7SOUmwvhdSA8MsfRxu3InCX684-V-Dz3057yjssgYYC8fiUOFMUJ8=s80-c-k-c0x00ffffff-no-rj';
 
+/**
+ * YouTube feed split by entry type: `videos` are standard landscape videos
+ * (no live streams or Shorts), `shorts` are vertical Shorts.
+ */
 export interface YouTubeFeed {
   videos: VideoItem[];
+  shorts: VideoItem[];
   nextLiveStream: NextLiveStream | null;
 }
 
@@ -117,8 +122,12 @@ function isLiveStreamEntry(entry: YouTubeFeedEntry): boolean {
   return entry.title.toLowerCase().includes(LIVE_STREAM_TITLE_MARKER);
 }
 
+function isShortEntry(entry: YouTubeFeedEntry): boolean {
+  return entry.link.includes(SHORTS_LINK_MARKER);
+}
+
 function isVideoEntry(entry: YouTubeFeedEntry): boolean {
-  return !isLiveStreamEntry(entry) && !entry.link.includes(SHORTS_LINK_MARKER);
+  return !isLiveStreamEntry(entry) && !isShortEntry(entry);
 }
 
 function toVideoItem(entry: YouTubeFeedEntry, feed: ParsedYouTubeFeed): VideoItem {
@@ -151,6 +160,7 @@ export function parseYouTubeFeed(xml: string): YouTubeFeed {
 
   return {
     videos: feed.entries.filter(isVideoEntry).map((entry) => toVideoItem(entry, feed)),
+    shorts: feed.entries.filter(isShortEntry).map((entry) => toVideoItem(entry, feed)),
     nextLiveStream: liveEntry ? toNextLiveStream(liveEntry) : null,
   };
 }

@@ -1,0 +1,12 @@
+<button type="button" class="short-card" [attr.aria-label]="short().title" (click)="play.emit()">
+  <img class="short-card__img" [src]="short().thumbnail" alt="" lang="bg" loading="lazy" />
+  <app-bulgarian-only-badge variant="overlay" class="short-card__badge" />
+  <span class="short-card__scrim" aria-hidden="true"></span>
+  <span class="short-card__body">
+    <span class="short-card__title" lang="bg">{{ short().title }}</span>
+    <span class="short-card__meta">
+      <span class="short-card__date">{{ short().published | relativeTime }}</span>
+      <span class="short-card__play" aria-hidden="true"><i class="fa fa-play"></i></span>
+    </span>
+  </span>
+</button>

@@ -1,15 +1,69 @@
-<div class="container p-md-4 py-lg-5">
-  <div class="jumbotron">
-    <h1 class="mb-4" i18n="@@videoArchive.title">Последни проповеди</h1>
-    <p class="lead" i18n="@@videoArchive.lead">
-      Гледайте видеозаписи от последните ни проповеди и богослужения, споделени в YouTube канала на
-      църквата.
+<div class="container va-page">
+  <header class="va-header">
+    <h1 i18n="@@videoArchive.title">Видео архив</h1>
+    <p class="va-lead" i18n="@@videoArchive.lead">
+      Пропуснахте богослужение? Гледайте проповедите ни или се вдъхновете от кратки видеа.
     </p>
+  </header>
+
+  <div class="va-tabs">
+    <div
+      class="va-tablist"
+      role="tablist"
+      aria-label="Тип видеа"
+      i18n-aria-label="@@videoArchive.tabs.label"
+    >
+      <button
+        *ngFor="let tab of tabs; let i = index; trackBy: trackByTabId"
+        #tabButton
+        type="button"
+        class="va-tab"
+        role="tab"
+        [id]="'va-tab-' + tab.id"
+        [attr.aria-selected]="tab.id === activeTab().id"
+        [attr.aria-controls]="tab.id === activeTab().id ? 'va-panel-' + tab.id : null"
+        [tabindex]="tab.id === activeTab().id ? 0 : -1"
+        (click)="selectTab(tab.id)"
+        (keydown)="onTabKeydown($event, i)"
+      >
+        <i class="fa va-tab__icon" [class]="tab.icon" aria-hidden="true"></i>
+        <span class="va-tab__label">{{ tab.label }}</span>
+        <span *ngIf="showCounts()" class="va-tab__count">{{ counts()[tab.id] }}</span>
+      </button>
+    </div>
   </div>
 
-  <div class="mb-5">
-    <div class="container">
-      <div *ngIf="!isLoading() && hasError()" class="video-empty-state text-center" role="alert">
+  <section
+    *ngIf="activeTab() as tab"
+    class="va-panel"
+    role="tabpanel"
+    tabindex="0"
+    [id]="'va-panel-' + tab.id"
+    [attr.aria-labelledby]="'va-tab-' + tab.id"
+  >
+    <ng-container *ngIf="isLoading(); else feedLoaded">
+      <ng-container *ngIf="tab.id === 'shorts'; else sermonSkeletonTemplate">
+        <div class="short-grid" aria-hidden="true">
+          <div
+            class="skeleton short-skeleton"
+            *ngFor="let slot of shortSkeletons; trackBy: trackByIndex"
+          ></div>
+        </div>
+      </ng-container>
+      <ng-template #sermonSkeletonTemplate>
+        <div class="row g-3 g-md-4" aria-hidden="true">
+          <div
+            class="col-md-6 col-lg-4 d-flex align-items-stretch"
+            *ngFor="let slot of sermonSkeletons; trackBy: trackByIndex"
+          >
+            <app-video-card [video]="null" />
+          </div>
+        </div>
+      </ng-template>
+    </ng-container>
+
+    <ng-template #feedLoaded>
+      <div *ngIf="hasError(); else feedContent" class="video-empty-state text-center" role="alert">
         <div class="video-empty-state-icon" aria-hidden="true">
           <i class="fa fa-triangle-exclamation"></i>
         </div>
@@ -27,42 +81,63 @@
         </button>
       </div>
 
-      <div
-        *ngIf="!isLoading() && !hasError() && videos().length === 0"
-        class="video-empty-state text-center"
-      >
-        <div class="video-empty-state-icon" aria-hidden="true">
-          <i class="fa fa-video-slash"></i>
-        </div>
-        <h3 class="fw-bold mb-2" i18n="@@videoArchive.empty.title">Няма налични видеа</h3>
-        <p class="text-muted mb-0" i18n="@@videoArchive.empty.message">
-          Очаквайте нови записи от богослужения скоро.
-        </p>
-      </div>
+      <ng-template #feedContent>
+        <p *ngIf="activeCount() > 0" class="va-panel-intro">{{ tab.intro }}</p>
 
-      <div *ngIf="!hasError() && (isLoading() || videos().length > 0)" class="row g-4">
-        <div
-          *ngFor="let video of videos(); trackBy: trackByIndex"
-          class="col-md-6 col-lg-4 d-flex align-items-stretch"
-        >
-          <app-video-card [video]="video"></app-video-card>
-        </div>
-      </div>
+        <ng-container *ngIf="tab.id === 'shorts'; else sermonsPanel">
+          <div *ngIf="shorts().length === 0" class="video-empty-state text-center">
+            <div class="video-empty-state-icon" aria-hidden="true">
+              <i class="fa fa-mobile-screen-button"></i>
+            </div>
+            <h3 class="fw-bold mb-2" i18n="@@videoArchive.shorts.empty.title">Няма шортове</h3>
+            <p class="text-muted mb-0" i18n="@@videoArchive.shorts.empty.message">
+              Все още няма публикувани шортове. Междувременно можете да разгледате и останалите ни
+              записи в YouTube.
+            </p>
+          </div>
+          <div *ngIf="shorts().length > 0" class="short-grid">
+            <app-short-card
+              *ngFor="let short of shorts(); let i = index; trackBy: trackByVideoId"
+              [short]="short"
+              (play)="openShortIndex.set(i)"
+            ></app-short-card>
+          </div>
+        </ng-container>
 
-      <div
-        *ngIf="!isLoading() && !hasError() && videos().length > 0"
-        class="row d-flex justify-content-center mt-5"
-      >
-        <a
-          class="col-auto btn btn-lg btn-primary btn-rounded py-3 px-4"
-          href="https://youtube.com/@slatinasda/videos"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span i18n="@@videoArchive.viewAll">Вижте всички записи</span
-          ><i class="fa fa-arrow-right ms-2"></i>
-        </a>
-      </div>
-    </div>
-  </div>
+        <ng-template #sermonsPanel>
+          <div *ngIf="sermons().length === 0" class="video-empty-state text-center">
+            <div class="video-empty-state-icon" aria-hidden="true">
+              <i class="fa fa-video-slash"></i>
+            </div>
+            <h3 class="fw-bold mb-2" i18n="@@videoArchive.empty.title">Няма налични видеа</h3>
+            <p class="text-muted mb-0" i18n="@@videoArchive.empty.message">
+              Очаквайте нови записи от богослужения скоро.
+            </p>
+          </div>
+          <div *ngIf="sermons().length > 0" class="row g-3 g-md-4">
+            <div
+              class="col-md-6 col-lg-4 d-flex align-items-stretch"
+              *ngFor="let video of sermons(); trackBy: trackByVideoId"
+            >
+              <app-video-card [video]="video"></app-video-card>
+            </div>
+          </div>
+        </ng-template>
+
+        <div class="va-cta">
+          <a
+            class="btn btn-lg btn-primary btn-rounded py-3 px-4"
+            [href]="tab.youtubeUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{{ tab.viewAllLabel }}</span
+            ><i class="fa fa-arrow-right ms-2"></i>
+          </a>
+        </div>
+      </ng-template>
+    </ng-template>
+  </section>
 </div>
+
+<app-short-player-dialog [shorts]="shorts()" [(index)]="openShortIndex" />

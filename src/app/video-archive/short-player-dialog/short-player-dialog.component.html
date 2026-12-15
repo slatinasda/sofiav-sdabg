@@ -1,0 +1,71 @@
+<dialog
+  #dialog
+  class="short-dialog"
+  aria-label="Кратко видео"
+  i18n-aria-label="@@videoArchive.shortPlayer.label"
+  (close)="close()"
+  (click)="onDialogClick($event)"
+  (keydown)="onKeydown($event)"
+>
+  <ng-container *ngIf="current() as short">
+    <button
+      type="button"
+      class="short-dialog__btn short-dialog__corner short-dialog__close"
+      aria-label="Затвори"
+      i18n-aria-label="@@videoArchive.shortPlayer.close"
+      (click)="close()"
+    >
+      <i class="fa fa-xmark" aria-hidden="true"></i>
+    </button>
+
+    <a
+      class="short-dialog__btn short-dialog__corner short-dialog__youtube"
+      [href]="short.link"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Отвори в YouTube"
+      i18n-aria-label="@@videoArchive.shortPlayer.openOnYouTube"
+      title="Отвори в YouTube"
+      i18n-title="@@videoArchive.shortPlayer.openOnYouTube"
+    >
+      <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+    </a>
+
+    <div class="short-dialog__frame">
+      <iframe
+        [title]="short.title"
+        [src]="embedUrl()"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+    </div>
+
+    <div class="short-dialog__bar">
+      <div class="short-dialog__pill">
+        <button
+          type="button"
+          class="short-dialog__btn short-dialog__nav"
+          [disabled]="!hasPrevious()"
+          aria-label="Предишно видео"
+          i18n-aria-label="@@videoArchive.shortPlayer.previous"
+          (click)="previous()"
+        >
+          <i class="fa fa-chevron-up" aria-hidden="true"></i>
+        </button>
+        <span class="short-dialog__counter" aria-live="polite">
+          {{ index() + 1 }}/{{ shorts().length }}
+        </span>
+        <button
+          type="button"
+          class="short-dialog__btn short-dialog__nav"
+          [disabled]="!hasNext()"
+          aria-label="Следващо видео"
+          i18n-aria-label="@@videoArchive.shortPlayer.next"
+          (click)="next()"
+        >
+          <i class="fa fa-chevron-down" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </ng-container>
+</dialog>

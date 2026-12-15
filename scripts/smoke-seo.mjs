@@ -120,7 +120,7 @@ const NAVIGATION_CYCLES = [
         optional: true,
         expectedPathPrefix: '/sabbath-school/',
       },
-      { label: 'Проповеди', expectedPath: '/video-archive', expectedText: 'Последни проповеди' },
+      { label: 'Проповеди', expectedPath: '/video-archive', expectedText: 'Видео архив' },
       { label: 'Блог', expectedPath: '/blog', expectedText: 'Блог' },
     ],
   },
@@ -139,7 +139,7 @@ const NAVIGATION_CYCLES = [
         optional: true,
         expectedPathPrefix: '/en/sabbath-school/',
       },
-      { label: 'Sermons', expectedPath: '/en/video-archive', expectedText: 'Latest sermons' },
+      { label: 'Sermons', expectedPath: '/en/video-archive', expectedText: 'Video archive' },
       { label: 'Blog', expectedPath: '/en/blog', expectedText: 'Blog' },
     ],
   },
@@ -303,10 +303,7 @@ function verifyNginxConfig(checker) {
     config.includes('proxy_force_ranges on'),
     'nginx config is missing media byte-range support',
   );
-  checker.assert(
-    config.includes(EN_CSR_SHELL_PATH),
-    'nginx config is missing the EN CSR fallback',
-  );
+  checker.assert(config.includes(EN_CSR_SHELL_PATH), 'nginx config is missing the EN CSR fallback');
   checker.assert(config.includes(BG_CSR_SHELL_PATH), 'nginx config is missing the BG CSR fallback');
   checker.assert(
     !fs.existsSync(path.resolve('example.htaccess')),
@@ -417,10 +414,7 @@ async function verifyNavigationCycles(page, baseUrl, checker) {
 
 async function openVerifiedRoute(page, baseUrl, route, checker) {
   const response = await openPage(page, baseUrl, route.url);
-  checker.assert(
-    response.status() === 200,
-    `${route.url}: expected 200, got ${response.status()}`,
-  );
+  checker.assert(response.status() === 200, `${route.url}: expected 200, got ${response.status()}`);
   const lang = await page.locator('html').getAttribute('lang');
   checker.assert(
     lang === route.lang,

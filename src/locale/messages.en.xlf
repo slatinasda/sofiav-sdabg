@@ -2307,14 +2307,14 @@
     </unit>
     <unit id="videoArchive.title">
       <segment>
-        <source>Последни проповеди</source>
-        <target>Latest sermons</target>
+        <source>Видео архив</source>
+        <target>Video archive</target>
       </segment>
     </unit>
     <unit id="videoArchive.lead">
       <segment>
-        <source> Гледайте видеозаписи от последните ни проповеди и богослужения, споделени в YouTube канала на църквата. </source>
-        <target> Watch recordings of our latest sermons and services shared on the church's YouTube channel. </target>
+        <source> Пропуснахте богослужение? Гледайте проповедите ни или се вдъхновете от кратки видеа. </source>
+        <target>Missed a service? Watch our sermons or get inspired by short videos.</target>
       </segment>
     </unit>
     <unit id="videoArchive.error.title">
@@ -2353,6 +2353,84 @@
         <target>View all videos</target>
       </segment>
     </unit>
+    <unit id="videoArchive.tabs.label">
+      <segment>
+        <source>Тип видеа</source>
+        <target>Video type</target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.tab.sermons">
+      <segment>
+        <source>Проповеди</source>
+        <target>Sermons</target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.tab.sermons.intro">
+      <segment>
+        <source>Цели проповеди и богослужения от последните събрания.</source>
+        <target>Full sermons and services from recent gatherings.</target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.tab.shorts">
+      <segment>
+        <source>Шортове</source>
+        <target>Shorts</target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.tab.shorts.intro">
+      <segment>
+        <source>Кратки вертикални клипове, мисли и насърчения за вашия ден.</source>
+        <target>Short vertical clips, thoughts and encouragement for your day.</target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.viewAllShorts">
+      <segment>
+        <source>Вижте всички шортове</source>
+        <target>View all Shorts</target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.shorts.empty.title">
+      <segment>
+        <source>Няма шортове</source>
+        <target>No short videos</target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.shorts.empty.message">
+      <segment>
+        <source> Все още няма публикувани шортове. Междувременно можете да разгледате и останалите ни записи в YouTube. </source>
+        <target>No short videos have been published yet. In the meantime, you can browse our other recordings on YouTube.</target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.shortPlayer.label">
+      <segment>
+        <source>Кратко видео</source>
+        <target>Short video</target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.shortPlayer.close">
+      <segment>
+        <source>Затвори</source>
+        <target>Close</target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.shortPlayer.previous">
+      <segment>
+        <source>Предишно видео</source>
+        <target>Previous video</target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.shortPlayer.next">
+      <segment>
+        <source>Следващо видео</source>
+        <target>Next video</target>
+      </segment>
+    </unit>
+    <unit id="videoArchive.shortPlayer.openOnYouTube">
+      <segment>
+        <source>Отвори в YouTube</source>
+        <target>Open on YouTube</target>
+      </segment>
+    </unit>
     <unit id="videoArchive.seo.title">
       <segment>
         <source>Проповеди</source>
@@ -2367,8 +2445,8 @@
     </unit>
     <unit id="videoArchive.seo.description">
       <segment>
-        <source>Гледайте проповеди и цели богослужения от църквата в София, кв. Слатина. Видео архив с последните събрания.</source>
-        <target>Watch sermons and full worship services from the church in Sofia, Slatina. Video archive of recent gatherings.</target>
+        <source>Гледайте проповеди, цели богослужения и кратки видеа от църквата в София, кв. Слатина. Видео архив с последните събрания.</source>
+        <target>Watch sermons, full worship services and short videos from the church in Sofia, Slatina. Video archive of recent gatherings.</target>
       </segment>
     </unit>
     <unit id="videoArchive.seo.keyword.sermons">

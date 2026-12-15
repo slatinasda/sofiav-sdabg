@@ -37,6 +37,11 @@ export class VideoFeedService {
     );
   }
 
+  /** Fetches the church's YouTube Shorts, newest first. */
+  getShorts(): Observable<VideoItem[]> {
+    return this.feed$.pipe(map(({ shorts }) => shorts));
+  }
+
   /** Returns the next scheduled live stream from the YouTube feed, if any. */
   getNextLiveStream(): Observable<NextLiveStream | null> {
     return this.feed$.pipe(map(({ nextLiveStream }) => nextLiveStream));
