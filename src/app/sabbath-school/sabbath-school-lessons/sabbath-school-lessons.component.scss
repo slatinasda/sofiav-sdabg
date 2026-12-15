@@ -98,4 +98,9 @@
   .hover-bg-gray:hover {
     background-color: c.$ui-dark-surface-hover !important;
   }
+
+  // API icons are black-on-transparent PNGs; invert to ~#e6e6e6 for dark surfaces.
+  .ss-feature-icon {
+    filter: invert(0.9);
+  }
 }
