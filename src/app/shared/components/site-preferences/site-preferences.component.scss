@@ -47,8 +47,10 @@
   }
 
   &--theme {
+    flex: none;
     justify-content: center;
-    min-width: 2.5rem;
+    width: 2.5rem;
+    padding: 0;
     border-left: 1px solid c.$ui-border-muted;
     border-radius: 0 0.5rem 0.5rem 0;
   }
