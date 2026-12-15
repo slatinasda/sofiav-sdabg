@@ -2,8 +2,8 @@
 
 /**
  * Serves the localized production output with the same fallback behaviour as
- * example.htaccess: prerendered pages are served as files, client-rendered and
- * unknown routes fall back to the shell for their locale (BG at /, EN at /en/).
+ * the nginx configuration: prerendered pages are served as files, client-rendered
+ * and unknown routes fall back to the shell for their locale (BG at /, EN at /en/).
  *
  * With --watch, rebuilds both locales via `ng build --watch --configuration production`
  * and live-reloads open pages when the build output changes.
@@ -12,7 +12,16 @@
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';
+import https from 'node:https';
 import path from 'node:path';
+import {
+  BG_CSR_SHELL_PATH,
+  EN_CSR_SHELL_PATH,
+  MEDIA_BASE_URL,
+  MEDIA_FILES_PATH,
+  SITE_URL,
+  YOUTUBE_FEED_PATH,
+} from './lib/site-config.mjs';
 import {
   resolveFallbackFile,
   resolveStaticFile,
@@ -30,6 +39,7 @@ const LIVE_RELOAD_SCRIPT =
   '<script>(() => { const source = new EventSource("/__live_reload"); source.onmessage = () => location.reload(); })();</script>';
 const WATCH_SCAN_INTERVAL_MS = 400;
 const BUILD_START_TIMEOUT_MS = 180000;
+const UPSTREAM_TIMEOUT_MS = 30000;
 
 const reloadHub = createReloadHub();
 let buildProcess;
@@ -127,6 +137,45 @@ function startWatching() {
   }, WATCH_SCAN_INTERVAL_MS);
 }
 
+function proxyUpstream(req, res, upstreamPath) {
+  const upstreamUrl = new URL(upstreamPath, SITE_URL);
+  const client = upstreamUrl.protocol === 'http:' ? http : https;
+  const handleError = () => {
+    if (res.headersSent) {
+      res.destroy();
+      return;
+    }
+    sendText(res, 502, 'Bad gateway');
+  };
+
+  const proxy = client.request(
+    upstreamUrl,
+    {
+      method: req.method,
+      headers: { ...req.headers, host: upstreamUrl.host },
+    },
+    (upstream) => {
+      upstream.on('error', handleError);
+      res.writeHead(upstream.statusCode ?? 502, upstream.headers);
+      upstream.pipe(res);
+    },
+  );
+  proxy.setTimeout(UPSTREAM_TIMEOUT_MS, () => proxy.destroy(new Error('Upstream timed out')));
+  proxy.on('error', handleError);
+  req.on('aborted', () => proxy.destroy());
+  req.pipe(proxy);
+}
+
+function redirectMedia(res, url) {
+  if (!MEDIA_BASE_URL) {
+    sendText(res, 404, 'Media base URL is not configured');
+    return;
+  }
+
+  res.writeHead(302, { Location: `${MEDIA_BASE_URL}${url.pathname}${url.search}` });
+  res.end();
+}
+
 function injectLiveReload(html) {
   return html.replace('</body>', `${LIVE_RELOAD_SCRIPT}</body>`);
 }
@@ -148,6 +197,16 @@ function handleRequest(req, res) {
 
   if (pathname === LIVE_RELOAD_PATH) {
     reloadHub.connect(req, res);
+    return;
+  }
+
+  if (pathname.startsWith(MEDIA_FILES_PATH)) {
+    redirectMedia(res, url);
+    return;
+  }
+
+  if (pathname === YOUTUBE_FEED_PATH) {
+    proxyUpstream(req, res, `${url.pathname}${url.search}`);
     return;
   }
 
@@ -179,8 +238,8 @@ async function waitForBuildOutput() {
   await Promise.all([
     waitForFile(path.join(distRoot, 'index.html')),
     waitForFile(path.join(distRoot, 'en/index.html')),
-    waitForFile(path.join(distRoot, 'index.csr.html')),
-    waitForFile(path.join(distRoot, 'en/index.csr.html')),
+    waitForFile(path.join(distRoot, BG_CSR_SHELL_PATH)),
+    waitForFile(path.join(distRoot, EN_CSR_SHELL_PATH)),
   ]);
 }
 
@@ -193,6 +252,8 @@ function startWatchBuild() {
       'build',
       '--configuration',
       'production',
+      '--define',
+      `__SITE_URL__=${JSON.stringify(SITE_URL)}`,
       '--watch',
     ],
     { stdio: 'inherit' },

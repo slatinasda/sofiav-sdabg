@@ -1,3 +1,7 @@
 {
-  "siteUrl": "https://slatina.adventist.bg"
+  "siteUrl": "https://slatina.adventist.bg",
+  "mediaBaseUrl": "https://slatina-adventist.bucket-v9q4.workers.dev",
+  "mediaFilesPath": "/files/",
+  "youtubeFeedPath": "/yt/feed.xml",
+  "sabbathSchoolApiUrl": "https://sabbath-school.adventech.io/api/v2"
 }

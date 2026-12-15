@@ -22,5 +22,27 @@ function normalizeBaseUrl(value, label) {
   return normalized;
 }
 
+function validatePath(value, label) {
+  if (typeof value !== 'string' || !value.startsWith('/')) {
+    throw new Error(`${label} must be an absolute path.`);
+  }
+
+  return value;
+}
+
 export const SITE_URL = normalizeBaseUrl(process.env.SITE_URL || siteConfig.siteUrl, 'siteUrl');
 export const SITE_HOST = new URL(SITE_URL).host;
+export const MEDIA_FILES_PATH = validatePath(siteConfig.mediaFilesPath, 'mediaFilesPath');
+export const YOUTUBE_FEED_PATH = validatePath(siteConfig.youtubeFeedPath, 'youtubeFeedPath');
+export const SABBATH_SCHOOL_API_URL = normalizeBaseUrl(
+  siteConfig.sabbathSchoolApiUrl,
+  'sabbathSchoolApiUrl',
+);
+export const BG_CSR_SHELL_PATH = '/index.csr.html';
+export const EN_CSR_SHELL_PATH = '/en/index.csr.html';
+
+const configuredMediaBaseUrl = process.env.MEDIA_BASE_URL || siteConfig.mediaBaseUrl || '';
+export const MEDIA_BASE_URL =
+  typeof configuredMediaBaseUrl === 'string' && configuredMediaBaseUrl.trim()
+    ? normalizeBaseUrl(configuredMediaBaseUrl, 'mediaBaseUrl')
+    : '';

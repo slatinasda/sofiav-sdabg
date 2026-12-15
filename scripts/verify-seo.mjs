@@ -13,7 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { getChurchInfo } from './church-info.mjs';
-import { SITE_URL } from './lib/site-config.mjs';
+import { BG_CSR_SHELL_PATH, EN_CSR_SHELL_PATH, SITE_URL } from './lib/site-config.mjs';
 
 const browserDir = path.resolve('dist/sofiav-sdabg/browser');
 
@@ -367,9 +367,9 @@ function verifyGeneratedSeoFiles() {
 const htmlFiles = walkHtml(browserDir);
 for (const file of htmlFiles) {
   const relative = path.relative(browserDir, file).split(path.sep).join('/');
-  if (relative === 'index.csr.html') {
+  if (relative === BG_CSR_SHELL_PATH.slice(1)) {
     verifyCsrShell(file, 'bg');
-  } else if (relative === 'en/index.csr.html') {
+  } else if (relative === EN_CSR_SHELL_PATH.slice(1)) {
     verifyCsrShell(file, 'en');
   } else if (
     relative === 'index.html' ||

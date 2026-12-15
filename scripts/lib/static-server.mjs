@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { BG_CSR_SHELL_PATH, EN_CSR_SHELL_PATH } from './site-config.mjs';
 
 export const MIME_TYPES = Object.freeze({
   '.html': 'text/html; charset=utf-8',
@@ -59,7 +60,10 @@ export function resolveStaticFile(root, pathname) {
 
 /** Returns the localized CSR shell path for a request pathname. */
 export function resolveFallbackFile(root, pathname) {
-  return path.join(root, /^\/en(\/|$)/.test(pathname) ? 'en/index.csr.html' : 'index.csr.html');
+  return path.join(
+    root,
+    /^\/en(\/|$)/.test(pathname) ? EN_CSR_SHELL_PATH : BG_CSR_SHELL_PATH,
+  );
 }
 
 export function sendText(res, statusCode, text) {

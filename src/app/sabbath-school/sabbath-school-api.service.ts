@@ -1,6 +1,7 @@
 import { Injectable, LOCALE_ID, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import siteConfig from '../../site.config.json';
 import { resolveAppLocale } from '../i18n/locale';
 import type { AppLocale } from '../i18n/locale';
 import {
@@ -12,7 +13,7 @@ import {
   PublishingInfo,
 } from './interfaces/quarterly.interface';
 
-const API_HOST = 'https://sabbath-school.adventech.io/api/v2';
+const API_HOST = siteConfig.sabbathSchoolApiUrl;
 const PUBLISHING_COUNTRY: Record<AppLocale, string> = {
   bg: 'bg',
   en: 'us',

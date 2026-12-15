@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map, shareReplay } from 'rxjs';
 
+import siteConfig from '../../../site.config.json';
 import type { NextLiveStream } from '../../home/live-stream/next-live-stream.interface';
 import type { VideoItem } from '../interfaces/video-item.interface';
 import { parseYouTubeFeed } from './youtube-feed.parser';
@@ -13,7 +14,7 @@ import type { YouTubeFeed } from './youtube-feed.parser';
 export class VideoFeedService {
   private readonly httpClient = inject(HttpClient);
   private readonly feed$: Observable<YouTubeFeed> = this.httpClient
-    .get('/yt/feed.xml', { responseType: 'text' })
+    .get(siteConfig.youtubeFeedPath, { responseType: 'text' })
     .pipe(
       map((xml) => parseYouTubeFeed(xml)),
       shareReplay({ bufferSize: 1, refCount: true }),

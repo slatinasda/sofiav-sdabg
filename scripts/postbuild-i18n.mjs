@@ -9,14 +9,14 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { getChurchInfo } from './church-info.mjs';
-import { SITE_URL } from './lib/site-config.mjs';
+import { BG_CSR_SHELL_PATH, EN_CSR_SHELL_PATH, SITE_URL } from './lib/site-config.mjs';
 
 const browserDir = path.resolve('dist/sofiav-sdabg/browser');
 const enStaticDir = path.resolve('tmp/i18n-static/en');
 const bgIndex = path.join(browserDir, 'index.html');
-const bgCsrShell = path.join(browserDir, 'index.csr.html');
+const bgCsrShell = path.join(browserDir, BG_CSR_SHELL_PATH);
 const enIndex = path.join(browserDir, 'en/index.html');
-const enCsrShell = path.join(browserDir, 'en/index.csr.html');
+const enCsrShell = path.join(browserDir, EN_CSR_SHELL_PATH);
 
 const CSR_HEAD_MARKER = 'data-i18n-csr-head';
 

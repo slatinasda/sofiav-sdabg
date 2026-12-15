@@ -12,18 +12,21 @@ import http from 'node:http';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import {
+  BG_CSR_SHELL_PATH,
+  EN_CSR_SHELL_PATH,
+  MEDIA_FILES_PATH,
+  SABBATH_SCHOOL_API_URL,
+  YOUTUBE_FEED_PATH,
+} from './lib/site-config.mjs';
+import {
   resolveFallbackFile,
   resolveStaticFile,
   sendFile,
   sendText,
 } from './lib/static-server.mjs';
 
-const YOUTUBE_FEED_PATH = '/yt/feed.xml';
 const YOUTUBE_CHANNEL_ID = 'UCJGsHxYVN2cwmA9ds13vmyw';
 const YOUTUBE_CHANNEL_URL = `https://www.youtube.com/channel/${YOUTUBE_CHANNEL_ID}`;
-const SABBATH_SCHOOL_API_URL = 'https://sabbath-school.adventech.io/api/v2';
-const BG_CSR_SHELL_PATH = '/index.csr.html';
-const EN_CSR_SHELL_PATH = '/en/index.csr.html';
 
 const PRERENDERED_ROUTES = [
   {
@@ -291,6 +294,14 @@ function verifyNginxConfig(checker) {
   checker.assert(
     config.includes(YOUTUBE_CHANNEL_ID),
     'nginx config is missing the YouTube channel ID',
+  );
+  checker.assert(
+    config.includes(`location ${MEDIA_FILES_PATH}`),
+    'nginx config is missing the media files proxy',
+  );
+  checker.assert(
+    config.includes('proxy_force_ranges on'),
+    'nginx config is missing media byte-range support',
   );
   checker.assert(
     config.includes(EN_CSR_SHELL_PATH),

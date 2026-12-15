@@ -15,7 +15,7 @@ RUN npm run build
 
 FROM nginx:stable-alpine AS runtime
 
-RUN mkdir -p /var/cache/nginx/youtube-feed \
+RUN mkdir -p /var/cache/nginx/youtube-feed /var/cache/nginx/media \
     && chown -R nginx:nginx /var/cache/nginx
 
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf

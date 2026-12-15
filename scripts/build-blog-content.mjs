@@ -18,7 +18,7 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import { marked, Renderer } from 'marked';
 import { getChurchInfo } from './church-info.mjs';
-import { SITE_URL } from './lib/site-config.mjs';
+import { MEDIA_FILES_PATH, SITE_URL } from './lib/site-config.mjs';
 
 const LOCALES = ['bg', 'en'];
 const CHURCH_INFO = {
@@ -38,7 +38,7 @@ const COVER_MIME_TYPES = {
   '.gif': 'image/gif',
   '.svg': 'image/svg+xml',
 };
-const ASSET_PATH_PREFIXES = ['/files/', '/assets/', '/seo/', '/api/'];
+const ASSET_PATH_PREFIXES = [MEDIA_FILES_PATH, '/assets/', '/seo/', '/api/'];
 
 const rootDir = process.cwd();
 const contentDir = path.resolve(rootDir, process.env.BLOG_CONTENT_PATH || './blog-content/posts');
