@@ -44,6 +44,7 @@ import {
   BibleTranslation,
 } from '../interfaces/quarterly.interface';
 import { wrapBibleSections } from './bible-sections';
+import { wrapScrollableContent } from './reader-content';
 import { resolveAppLocale } from '../../i18n/locale';
 import type { AppLocale } from '../../i18n/locale';
 
@@ -289,7 +290,9 @@ export class SabbathSchoolReadComponent implements OnInit, OnDestroy {
       next: (data: DayRead) => {
         this.bibleData = data.bible || [];
         this.read = data;
-        this.readerHtml = this.sanitizer.bypassSecurityTrustHtml(data.content || '');
+        this.readerHtml = this.sanitizer.bypassSecurityTrustHtml(
+          wrapScrollableContent(data.content || ''),
+        );
         this.endLoading();
         this.updateSeo(data);
         this.cdr.markForCheck();
@@ -342,13 +345,18 @@ export class SabbathSchoolReadComponent implements OnInit, OnDestroy {
   }
 
   onReaderClick(event: MouseEvent): void {
-    const verseLink = (event.target as HTMLElement).closest('a.verse');
-    if (!verseLink) {
+    const target = event.target as HTMLElement;
+    const verseLink = target.closest('a.verse');
+    if (verseLink) {
+      event.preventDefault();
+      this.openBibleVerse(verseLink.getAttribute('verse') || '');
       return;
     }
 
-    event.preventDefault();
-    this.openBibleVerse(verseLink.getAttribute('verse') || '');
+    const appealTitle = target.closest('.ss-donation-appeal-title');
+    if (appealTitle) {
+      appealTitle.classList.toggle('ss-donation-appeal-title-expanded');
+    }
   }
 
   openBibleVerse(verseKey = ''): void {
