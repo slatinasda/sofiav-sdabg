@@ -1,4 +1,4 @@
-<div id="header" class="sticky-top">
+<div id="header" class="sticky-top" [class.header--drawer-navigating]="navigatingFromDrawer()">
   <div class="header">
     <div class="header-inner container">
       <div class="header-brand">
@@ -7,7 +7,7 @@
           class="header-brand-text"
           title="Начало"
           i18n-title="@@shell.homeTitle"
-          (click)="hideMobileMenu()"
+          (click)="onDrawerNavigate()"
         >
           <h1 class="h5">
             <img [src]="headerLogoSrc" class="header-logo" [alt]="churchFamilyName" />
@@ -78,7 +78,12 @@
       </button>
     </div>
 
-    <div id="mobile-menu" class="mobile-menu d-xl-none" [ngbCollapse]="!mobileMenuOpen()">
+    <div
+      id="mobile-menu"
+      class="mobile-menu d-xl-none"
+      [animation]="!navigatingFromDrawer()"
+      [ngbCollapse]="!mobileMenuOpen()"
+    >
       <nav class="container" aria-label="Основна навигация" i18n-aria-label="@@shell.nav.label">
         <ul class="mobile-menu__list">
           <ng-container *ngFor="let entry of nav; trackBy: trackEntry">
@@ -100,7 +105,7 @@
                     [class.is-active]="isLeafActive(child)"
                     [routerLink]="child.link"
                     [attr.aria-current]="isLeafActive(child) ? 'page' : null"
-                    (click)="hideMobileMenu()"
+                    (click)="onDrawerNavigate()"
                     >{{ child.label }}</a
                   >
                 </li>
@@ -112,7 +117,7 @@
                 [class.is-active]="isLeafActive(entry)"
                 [routerLink]="entry.link"
                 [attr.aria-current]="isLeafActive(entry) ? 'page' : null"
-                (click)="hideMobileMenu()"
+                (click)="onDrawerNavigate()"
                 >{{ entry.label }}</a
               >
             </li>

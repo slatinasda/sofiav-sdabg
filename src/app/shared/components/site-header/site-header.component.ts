@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   LOCALE_ID,
   computed,
   effect,
@@ -40,6 +41,8 @@ const HEADER_LOGO_BY_LOCALE: Record<AppLocale, string> = {
   en: 'assets/img/logos/sda-logo.svg',
 };
 
+const DRAWER_NAVIGATION_GRACE_MS = 1500;
+
 @Component({
   selector: 'app-site-header',
   standalone: true,
@@ -63,12 +66,16 @@ export class SiteHeaderComponent {
   private readonly churchInfo = injectChurchInfo();
   private readonly quarterService = inject(CurrentQuarterService);
   private readonly locale = resolveAppLocale(inject(LOCALE_ID));
+  private readonly destroyRef = inject(DestroyRef);
 
   protected readonly churchFamilyName = this.churchInfo.familyName;
   protected readonly churchPlaceName = this.churchInfo.placeName;
   protected readonly headerLogoSrc = HEADER_LOGO_BY_LOCALE[this.locale];
   protected readonly nav = buildSiteNav(`/sabbath-school/${this.quarterService.yearAndQuarter()}`);
   protected readonly mobileMenuOpen = signal(false);
+  /** True during a drawer-link navigation so the header cross-fades instead of morphing. */
+  protected readonly navigatingFromDrawer = signal(false);
+  private drawerNavigationTimer: ReturnType<typeof setTimeout> | undefined;
 
   private readonly currentUrl = toSignal(
     this.router.events.pipe(
@@ -90,10 +97,35 @@ export class SiteHeaderComponent {
 
   constructor() {
     effect(() => this.expandedGroupId.set(this.activeGroupId()));
+    this.destroyRef.onDestroy(() => clearTimeout(this.drawerNavigationTimer));
   }
 
   protected toggleMobileMenu(): void {
+    if (!this.mobileMenuOpen()) {
+      this.clearDrawerNavigation();
+    }
+
     this.mobileMenuOpen.update((open) => !open);
+  }
+
+  /** Closes the drawer and keeps the header out of its own view transition. */
+  protected onDrawerNavigate(): void {
+    if (this.mobileMenuOpen()) {
+      clearTimeout(this.drawerNavigationTimer);
+      this.navigatingFromDrawer.set(true);
+      // Outlasts the route cross-fade.
+      this.drawerNavigationTimer = setTimeout(
+        () => this.navigatingFromDrawer.set(false),
+        DRAWER_NAVIGATION_GRACE_MS,
+      );
+    }
+
+    this.hideMobileMenu();
+  }
+
+  private clearDrawerNavigation(): void {
+    clearTimeout(this.drawerNavigationTimer);
+    this.navigatingFromDrawer.set(false);
   }
 
   protected hideMobileMenu(): void {

@@ -325,4 +325,9 @@
 // Named so the header stays in place while the page content cross-fades on navigation.
 #header {
   view-transition-name: site-header;
+
+  // Drawer navigation: cross-fade with the page instead of morphing between heights.
+  &.header--drawer-navigating {
+    view-transition-name: none;
+  }
 }
