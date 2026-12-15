@@ -20,6 +20,7 @@ import { BlogPostCardComponent } from '../blog-post-card/blog-post-card.componen
 import { LanguageAlternatesService } from '../../i18n/language-alternates.service';
 import { resolveAppLocale } from '../../i18n/locale';
 import type { AppLocale, LocaleAlternates } from '../../i18n/locale';
+import { scrollToTop } from '../../shared/scroll-to-top';
 import { CategoryChipsFitDirective } from './category-chips-fit.directive';
 import { BulgarianOnlyBadgeComponent } from '../../shared/components/bulgarian-only-badge/bulgarian-only-badge.component';
 
@@ -91,10 +92,6 @@ export class BlogListComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    if (this.isBrowser) {
-      window.scrollTo(0, 0);
-    }
-
     this.destroyRef.onDestroy(() => this.alternates.clear());
     this.loadFullTextPreference();
     this.loadCategories();
@@ -267,6 +264,7 @@ export class BlogListComponent implements OnInit {
     this.searchQuery = '';
     this.categoriesExpanded = false;
     void this.applyDisplay();
+    scrollToTop();
 
     const alternatePaths = this.currentCategory
       ? this.api.getCategoryAlternates(this.currentCategory.key)

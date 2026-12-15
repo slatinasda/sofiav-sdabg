@@ -4,16 +4,16 @@ import {
   DestroyRef,
   LOCALE_ID,
   OnInit,
-  PLATFORM_ID,
   ViewEncapsulation,
   inject,
 } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { DomSanitizer, SafeHtml, SafeUrl } from '@angular/platform-browser';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { BlogApiService } from '../blog-api.service';
 import { getOgImage, SeoService } from '../../shared/services/seo.service';
+import { scrollToTop } from '../../shared/scroll-to-top';
 import type { BlogPost, BlogPostSummary } from '../interfaces/blog-post.interface';
 import { BlogPostCardComponent } from '../blog-post-card/blog-post-card.component';
 import { ReaderSettingsComponent } from '../../shared/components/reader-settings/reader-settings.component';
@@ -60,7 +60,6 @@ export class BlogPostComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly alternates = inject(LanguageAlternatesService);
   private readonly locale: AppLocale = resolveAppLocale(inject(LOCALE_ID));
-  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   post: BlogPost | null = null;
   notFound = false;
@@ -109,10 +108,7 @@ export class BlogPostComponent implements OnInit {
     this.shareLinks = this.buildShareLinks(post);
     this.updateSeo(post);
     this.cdr.markForCheck();
-
-    if (this.isBrowser) {
-      window.scrollTo(0, 0);
-    }
+    scrollToTop();
   }
 
   private showNotFound(): void {

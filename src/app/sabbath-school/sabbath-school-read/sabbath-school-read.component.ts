@@ -47,6 +47,7 @@ import { wrapBibleSections } from './bible-sections';
 import { wrapScrollableContent } from './reader-content';
 import { resolveAppLocale } from '../../i18n/locale';
 import type { AppLocale } from '../../i18n/locale';
+import { scrollToTop } from '../../shared/scroll-to-top';
 
 const PREFERRED_BIBLE_TRANSLATIONS: Record<AppLocale, string> = {
   bg: 'RIBBD',
@@ -57,6 +58,12 @@ const AUDIO_TARGET_DAY = '01';
 // Keep the previous article visible when switching days until the new one takes longer than this.
 const ARTICLE_SKELETON_DELAY_MS = 200;
 const SKELETON_DAY_COUNT = 7;
+
+interface LessonRouteParams {
+  quarter: string;
+  lessonId: string;
+  day: string;
+}
 
 @Component({
   standalone: true,
@@ -111,7 +118,9 @@ export class SabbathSchoolReadComponent implements OnInit, OnDestroy {
 
   private routeSub!: Subscription;
   private skeletonTimer?: ReturnType<typeof setTimeout>;
-  private routeParams: any = {};
+  private routeParams: LessonRouteParams = { quarter: '', lessonId: '', day: '01' };
+  private hasRoute = false;
+  private scrollToTopOnLoad = false;
 
   private readonly isBrowser: boolean;
 
@@ -132,11 +141,20 @@ export class SabbathSchoolReadComponent implements OnInit, OnDestroy {
 
     // Subscribe to route param changes so component reloads when day changes
     this.routeSub = this.route.paramMap.subscribe((params) => {
-      this.routeParams = {
+      const nextParams: LessonRouteParams = {
         quarter: params.get('quarter') || '',
         lessonId: params.get('lesson') || '',
         day: params.get('day') || '01',
       };
+      const routeChanged =
+        this.hasRoute &&
+        (this.routeParams.quarter !== nextParams.quarter ||
+          this.routeParams.lessonId !== nextParams.lessonId ||
+          this.routeParams.day !== nextParams.day);
+
+      this.hasRoute = true;
+      this.routeParams = nextParams;
+      this.scrollToTopOnLoad = routeChanged;
       this.loadData();
       this.cdr.markForCheck();
     });
@@ -294,14 +312,25 @@ export class SabbathSchoolReadComponent implements OnInit, OnDestroy {
           wrapScrollableContent(data.content || ''),
         );
         this.endLoading();
+        this.scrollToTopIfNeeded();
         this.updateSeo(data);
         this.cdr.markForCheck();
       },
       error: () => {
+        this.scrollToTopOnLoad = false;
         this.endLoading();
         this.cdr.markForCheck();
       },
     });
+  }
+
+  private scrollToTopIfNeeded(): void {
+    if (!this.scrollToTopOnLoad) {
+      return;
+    }
+
+    this.scrollToTopOnLoad = false;
+    scrollToTop();
   }
 
   private updateSeo(read: DayRead): void {
