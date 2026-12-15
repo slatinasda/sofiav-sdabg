@@ -18,9 +18,8 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import { marked, Renderer } from 'marked';
 import { getChurchInfo } from './church-info.mjs';
+import { SITE_URL } from './lib/site-config.mjs';
 
-// Keep the fallback in sync with src/environments/environment.prod.ts.
-const SITE_URL = process.env.SITE_URL || 'https://sofia-v.sdabg.net';
 const LOCALES = ['bg', 'en'];
 const CHURCH_INFO = {
   bg: getChurchInfo('bg'),

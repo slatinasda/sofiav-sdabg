@@ -13,8 +13,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { getChurchInfo } from './church-info.mjs';
+import { SITE_URL } from './lib/site-config.mjs';
 
-const SITE_URL = (process.env.SITE_URL || 'https://sofia-v.sdabg.net').replace(/\/+$/, '');
 const browserDir = path.resolve('dist/sofiav-sdabg/browser');
 
 const LOCALE_CONFIG = {

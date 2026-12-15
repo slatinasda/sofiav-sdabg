@@ -9,8 +9,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { getChurchInfo } from './church-info.mjs';
+import { SITE_URL } from './lib/site-config.mjs';
 
-const SITE_URL = process.env.SITE_URL || 'https://sofia-v.sdabg.net';
 const browserDir = path.resolve('dist/sofiav-sdabg/browser');
 const enStaticDir = path.resolve('tmp/i18n-static/en');
 const bgIndex = path.join(browserDir, 'index.html');
@@ -82,7 +82,7 @@ function escapeHtml(value) {
 function buildCsrFallbackHead(locale) {
   const seo = SITE_SEO[locale];
   const church = getChurchInfo(locale);
-  const baseUrl = SITE_URL.replace(/\/+$/, '');
+  const baseUrl = SITE_URL;
   const ogImageUrl = `${baseUrl}${seo.ogImage}`;
   const rssUrl = `${baseUrl}${seo.rssPath}`;
   const churchId = `${baseUrl}/#church`;

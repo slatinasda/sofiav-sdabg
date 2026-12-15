@@ -12,6 +12,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import { getChurchInfo } from './church-info.mjs';
+import { SITE_HOST } from './lib/site-config.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -264,6 +265,7 @@ function renderTemplate(template, card) {
     TITLE: escapeHtml(card.title),
     SUBTITLE: escapeHtml(card.subtitle),
     FOOTER: escapeHtml(card.footer),
+    SITE_DOMAIN: escapeHtml(SITE_HOST),
     TITLE_SIZE: card.titleSize,
     SUBTITLE_SIZE: card.subtitleSize,
     ACCENT: card.accent,
