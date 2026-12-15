@@ -1,5 +1,4 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -13,9 +12,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { catchError, of } from 'rxjs';
 
-import { environment } from '../../../environments/environment';
+import { VideoFeedService } from '../../shared/services/video-feed.service';
 import { ChurchAgendaService } from '../services/church-agenda.service';
-import { NextLiveStream } from './next-live-stream.interface';
 
 @Component({
   standalone: true,
@@ -29,11 +27,10 @@ import { NextLiveStream } from './next-live-stream.interface';
 export class LiveStreamComponent implements OnInit {
   protected readonly agenda = inject(ChurchAgendaService);
 
-  private readonly httpClient = inject(HttpClient);
+  private readonly videoFeed = inject(VideoFeedService);
   private readonly sanitizer = inject(DomSanitizer);
   private readonly destroyRef = inject(DestroyRef);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
-  private readonly liveStreamApi = `${environment.apiUrl}/next_live_stream.php`;
 
   protected readonly liveStreamEmbedUrl = signal(this.sanitizer.bypassSecurityTrustResourceUrl(''));
 
@@ -47,22 +44,22 @@ export class LiveStreamComponent implements OnInit {
   }
 
   private loadNextLiveStream(): void {
-    this.httpClient
-      .get<NextLiveStream>(this.liveStreamApi)
+    this.videoFeed
+      .getNextLiveStream()
       .pipe(
         catchError((error: unknown) => {
           console.error('Failed to load the next live stream', error);
-          return of<NextLiveStream | null>(null);
+          return of(null);
         }),
         takeUntilDestroyed(this.destroyRef),
       )
-      .subscribe((response) => {
-        if (!response) {
+      .subscribe((nextLiveStream) => {
+        if (!nextLiveStream) {
           return;
         }
 
         this.liveStreamEmbedUrl.set(
-          this.sanitizer.bypassSecurityTrustResourceUrl(response.embedUrl),
+          this.sanitizer.bypassSecurityTrustResourceUrl(nextLiveStream.embedUrl),
         );
       });
   }
