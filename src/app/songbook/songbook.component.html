@@ -1,13 +1,13 @@
-<div class="container py-3 p-md-4 py-lg-5" [class.has-player]="selectedSong() !== null">
-  <div class="jumbotron songbook-hero">
+<div class="container page" [class.has-player]="selectedSong() !== null">
+  <header class="page-header songbook-hero">
     <div class="songbook-hero-heading">
       <h1 class="mb-0" i18n="@@songbook.title">Църковни песни</h1>
       <app-bulgarian-only-badge />
     </div>
-    <p class="lead" i18n="@@songbook.lead">
+    <p class="page-header__lead" i18n="@@songbook.lead">
       Хвалете Бог чрез популярните адвентни химни, които се пеят в нашата църква.
     </p>
-  </div>
+  </header>
 
   <section class="songbook-index">
     <div class="songbook-search">

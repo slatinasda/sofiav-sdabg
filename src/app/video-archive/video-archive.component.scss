@@ -1,43 +1,9 @@
 @use '../../styles/tokens/colors' as c;
 
-.va-page {
-  padding-block: 1.5rem 3rem;
-
-  @media (min-width: 768px) {
-    padding-block: 2.5rem 4.5rem;
-  }
-}
-
-// Centered header; max-width keeps the lead to two lines on tablets.
-.va-header {
-  max-width: 38rem;
-  margin: 0 auto 1.5rem;
-  text-align: center;
-
-  h1 {
-    margin-bottom: 0.75rem;
-  }
-
-  @media (min-width: 768px) {
-    margin-bottom: 2rem;
-  }
-}
-
-.va-lead {
-  margin: 0;
-  font-size: 1.05rem;
-  line-height: 1.5;
-  color: c.$ui-text-muted;
-
-  @media (min-width: 576px) {
-    font-size: 1.2rem;
-  }
-}
-
 // Tabs
 .va-tabs {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   margin-bottom: 1.25rem;
 
   @media (min-width: 768px) {
@@ -139,9 +105,7 @@
 }
 
 .va-panel-intro {
-  margin: 0 auto 1.25rem;
-  max-width: 32rem;
-  text-align: center;
+  margin: 0 0 1.25rem;
   color: c.$ui-text-muted;
   font-size: 0.875rem;
 
@@ -157,10 +121,10 @@
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
 
-  // From 576px: centered fixed-width tiles so few shorts don't hug the left edge.
+  // Fixed-width, left-aligned tiles from 576px.
   @media (min-width: 576px) {
-    grid-template-columns: repeat(auto-fit, minmax(170px, 210px));
-    justify-content: center;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 210px));
+    justify-content: start;
   }
 
   @media (min-width: 768px) {
@@ -173,10 +137,10 @@
   border-radius: 16px;
 }
 
-// View-all CTA: full width below 576px, auto-sized pill above.
+// Full width below 576px; auto-sized pill above.
 .va-cta {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   margin-top: 2rem;
 
   .btn {
@@ -249,10 +213,6 @@
 }
 
 :host-context([data-bs-theme='dark']) {
-  .va-lead {
-    color: c.$ui-dark-text-muted;
-  }
-
   .va-tablist {
     border-color: c.$ui-dark-border;
     background: c.$ui-dark-surface;

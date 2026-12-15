@@ -5,10 +5,6 @@
   background-color: c.$ui-surface-light;
 }
 
-.container {
-  max-width: 75rem;
-}
-
 // Leave room for the fixed audio player.
 .has-player {
   padding-bottom: 7rem;
@@ -28,15 +24,12 @@ app-audio-player.songbook-audio-player {
 }
 
 .songbook-hero {
-  margin-bottom: 0;
-  padding: 0 0 1rem;
-  text-align: left;
-
   .songbook-hero-heading {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
+    margin-bottom: 0.75rem;
   }
 
   .songbook-eyebrow {
@@ -44,27 +37,16 @@ app-audio-player.songbook-audio-player {
     color: c.$ui-brand-primary-invert;
   }
 
+  // Sits beside the badge, so drop the shared h1 bottom margin.
   h1 {
-    margin-bottom: 0 !important;
-    font-size: clamp(1.9rem, 4.4vw, 2.6rem);
-    font-weight: 700;
-    line-height: 1.5;
-    color: c.$ui-header-text;
-  }
-
-  .lead {
-    max-width: 46rem;
-    margin-top: 0.65rem;
     margin-bottom: 0;
-    font-size: 1rem;
-    font-weight: 400;
-    color: c.$ui-text-secondary;
+    color: c.$ui-header-text;
   }
 }
 
 // ---- search + index ----
 .songbook-index {
-  padding: 1rem 0;
+  padding: 0 0 1rem;
   margin-bottom: 0;
 }
 
@@ -378,10 +360,6 @@ app-lyrics-pane {
 
   .songbook-hero h1 {
     color: c.$ui-dark-text;
-  }
-
-  .songbook-hero .lead {
-    color: c.$ui-dark-text-muted;
   }
 
   .songbook-search {
