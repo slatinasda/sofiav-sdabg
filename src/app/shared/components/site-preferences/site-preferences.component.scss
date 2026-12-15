@@ -1,0 +1,207 @@
+@use '../../../../styles/tokens/colors' as c;
+
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+// ---- Desktop: joined language + theme pill ----
+.prefs-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid c.$ui-border-muted;
+  border-radius: 0.55rem;
+}
+
+.prefs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.7rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover {
+    background: c.$ui-surface-sunk;
+    color: c.$ui-navbar-link-hover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid c.$ui-brand-primary;
+    outline-offset: -2px;
+  }
+
+  i.fa {
+    font-size: 1rem;
+  }
+
+  &--lang {
+    border-radius: 0.5rem 0 0 0.5rem;
+  }
+
+  &--theme {
+    justify-content: center;
+    min-width: 2.5rem;
+    border-left: 1px solid c.$ui-border-muted;
+    border-radius: 0 0.5rem 0.5rem 0;
+  }
+}
+
+.prefs-code {
+  letter-spacing: 0.04em;
+}
+
+// ngbDropdownToggle adds a bootstrap caret; keep it, but make it quieter.
+.prefs-btn--lang.dropdown-toggle::after {
+  margin-left: 0.1rem;
+  opacity: 0.6;
+}
+
+.prefs-menu {
+  min-width: 12rem;
+  padding: 0.4rem;
+  border-radius: 0.6rem;
+  box-shadow: 0 12px 32px rgba(c.$ui-black, 0.14);
+}
+
+.prefs-menu__item {
+  display: flex;
+  align-items: center;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.4rem;
+  font-size: 0.9rem;
+
+  &:hover {
+    background: c.$ui-surface-sunk;
+    text-decoration: none;
+  }
+
+  color: c.$ui-navbar-link;
+
+  &.is-active {
+    font-weight: 600;
+    color: c.$ui-brand-text;
+
+    i {
+      color: c.$ui-brand-primary;
+    }
+  }
+}
+
+// Short confirmation of the new theme mode (system often looks identical to light).
+.prefs-toast {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 5;
+  pointer-events: none;
+
+  span {
+    display: block;
+    padding: 0.4rem 0.65rem;
+    border-radius: 0.45rem;
+    background: c.$ui-shadow-color;
+    color: c.$ui-white;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(c.$ui-black, 0.25);
+  }
+}
+
+// ---- Mobile drawer: segmented controls ----
+.prefs-drawer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.prefs-seg {
+  display: inline-flex;
+  border: 1px solid c.$ui-border-muted;
+  border-radius: 0.55rem;
+  overflow: hidden;
+}
+
+.prefs-seg__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0 0.85rem;
+  border: 0;
+  border-right: 1px solid c.$ui-border-muted;
+  background: transparent;
+  color: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:last-child {
+    border-right: 0;
+  }
+
+  &--icon {
+    min-width: 2.75rem;
+    padding: 0;
+  }
+
+  &:hover {
+    background: c.$ui-surface-sunk;
+    color: c.$ui-navbar-link-hover;
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid c.$ui-brand-primary;
+    outline-offset: -2px;
+  }
+
+  &.is-active {
+    background: c.$ui-brand-text;
+    color: c.$ui-white;
+  }
+}
+
+:host-context([data-bs-theme='dark']) {
+  .prefs-pill,
+  .prefs-seg,
+  .prefs-seg__item,
+  .prefs-btn--theme {
+    border-color: c.$ui-dark-border;
+  }
+
+  .prefs-menu__item {
+    color: c.$ui-dark-text;
+  }
+
+  .prefs-btn:hover,
+  .prefs-seg__item:not(.is-active):hover,
+  .prefs-menu__item:hover {
+    background: c.$ui-dark-surface;
+    color: c.$ui-white;
+  }
+
+  .prefs-menu__item.is-active {
+    color: c.$ui-dark-link;
+  }
+
+  .prefs-seg__item.is-active {
+    background: c.$ui-brand-primary-invert;
+    color: c.$ui-white;
+  }
+
+  .prefs-toast span {
+    background: c.$ui-dark-surface-hover;
+  }
+}

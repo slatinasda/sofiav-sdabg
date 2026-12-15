@@ -7,28 +7,10 @@
         <target>Home</target>
       </segment>
     </unit>
-    <unit id="shell.nav.home">
-      <segment>
-        <source>Начало</source>
-        <target>Home</target>
-      </segment>
-    </unit>
-    <unit id="shell.nav.beliefs.dataTitle">
-      <segment>
-        <source>Вярвания</source>
-        <target>Beliefs</target>
-      </segment>
-    </unit>
     <unit id="shell.nav.beliefs">
       <segment>
         <source>Вярвания</source>
         <target>Beliefs</target>
-      </segment>
-    </unit>
-    <unit id="shell.nav.songs.dataTitle">
-      <segment>
-        <source>Песни</source>
-        <target>Songs</target>
       </segment>
     </unit>
     <unit id="shell.nav.songs">
@@ -37,22 +19,10 @@
         <target>Songs</target>
       </segment>
     </unit>
-    <unit id="shell.nav.lesson.dataTitle">
-      <segment>
-        <source>Урок</source>
-        <target>Lesson</target>
-      </segment>
-    </unit>
     <unit id="shell.nav.lesson">
       <segment>
-        <source>Урок</source>
-        <target>Lesson</target>
-      </segment>
-    </unit>
-    <unit id="shell.nav.sermons.dataTitle">
-      <segment>
-        <source>Проповеди</source>
-        <target>Sermons</target>
+        <source>Съботен урок</source>
+        <target>Sabbath Lesson</target>
       </segment>
     </unit>
     <unit id="shell.nav.sermons">
@@ -61,10 +31,22 @@
         <target>Sermons</target>
       </segment>
     </unit>
-    <unit id="shell.nav.blog.dataTitle">
+    <unit id="shell.nav.resources">
       <segment>
-        <source>Блог</source>
-        <target>Blog</target>
+        <source>Ресурси</source>
+        <target>Resources</target>
+      </segment>
+    </unit>
+    <unit id="shell.nav.label">
+      <segment>
+        <source>Основна навигация</source>
+        <target>Main navigation</target>
+      </segment>
+    </unit>
+    <unit id="shell.nav.toggle">
+      <segment>
+        <source>Меню</source>
+        <target>Menu</target>
       </segment>
     </unit>
     <unit id="shell.nav.blog">
@@ -1961,18 +1943,6 @@
       <segment>
         <source>Тема</source>
         <target>Theme</target>
-      </segment>
-    </unit>
-    <unit id="theme.modal.title">
-      <segment>
-        <source>Тема</source>
-        <target>Theme</target>
-      </segment>
-    </unit>
-    <unit id="theme.intro">
-      <segment>
-        <source>Задайте нова тема по подразбиране</source>
-        <target>Set a new default theme</target>
       </segment>
     </unit>
     <unit id="theme.mode.system">

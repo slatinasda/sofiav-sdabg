@@ -1,0 +1,128 @@
+<div id="header" class="sticky-top">
+  <div class="header">
+    <div class="header-inner container">
+      <div class="header-brand">
+        <a
+          routerLink="/"
+          class="header-brand-text"
+          title="Начало"
+          i18n-title="@@shell.homeTitle"
+          (click)="hideMobileMenu()"
+        >
+          <h1 class="h5">
+            <img [src]="headerLogoSrc" class="header-logo" [alt]="churchFamilyName" />
+          </h1>
+        </a>
+        <div class="header-divider"></div>
+        <div class="header-slogan">{{ churchPlaceName }}</div>
+      </div>
+
+      <nav
+        class="site-nav d-none d-xl-block"
+        aria-label="Основна навигация"
+        i18n-aria-label="@@shell.nav.label"
+      >
+        <ul class="site-nav__list">
+          <ng-container *ngFor="let entry of nav; trackBy: trackEntry">
+            <li
+              *ngIf="isGroup(entry)"
+              ngbDropdown
+              class="site-nav__item site-nav__dropdown"
+              [class.is-active]="isGroupActive(entry)"
+            >
+              <button ngbDropdownToggle type="button" class="site-nav__link">
+                {{ entry.label }}
+              </button>
+              <div ngbDropdownMenu class="site-nav__menu">
+                <a
+                  *ngFor="let child of entry.children; trackBy: trackEntry"
+                  ngbDropdownItem
+                  class="site-nav__menu-item"
+                  [class.is-active]="isLeafActive(child)"
+                  [routerLink]="child.link"
+                  [attr.aria-current]="isLeafActive(child) ? 'page' : null"
+                  >{{ child.label }}</a
+                >
+              </div>
+            </li>
+            <li
+              *ngIf="isLeaf(entry)"
+              class="site-nav__item"
+              [class.is-active]="isLeafActive(entry)"
+            >
+              <a
+                class="site-nav__link"
+                [routerLink]="entry.link"
+                [attr.aria-current]="isLeafActive(entry) ? 'page' : null"
+                >{{ entry.label }}</a
+              >
+            </li>
+          </ng-container>
+        </ul>
+      </nav>
+
+      <div class="header-actions d-none d-xl-flex">
+        <app-site-preferences></app-site-preferences>
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-link btn-icon header-btn d-xl-none"
+        aria-controls="mobile-menu"
+        [attr.aria-expanded]="mobileMenuOpen()"
+        aria-label="Меню"
+        i18n-aria-label="@@shell.nav.toggle"
+        (click)="toggleMobileMenu()"
+      >
+        <i class="fa" [class.fa-bars]="!mobileMenuOpen()" [class.fa-times]="mobileMenuOpen()"></i>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="mobile-menu d-xl-none" [ngbCollapse]="!mobileMenuOpen()">
+      <nav class="container" aria-label="Основна навигация" i18n-aria-label="@@shell.nav.label">
+        <ul class="mobile-menu__list">
+          <ng-container *ngFor="let entry of nav; trackBy: trackEntry">
+            <li *ngIf="isGroup(entry)">
+              <button
+                type="button"
+                class="mobile-menu__link mobile-menu__group"
+                [class.is-active]="isGroupActive(entry)"
+                [attr.aria-expanded]="isGroupExpanded(entry)"
+                (click)="toggleGroup(entry)"
+              >
+                {{ entry.label }}
+                <i class="fa fa-chevron-down mobile-menu__chevron" aria-hidden="true"></i>
+              </button>
+              <ul *ngIf="isGroupExpanded(entry)" class="mobile-menu__sublist">
+                <li *ngFor="let child of entry.children; trackBy: trackEntry">
+                  <a
+                    class="mobile-menu__link"
+                    [class.is-active]="isLeafActive(child)"
+                    [routerLink]="child.link"
+                    [attr.aria-current]="isLeafActive(child) ? 'page' : null"
+                    (click)="hideMobileMenu()"
+                    >{{ child.label }}</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li *ngIf="isLeaf(entry)">
+              <a
+                class="mobile-menu__link"
+                [class.is-active]="isLeafActive(entry)"
+                [routerLink]="entry.link"
+                [attr.aria-current]="isLeafActive(entry) ? 'page' : null"
+                (click)="hideMobileMenu()"
+                >{{ entry.label }}</a
+              >
+            </li>
+          </ng-container>
+        </ul>
+        <div class="mobile-menu__prefs">
+          <app-site-preferences variant="drawer"></app-site-preferences>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <app-route-progress></app-route-progress>
+</div>

@@ -1,0 +1,99 @@
+<div *ngIf="variant() === 'pill'; else drawer" class="prefs-pill">
+  <div ngbDropdown placement="bottom-end" class="prefs-lang">
+    <button
+      ngbDropdownToggle
+      type="button"
+      class="prefs-btn prefs-btn--lang"
+      i18n-aria-label="@@shell.languageSwitcher.label"
+      aria-label="Избор на език"
+    >
+      <i class="fa fa-globe" aria-hidden="true"></i>
+      <span class="prefs-code" [attr.title]="languageNames[currentLocale]">{{
+        currentLocale.toUpperCase()
+      }}</span>
+    </button>
+    <div ngbDropdownMenu class="prefs-menu">
+      <ng-container *ngFor="let locale of locales">
+        <span
+          *ngIf="locale === currentLocale"
+          class="dropdown-item prefs-menu__item is-active"
+          aria-current="true"
+          [attr.lang]="locale"
+        >
+          {{ languageNames[locale] }}
+          <i class="fa fa-check ms-auto" aria-hidden="true"></i>
+        </span>
+        <a
+          *ngIf="locale !== currentLocale"
+          ngbDropdownItem
+          class="prefs-menu__item"
+          [href]="hrefFor(locale)"
+          [attr.hreflang]="locale"
+          [attr.lang]="locale"
+        >
+          {{ languageNames[locale] }}
+        </a>
+      </ng-container>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="prefs-btn prefs-btn--theme"
+    (click)="cycleTheme()"
+    [attr.title]="currentMode().label"
+    [attr.aria-label]="currentMode().label"
+  >
+    <i class="fa" [ngClass]="currentMode().icon" aria-hidden="true"></i>
+  </button>
+
+  <div class="prefs-toast" role="status" aria-live="polite">
+    <span *ngIf="toast() as message">{{ message }}</span>
+  </div>
+</div>
+
+<ng-template #drawer>
+  <div class="prefs-drawer">
+    <div
+      class="prefs-seg"
+      role="group"
+      i18n-aria-label="@@shell.languageSwitcher.label"
+      aria-label="Избор на език"
+    >
+      <ng-container *ngFor="let locale of locales">
+        <span
+          *ngIf="locale === currentLocale"
+          class="prefs-seg__item is-active"
+          aria-current="true"
+          [attr.lang]="locale"
+        >
+          {{ languageNames[locale] }}
+        </span>
+        <a
+          *ngIf="locale !== currentLocale"
+          class="prefs-seg__item"
+          [href]="hrefFor(locale)"
+          [attr.hreflang]="locale"
+          [attr.lang]="locale"
+        >
+          {{ languageNames[locale] }}
+        </a>
+      </ng-container>
+    </div>
+
+    <div class="prefs-seg" role="group" i18n-aria-label="@@theme.button.title" aria-label="Тема">
+      <button
+        *ngFor="let mode of themeModes"
+        type="button"
+        class="prefs-seg__item prefs-seg__item--icon"
+        [class.is-active]="currentMode().value === mode.value"
+        [attr.aria-pressed]="currentMode().value === mode.value"
+        [attr.title]="mode.label"
+        [attr.aria-label]="mode.label"
+        (click)="setTheme(mode)"
+      >
+        <i class="fa" [ngClass]="mode.icon" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</ng-template>

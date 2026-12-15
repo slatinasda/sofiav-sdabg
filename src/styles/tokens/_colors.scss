@@ -3,6 +3,8 @@ $ui-brand-primary: #55a79a;
 $ui-brand-primary-invert: #44857b;
 $ui-brand-accent-light: #7cbfb4;
 $ui-brand-accent-lighter: #a3d3cb;
+// Brand teal for text/links on light surfaces (>= 4.5:1 on white and on $ui-surface-sunk).
+$ui-brand-text: #37746a;
 
 // Neutrals
 $ui-white: #fff;
@@ -25,7 +27,8 @@ $ui-footer-bg: #292b2c;
 $ui-header-slogan: #888888;
 $ui-header-icon-muted: rgba(78, 78, 78, 0.8);
 $ui-header-icon-muted-hover: rgba(78, 78, 78, 1);
-$ui-navbar-link: rgba(0, 0, 0, 0.7);
+$ui-navbar-link: #495057;
+$ui-navbar-link-hover: #343a40;
 
 // Text
 $ui-text-muted: #495057;
@@ -61,7 +64,3 @@ $ui-dark-border: #5a5a5a;
 $ui-dark-text: #e5e7eb;
 $ui-dark-text-muted: #adb5bd;
 $ui-dark-link: #6fbaad;
-
-// Theme-picker mockup preview swatches (decorative, mimic generic UI content)
-$ui-preview-pill-red: #ff6b81;
-$ui-preview-pill-green: #2ecc71;

@@ -1,0 +1,328 @@
+@use '../../../../styles/tokens/colors' as c;
+
+:host {
+  display: block;
+}
+
+// Rules applicable only for screens smaller than 576px
+@media only screen and (max-width: 576px) {
+  .header-logo {
+    width: 100%;
+    height: 40px;
+  }
+}
+
+.header {
+  background: c.$ui-white;
+  padding: 25px 0;
+  border-bottom: 1px solid rgba(c.$ui-brand-primary, 0.6);
+  color: c.$ui-header-text;
+
+  @media (max-width: 575.98px) {
+    padding: 15px 0 !important;
+  }
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+}
+
+.header-brand {
+  margin-right: auto;
+
+  @media (min-width: 768px) {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+.header-brand-text {
+  font-family: 'Rambla', sans-serif;
+  font-weight: bold;
+  line-height: 1em;
+  margin: 0;
+  padding: 0;
+  text-decoration: none;
+
+  h1 {
+    font-weight: 400;
+    margin: 0;
+    padding: 0;
+    line-height: 1em;
+    font-family: 'Rambla', sans-serif;
+  }
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+.header-slogan {
+  display: none;
+  color: c.$ui-header-slogan;
+}
+
+.header-divider {
+  display: none;
+  width: 20px;
+  height: 40px;
+  margin-left: 14px;
+  position: relative;
+
+  &::after {
+    content: '';
+    width: 1px;
+    height: 100%;
+    background: c.$ui-border-light;
+    position: absolute;
+  }
+}
+
+.header-actions,
+.mobile-menu__prefs {
+  color: c.$ui-navbar-link;
+}
+
+.header-actions {
+  align-items: center;
+  margin-left: 0.5rem;
+  padding-left: 1rem;
+  border-left: 1px solid c.$ui-border-light;
+}
+
+// The content column is only 6/7 of the viewport, so the place name needs a wide screen.
+@media (min-width: 1500px) {
+  .header-slogan,
+  .header-divider {
+    display: block;
+  }
+}
+
+// ---- Desktop navigation ----
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__item {
+  position: relative;
+}
+
+.site-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.65rem 0.75rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: c.$ui-navbar-link;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background: c.$ui-surface-sunk;
+    color: c.$ui-navbar-link-hover;
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid c.$ui-brand-primary;
+    outline-offset: 2px;
+  }
+
+  // Tighter between 1200 and 1400px, where the 6/7 content column is narrowest.
+  @media (max-width: 1399.98px) {
+    padding: 0.65rem 0.55rem;
+    font-size: 0.9rem;
+  }
+
+  // ngbDropdownToggle's caret, quieter
+  &.dropdown-toggle::after {
+    opacity: 0.6;
+  }
+}
+
+// Current section: brand colour + underline
+.site-nav__item.is-active > .site-nav__link {
+  color: c.$ui-brand-text;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0.55rem;
+    right: 0.55rem;
+    bottom: -0.55rem;
+    height: 3px;
+    border-radius: 2px;
+    background: c.$ui-brand-primary;
+  }
+}
+
+.site-nav__menu {
+  min-width: 13rem;
+  padding: 0.4rem;
+  border-radius: 0.6rem;
+  box-shadow: 0 12px 32px rgba(c.$ui-black, 0.14);
+}
+
+.site-nav__menu-item {
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.4rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: c.$ui-navbar-link;
+
+  &:hover {
+    background: c.$ui-surface-sunk;
+    color: c.$ui-navbar-link-hover;
+  }
+
+  &.is-active {
+    color: c.$ui-brand-text;
+    background: c.$ui-surface-sunk;
+  }
+}
+
+// ---- Mobile menu ----
+.mobile-menu {
+  margin-top: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid c.$ui-border-light;
+}
+
+.mobile-menu__list,
+.mobile-menu__sublist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mobile-menu__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: c.$ui-navbar-link;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background: c.$ui-surface-sunk;
+    color: c.$ui-navbar-link-hover;
+    text-decoration: none;
+  }
+
+  &.is-active {
+    background: c.$ui-surface-sunk;
+    color: c.$ui-brand-text;
+  }
+}
+
+.mobile-menu__group.is-active {
+  background: transparent;
+}
+
+.mobile-menu__sublist .mobile-menu__link {
+  padding-left: 1.6rem;
+  font-weight: 500;
+}
+
+.mobile-menu__chevron {
+  font-size: 0.75rem;
+  opacity: 0.6;
+  transition: transform 0.15s;
+}
+
+.mobile-menu__group[aria-expanded='true'] .mobile-menu__chevron {
+  transform: rotate(180deg);
+}
+
+.mobile-menu__prefs {
+  display: flex;
+  margin-top: 0.5rem;
+  padding: 0.75rem 0.25rem 0.25rem;
+  border-top: 1px solid c.$ui-border-light;
+}
+
+:host-context([data-bs-theme='dark']) {
+  .header {
+    background: c.$ui-dark-bg;
+    color: c.$ui-dark-text;
+  }
+
+  .header-divider::after {
+    background: c.$ui-dark-border;
+  }
+
+  .header-actions,
+  .mobile-menu,
+  .mobile-menu__prefs {
+    border-color: c.$ui-dark-border;
+  }
+
+  .header-actions,
+  .mobile-menu__prefs,
+  .site-nav__link,
+  .site-nav__menu-item,
+  .mobile-menu__link {
+    color: c.$ui-dark-text;
+  }
+
+  .site-nav__link:hover,
+  .mobile-menu__link:hover {
+    background: c.$ui-dark-surface;
+    color: c.$ui-white;
+  }
+
+  .site-nav__item.is-active > .site-nav__link,
+  .mobile-menu__link.is-active,
+  .site-nav__menu-item.is-active {
+    color: c.$ui-dark-link;
+  }
+
+  .mobile-menu__link.is-active,
+  .site-nav__menu-item.is-active {
+    background: c.$ui-dark-surface;
+  }
+
+  .mobile-menu__group.is-active {
+    background: transparent;
+  }
+
+  .site-nav__menu-item:hover {
+    background: c.$ui-dark-surface;
+  }
+
+  .header-slogan {
+    color: c.$ui-dark-text-muted;
+  }
+}
+
+// Named so the header stays in place while the page content cross-fades on navigation.
+#header {
+  view-transition-name: site-header;
+}

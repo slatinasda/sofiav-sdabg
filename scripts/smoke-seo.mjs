@@ -25,13 +25,13 @@ const PRERENDERED_ROUTES = [
     url: '/',
     lang: 'bg',
     titlePart: 'Адвентна църква',
-    navText: 'Начало',
+    navText: 'Вярвания',
   },
   {
     url: '/en/',
     lang: 'en',
     titlePart: 'Seventh-day Adventist Church',
-    navText: 'Home',
+    navText: 'Beliefs',
   },
   {
     url: '/beliefs/god',
@@ -101,9 +101,14 @@ const NAVIGATION_CYCLES = [
     homePath: '/',
     steps: [
       { label: 'Вярвания', expectedPath: '/beliefs/god', expectedText: 'Божието слово' },
-      { label: 'Песни', expectedPath: '/songbook', expectedText: 'Църковни песни' },
       {
-        label: 'Урок',
+        label: 'Песни',
+        group: 'Ресурси',
+        expectedPath: '/songbook',
+        expectedText: 'Църковни песни',
+      },
+      {
+        label: 'Съботен урок',
         optional: true,
         expectedPathPrefix: '/sabbath-school/',
       },
@@ -115,9 +120,14 @@ const NAVIGATION_CYCLES = [
     homePath: '/en/',
     steps: [
       { label: 'Beliefs', expectedPath: '/en/beliefs/god', expectedText: 'The Holy Scriptures' },
-      { label: 'Songs', expectedPath: '/en/songbook', expectedText: 'Church songs' },
       {
-        label: 'Lesson',
+        label: 'Songs',
+        group: 'Resources',
+        expectedPath: '/en/songbook',
+        expectedText: 'Church songs',
+      },
+      {
+        label: 'Sabbath Lesson',
         optional: true,
         expectedPathPrefix: '/en/sabbath-school/',
       },
@@ -300,7 +310,7 @@ async function verifyPrerenderedRoutes(page, baseUrl, checker) {
     );
     const title = await page.title();
     checker.assert(title.includes(route.titlePart), `${route.url}: unexpected title: ${title}`);
-    const nav = (await page.locator('.navbar').first().textContent()) ?? '';
+    const nav = (await page.locator('.site-nav').first().textContent()) ?? '';
     checker.assert(
       nav.includes(route.navText),
       `${route.url}: expected nav text: ${route.navText}`,
@@ -317,7 +327,8 @@ async function verifyPrerenderedRoutes(page, baseUrl, checker) {
 async function switchLanguage(page, baseUrl, testCase, checker) {
   const [fromPath, targetLocale, targetPath, expectedTargetText] = testCase;
   await openPage(page, baseUrl, fromPath);
-  const link = page.locator(`.language-switcher a[hreflang="${targetLocale}"]`).first();
+  await page.locator('.prefs-lang button').first().click();
+  const link = page.locator(`.prefs-menu a[hreflang="${targetLocale}"]`).first();
   checker.assert(
     (await link.count()) === 1,
     `${fromPath}: language switcher missing ${targetLocale} link`,
@@ -344,7 +355,15 @@ async function verifyLanguageSwitches(page, baseUrl, checker) {
 }
 
 async function clickNavigation(page, step, checker) {
-  const link = page.locator('.navbar a.nav-link', { hasText: step.label }).first();
+  if (step.group) {
+    // Items inside a dropdown group are only clickable once the group is open.
+    await page.locator('.site-nav button.site-nav__link', { hasText: step.group }).first().click();
+  }
+  const link = page
+    .locator('.site-nav a.site-nav__link, .site-nav a.site-nav__menu-item', {
+      hasText: step.label,
+    })
+    .first();
   if (step.optional) {
     if (!(await link.count())) {
       return;
