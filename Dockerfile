@@ -1,4 +1,4 @@
-FROM node:24
+FROM node:24 AS build
 
 WORKDIR /usr/src/app
 
@@ -8,7 +8,19 @@ RUN npm ci
 
 RUN npx playwright install --with-deps chromium
 
-# COPY source destination
 COPY . .
 
-CMD ["npm", "start"]
+ARG SITE_URL
+RUN npm run build
+
+FROM nginx:stable-alpine AS runtime
+
+RUN mkdir -p /var/cache/nginx/youtube-feed \
+    && chown -R nginx:nginx /var/cache/nginx
+
+COPY nginx/default.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /usr/src/app/dist/sofiav-sdabg/browser /usr/share/nginx/html
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]

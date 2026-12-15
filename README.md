@@ -26,8 +26,7 @@ To include posts locally, clone that repository into a `blog-content` folder in 
 git clone https://github.com/slatinasda/sofiav-sdabg-blogposts blog-content
 ```
 
-The build reads posts from `blog-content/posts`. Without a `blog-content` checkout, the blog simply
-builds empty.
+The build reads posts from `blog-content/posts`. Without a `blog-content` checkout, the blog builds empty.
 
 ## Development server
 
@@ -47,58 +46,15 @@ To serve an existing `dist/` build without rebuilding or watching, run `npm run 
 npm run build
 ```
 
-Serve the contents of `dist/sofiav-sdabg/browser` from any static file server.
-
-Prerendered routes are real directories with their own `index.html`; routes rendered on the client and unknown URLs must fall back to `index.csr.html`. See `example.htaccess` for an Apache configuration.
-
-The API endpoints used by the application are hosted here:
-
-https://github.com/slatinasda/sofiav-sdabg-api
+The build writes static files to `dist/sofiav-sdabg/browser`. Site-wide production settings live in `src/site.config.json` and can be overridden at build time with environment variables. Nginx serves the output using `nginx/default.conf`.
 
 ## Running from Docker
 
-Build the image:
+The Dockerfile builds the Angular app and serves it with nginx.
 
 ```
-docker build -t sdabg.net/sofiav-app .
+docker build -t sofiav-sdabg .
+docker run -it --rm -p 8080:80 sofiav-sdabg
 ```
 
-Run the development server from the image:
-
-```
-docker run -it --rm -p 4200:4200 sdabg.net/sofiav-app
-```
-
-## Create a production build from docker
-
-1. Build the image:
-
-    ```
-    docker build -t sdabg.net/sofiav-app .
-    ```
-
-2. Run the build command in a new container:
-
-    ```
-    docker run -it sdabg.net/sofiav-app npm run build
-    ```
-
-3. Get the ID of the latest container
-
-    ```
-    docker ps -alq
-    ```
-
-4. Copy the `dist` folder from the latest container in which the project was built to the `host`
-
-    ```
-    docker cp $(docker ps -alq):/usr/src/app/dist ./
-    ```
-
-5. Remove the container which was used to build the project
-
-    ```
-    docker rm $(docker ps -alq)
-    ```
-
-The production build is now located in the `dist` folder on the host.
+Open `http://localhost:8080/` for Bulgarian and `http://localhost:8080/en/` for English.

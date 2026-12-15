@@ -2,8 +2,9 @@
 
 /**
  * Playwright smoke test over dist/sofiav-sdabg/browser.
- * Serves the production output with the same fallback behaviour as example.htaccess,
- * mocks external APIs, and checks localized prerendered + client-rendered routes.
+ * Serves the production output with the same fallback behaviour as the nginx
+ * configuration, mocks external APIs and the YouTube feed, and checks localized
+ * prerendered + client-rendered routes.
  */
 
 import fs from 'node:fs';
@@ -17,8 +18,12 @@ import {
   sendText,
 } from './lib/static-server.mjs';
 
-const root = path.resolve('dist/sofiav-sdabg/browser');
-const htaccessPath = path.resolve('example.htaccess');
+const YOUTUBE_FEED_PATH = '/yt/feed.xml';
+const YOUTUBE_CHANNEL_ID = 'UCJGsHxYVN2cwmA9ds13vmyw';
+const YOUTUBE_CHANNEL_URL = `https://www.youtube.com/channel/${YOUTUBE_CHANNEL_ID}`;
+const SABBATH_SCHOOL_API_URL = 'https://sabbath-school.adventech.io/api/v2';
+const BG_CSR_SHELL_PATH = '/index.csr.html';
+const EN_CSR_SHELL_PATH = '/en/index.csr.html';
 
 const PRERENDERED_ROUTES = [
   {
@@ -170,6 +175,17 @@ const CLIENT_ROUTES = [
   },
 ];
 
+const root = path.resolve('dist/sofiav-sdabg/browser');
+const nginxConfigPath = path.resolve('nginx/default.conf');
+const EMPTY_YOUTUBE_FEED = `<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+  <title>Mock channel</title>
+  <author>
+    <name>Mock channel</name>
+    <uri>${YOUTUBE_CHANNEL_URL}</uri>
+  </author>
+</feed>`;
+
 function createChecker() {
   const errors = [];
   const fail = (message) => errors.push(message);
@@ -222,25 +238,26 @@ function mockSabbathSchoolResponse(url) {
 }
 
 async function mockExternalRequest(route, baseUrl) {
-  const url = route.request().url();
-  if (url.startsWith(baseUrl)) {
-    return route.continue();
-  }
+  const url = new URL(route.request().url());
 
-  if (url.includes('sabbath-school.adventech.io/api/v2')) {
+  if (url.pathname === YOUTUBE_FEED_PATH) {
     return route.fulfill({
       status: 200,
-      contentType: 'application/json',
-      body: mockSabbathSchoolResponse(url),
+      contentType: 'application/atom+xml; charset=utf-8',
+      body: EMPTY_YOUTUBE_FEED,
     });
   }
 
-  if (url.includes('/api/youtube_feed.php')) {
-    return route.fulfill({ status: 200, contentType: 'application/json', body: '[]' });
+  if (url.origin === baseUrl) {
+    return route.continue();
   }
 
-  if (url.includes('/api/next_live_stream.php')) {
-    return route.fulfill({ status: 200, contentType: 'application/json', body: 'null' });
+  if (url.href.startsWith(SABBATH_SCHOOL_API_URL)) {
+    return route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: mockSabbathSchoolResponse(url.href),
+    });
   }
 
   return route.fulfill({ status: 204, body: '' });
@@ -265,15 +282,24 @@ async function expectText(page, text, url, checker) {
   }
 }
 
-function verifyHtaccess(checker) {
-  const htaccess = fs.existsSync(htaccessPath) ? fs.readFileSync(htaccessPath, 'utf8') : '';
+function verifyNginxConfig(checker) {
+  const config = fs.existsSync(nginxConfigPath) ? fs.readFileSync(nginxConfigPath, 'utf8') : '';
   checker.assert(
-    htaccess.includes('RewriteRule ^en(/.*)?$ /en/index.csr.html [L]'),
-    'example.htaccess is missing the EN CSR fallback rule',
+    config.includes(`location = ${YOUTUBE_FEED_PATH}`),
+    'nginx config is missing the YouTube feed proxy location',
   );
   checker.assert(
-    htaccess.includes('RewriteRule ^ /index.csr.html'),
-    'example.htaccess is missing the BG CSR fallback rule',
+    config.includes(YOUTUBE_CHANNEL_ID),
+    'nginx config is missing the YouTube channel ID',
+  );
+  checker.assert(
+    config.includes(EN_CSR_SHELL_PATH),
+    'nginx config is missing the EN CSR fallback',
+  );
+  checker.assert(config.includes(BG_CSR_SHELL_PATH), 'nginx config is missing the BG CSR fallback');
+  checker.assert(
+    !fs.existsSync(path.resolve('example.htaccess')),
+    'example.htaccess must be removed',
   );
 }
 
@@ -298,16 +324,7 @@ async function verifyBibleLinks(page, route, checker) {
 
 async function verifyPrerenderedRoutes(page, baseUrl, checker) {
   for (const route of PRERENDERED_ROUTES) {
-    const response = await openPage(page, baseUrl, route.url);
-    checker.assert(
-      response.status() === 200,
-      `${route.url}: expected 200, got ${response.status()}`,
-    );
-    const lang = await page.locator('html').getAttribute('lang');
-    checker.assert(
-      lang === route.lang,
-      `${route.url}: expected html lang ${route.lang}, got ${lang}`,
-    );
+    await openVerifiedRoute(page, baseUrl, route, checker);
     const title = await page.title();
     checker.assert(title.includes(route.titlePart), `${route.url}: unexpected title: ${title}`);
     const nav = (await page.locator('.site-nav').first().textContent()) ?? '';
@@ -387,22 +404,27 @@ async function verifyNavigationCycles(page, baseUrl, checker) {
   }
 }
 
+async function openVerifiedRoute(page, baseUrl, route, checker) {
+  const response = await openPage(page, baseUrl, route.url);
+  checker.assert(
+    response.status() === 200,
+    `${route.url}: expected 200, got ${response.status()}`,
+  );
+  const lang = await page.locator('html').getAttribute('lang');
+  checker.assert(
+    lang === route.lang,
+    `${route.url}: expected html lang ${route.lang}, got ${lang}`,
+  );
+  return response;
+}
+
 async function verifyClientRoutes(page, baseUrl, checker) {
   for (const route of CLIENT_ROUTES) {
-    const response = await openPage(page, baseUrl, route.url);
-    checker.assert(
-      response.status() === 200,
-      `${route.url}: expected 200, got ${response.status()}`,
-    );
+    const response = await openVerifiedRoute(page, baseUrl, route, checker);
     const shell = await response.text();
     checker.assert(
       shell.includes('data-i18n-csr-head'),
       `${route.url}: missing localized CSR fallback head`,
-    );
-    const lang = await page.locator('html').getAttribute('lang');
-    checker.assert(
-      lang === route.lang,
-      `${route.url}: expected html lang ${route.lang}, got ${lang}`,
     );
     await expectText(page, route.expectedText, route.url, checker);
   }
@@ -417,7 +439,7 @@ async function main() {
 
   const checker = createChecker();
   const pageErrors = [];
-  verifyHtaccess(checker);
+  verifyNginxConfig(checker);
 
   const server = createServer();
   await new Promise((resolve) => server.listen(0, resolve));
