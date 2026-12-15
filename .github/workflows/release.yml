@@ -15,10 +15,12 @@ jobs:
       - name: Checkout app
         uses: actions/checkout@v6
 
-      - name: Checkout blog content
+      - name: Checkout latest blog content
         uses: actions/checkout@v6
         with:
           repository: slatinasda/sofiav-sdabg-blogposts
+          ref: main
+          fetch-depth: 1
           path: blog-content
 
       - uses: actions/setup-node@v6
@@ -42,8 +44,13 @@ jobs:
           cd dist/sofiav-sdabg/browser
           zip -r "${GITHUB_WORKSPACE}/sofiav-sdabg-${GITHUB_REF_NAME}.zip" .
 
+      - name: Generate SHA256 checksum
+        run: sha256sum "sofiav-sdabg-${GITHUB_REF_NAME}.zip" > "sofiav-sdabg-${GITHUB_REF_NAME}.zip.sha256"
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          files: sofiav-sdabg-${{ github.ref_name }}.zip
+          files: |
+            sofiav-sdabg-${{ github.ref_name }}.zip
+            sofiav-sdabg-${{ github.ref_name }}.zip.sha256
           generate_release_notes: true

@@ -50,10 +50,12 @@ jobs:
       - name: Checkout app
         uses: actions/checkout@v6
 
-      - name: Checkout blog content
+      - name: Checkout latest blog content
         uses: actions/checkout@v6
         with:
           repository: slatinasda/sofiav-sdabg-blogposts
+          ref: main
+          fetch-depth: 1
           path: blog-content
 
       - name: Set up Node
