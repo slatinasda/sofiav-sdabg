@@ -8,7 +8,7 @@
   justify-content: stretch;
 
   &__content {
-    width: calc(100vw / 7 * 6 - 0.01px);
+    width: calc(100% / 7 * 6 - 0.01px);
     z-index: 2;
     position: relative;
     overflow: visible;
@@ -21,7 +21,7 @@
   }
 
   &__sabbath {
-    width: calc(100vw / 7 * 1 - 0.01px);
+    width: calc(100% / 7 - 0.01px);
     background-color: c.$ui-surface-light;
     min-height: 100vh;
     z-index: 1;

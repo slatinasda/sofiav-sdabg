@@ -4,3 +4,9 @@
 @use 'styles/brand/theme';
 @use 'styles/partials/swipe-indicator';
 @use 'styles/partials/motion';
+
+// Reserve space for the scrollbar on every page so the centred content
+// doesn't shift sideways between short and long pages.
+html {
+  scrollbar-gutter: stable;
+}
