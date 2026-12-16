@@ -20,12 +20,12 @@
 
         <div
           *ngFor="let churchService of agenda.churchServiceAgenda; trackBy: trackByIndex"
-          class="row mb-3"
+          class="schedule-item d-flex align-items-start mb-3"
         >
-          <div class="col-2 col-md-1 text-center">
+          <div class="schedule-icon text-center">
             <i class="{{ churchService.icon }} text-primary icon-2x" aria-hidden="true"></i>
           </div>
-          <div class="col-10 col-md-11 text-grey">
+          <div class="flex-grow-1 text-grey">
             <h4 class="fw-bold text-white text-uppercase">{{ churchService.day }}</h4>
             <p>
               <span *ngIf="churchService.link as link"
