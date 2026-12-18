@@ -47,6 +47,7 @@ import { wrapBibleSections } from './bible-sections';
 import { wrapScrollableContent } from './reader-content';
 import { resolveAppLocale } from '../../i18n/locale';
 import type { AppLocale } from '../../i18n/locale';
+import { injectScrollDockVisibility } from '../../shared/scroll-dock-visibility';
 import { scrollToTop } from '../../shared/scroll-to-top';
 
 const PREFERRED_BIBLE_TRANSLATIONS: Record<AppLocale, string> = {
@@ -108,6 +109,10 @@ export class SabbathSchoolReadComponent implements OnInit, OnDestroy {
   audioOpen = false;
   audioMinimized = false;
 
+  // Auto-hide on scroll down; returns on scroll up.
+  private readonly dockVisibility = injectScrollDockVisibility();
+  readonly dockHidden = this.dockVisibility.hidden;
+
   bibleData: BibleTranslation[] = [];
   bibleModalOpen = false;
   selectedBibleHtml: SafeHtml = '';
@@ -155,6 +160,9 @@ export class SabbathSchoolReadComponent implements OnInit, OnDestroy {
       this.hasRoute = true;
       this.routeParams = nextParams;
       this.scrollToTopOnLoad = routeChanged;
+      if (routeChanged) {
+        this.dockVisibility.reset();
+      }
       this.loadData();
       this.cdr.markForCheck();
     });
@@ -373,6 +381,17 @@ export class SabbathSchoolReadComponent implements OnInit, OnDestroy {
     return dayIndex.toString().padStart(2, '0');
   }
 
+  dayRoute(dayIndex: number): string[] {
+    return ['/sabbath-school', this.quarter, 'lessons', this.lessonId, this.slugify(dayIndex + 1)];
+  }
+
+  onDaysDialogClick(event: MouseEvent, dialog: HTMLDialogElement): void {
+    if (event.target !== dialog) {
+      return;
+    }
+    dialog.close();
+  }
+
   onReaderClick(event: MouseEvent): void {
     const target = event.target as HTMLElement;
     const verseLink = target.closest('a.verse');
@@ -445,29 +464,32 @@ export class SabbathSchoolReadComponent implements OnInit, OnDestroy {
     return markdown.replace(/\\n/g, '\n');
   }
 
-  private get currentDayIndex(): number {
-    if (!this.lessonDetail || !this.read) {
+  get currentDayIndex(): number {
+    const lessonDetail = this.lessonDetail;
+    const read = this.read;
+    if (!lessonDetail || !read) {
       return -1;
     }
 
-    return this.lessonDetail.days.findIndex((d) => d.id === this.read!.id);
+    return lessonDetail.days.findIndex((day) => day.id === read.id);
   }
 
-  get prevDayRoute(): any[] | null {
-    const ind = this.currentDayIndex;
-    if (ind > 0) {
-      return ['/sabbath-school', this.quarter, 'lessons', this.lessonId, this.slugify(ind)];
+  get prevDayRoute(): string[] | null {
+    const index = this.currentDayIndex;
+    if (index <= 0) {
+      return null;
     }
 
-    return null;
+    return this.dayRoute(index - 1);
   }
 
-  get nextDayRoute(): any[] | null {
-    const ind = this.currentDayIndex;
-    if (this.lessonDetail && ind >= 0 && ind < this.lessonDetail.days.length - 1) {
-      return ['/sabbath-school', this.quarter, 'lessons', this.lessonId, this.slugify(ind + 2)];
+  get nextDayRoute(): string[] | null {
+    const days = this.lessonDetail?.days;
+    const index = this.currentDayIndex;
+    if (!days || index < 0 || index >= days.length - 1) {
+      return null;
     }
 
-    return null;
+    return this.dayRoute(index + 1);
   }
 }

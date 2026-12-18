@@ -34,8 +34,8 @@ import { Router } from '@angular/router';
   standalone: true,
 })
 export class SwipeNavigateDirective implements OnInit, OnDestroy {
-  @Input() swipePrevRoute: any[] | null = null;
-  @Input() swipeNextRoute: any[] | null = null;
+  @Input() swipePrevRoute: readonly any[] | null = null;
+  @Input() swipeNextRoute: readonly any[] | null = null;
 
   private readonly LOCK_THRESHOLD = 10;
   private readonly TRIGGER_DISTANCE = 70;

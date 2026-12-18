@@ -39,7 +39,7 @@
             <div>
               <a
                 *ngFor="let day of lessonDetail.days; let i = index"
-                [routerLink]="['/sabbath-school', quarter, 'lessons', lessonId, slugify(i + 1)]"
+                [routerLink]="dayRoute(i)"
                 class="d-block py-2 mb-1 ss-day-link"
                 [class.active]="read && day && day.id === read.id"
                 [attr.aria-current]="read && day && day.id === read.id ? 'page' : null"
@@ -158,6 +158,86 @@
     </div>
   </div>
 </div>
+
+<!-- Phone day navigation -->
+<ng-container *ngIf="lessonDetail && read">
+  <nav
+    class="ss-dock"
+    [class.ss-dock--above-audio]="audioOpen && audio.length"
+    [class.ss-dock--hidden]="dockHidden() && !(audioOpen && audio.length)"
+    aria-label="Навигация между дните"
+    i18n-aria-label="@@sabbathSchool.read.dock"
+  >
+    <a
+      [routerLink]="prevDayRoute"
+      class="ss-dock-btn"
+      [class.is-disabled]="!prevDayRoute"
+      [attr.aria-disabled]="prevDayRoute ? null : 'true'"
+    >
+      <i class="fa fa-arrow-left" aria-hidden="true"></i>
+      <span i18n="@@sabbathSchool.read.prev">Предишен</span>
+    </a>
+    <button
+      type="button"
+      class="ss-dock-count pressable"
+      aria-haspopup="dialog"
+      aria-label="Всички дни през седмицата"
+      i18n-aria-label="@@sabbathSchool.read.openDays"
+      (click)="daysDialog.showModal()"
+    >
+      <span>{{ currentDayIndex + 1 }} / {{ lessonDetail.days.length }}</span>
+      <i class="fa fa-chevron-up" aria-hidden="true"></i>
+    </button>
+    <a
+      [routerLink]="nextDayRoute"
+      class="ss-dock-btn ss-dock-btn--next"
+      [class.is-disabled]="!nextDayRoute"
+      [attr.aria-disabled]="nextDayRoute ? null : 'true'"
+    >
+      <span i18n="@@sabbathSchool.read.next">Следващ</span>
+      <i class="fa fa-arrow-right" aria-hidden="true"></i>
+    </a>
+  </nav>
+
+  <dialog
+    #daysDialog
+    class="ss-sheet"
+    aria-label="Тази седмица"
+    i18n-aria-label="@@sabbathSchool.read.daysTitle"
+    (click)="onDaysDialogClick($event, daysDialog)"
+  >
+    <div class="ss-sheet-head">
+      <strong i18n="@@sabbathSchool.read.daysTitle">Тази седмица</strong>
+      <button
+        type="button"
+        class="ss-sheet-close"
+        aria-label="Затвори"
+        i18n-aria-label="@@modal.close"
+        (click)="daysDialog.close()"
+      >
+        <i class="fa fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+    <ol class="ss-sheet-list">
+      <li *ngFor="let day of lessonDetail.days; let i = index">
+        <a
+          class="ss-sheet-item"
+          [class.is-active]="i === currentDayIndex"
+          [attr.aria-current]="i === currentDayIndex ? 'page' : null"
+          [routerLink]="dayRoute(i)"
+          (click)="daysDialog.close()"
+        >
+          <span class="ss-sheet-number">{{ i + 1 }}</span>
+          <span class="ss-sheet-text">
+            <small>{{ moment(day.date, 'DD/MM/YYYY').format('dddd, MMMM DD') }}</small>
+            <span>{{ day.title }}</span>
+          </span>
+          <i *ngIf="i === currentDayIndex" class="fa fa-book-open" aria-hidden="true"></i>
+        </a>
+      </li>
+    </ol>
+  </dialog>
+</ng-container>
 
 <!-- Audio Player -->
 <app-audio-player

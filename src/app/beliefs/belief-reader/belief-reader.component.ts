@@ -22,6 +22,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ReaderSettingsTriggerDirective } from '../../shared/components/reader-settings/reader-settings-trigger.directive';
 import { ReaderSettingsComponent } from '../../shared/components/reader-settings/reader-settings.component';
 import { ReaderSettingsService } from '../../shared/components/reader-settings/reader-settings.service';
+import { injectScrollDockVisibility } from '../../shared/scroll-dock-visibility';
 import { BELIEF_CATEGORIES, BeliefCategory, findBeliefCategoryIndex } from '../beliefs-categories';
 import { StepDirection, TeachingDirective } from '../teaching.directive';
 
@@ -62,6 +63,7 @@ export class BeliefReaderComponent {
   private readonly document = inject(DOCUMENT);
   private readonly injector = inject(Injector);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly dockVisibility = injectScrollDockVisibility();
 
   protected readonly teachings = contentChildren(TeachingDirective);
   private readonly bar = viewChild<ElementRef<HTMLElement>>('bar');
@@ -77,6 +79,7 @@ export class BeliefReaderComponent {
 
   protected readonly listOpen = signal(false);
   protected readonly copied = signal(false);
+  protected readonly dockHidden = this.dockVisibility.hidden;
 
   /** Follows the URL fragment, but updates immediately on step so quick presses accumulate. */
   protected readonly currentIndex = linkedSignal(() => {
@@ -195,6 +198,7 @@ export class BeliefReaderComponent {
     this.direction.set(direction ?? (index >= this.currentIndex() ? 'next' : 'prev'));
     this.currentIndex.set(index);
     this.listOpen.set(false);
+    this.dockVisibility.reset();
     // The first teaching is the default, so it keeps the URL fragment-free.
     const fragment = index === 0 ? undefined : teaching.id;
     void this.router

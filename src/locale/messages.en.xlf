@@ -1891,6 +1891,36 @@
         <target>Reading settings</target>
       </segment>
     </unit>
+    <unit id="sabbathSchool.read.dock">
+      <segment>
+        <source>Навигация между дните</source>
+        <target>Day navigation</target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.read.prev">
+      <segment>
+        <source>Предишен</source>
+        <target>Previous</target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.read.next">
+      <segment>
+        <source>Следващ</source>
+        <target>Next</target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.read.openDays">
+      <segment>
+        <source>Всички дни през седмицата</source>
+        <target>All days this week</target>
+      </segment>
+    </unit>
+    <unit id="sabbathSchool.read.daysTitle">
+      <segment>
+        <source>Тази седмица</source>
+        <target>This week</target>
+      </segment>
+    </unit>
     <unit id="sabbathSchool.bibleModal.title">
       <segment>
         <source>Библейски стихове</source>

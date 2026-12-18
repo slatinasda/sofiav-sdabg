@@ -74,6 +74,7 @@
 <!-- Phone dock -->
 <div
   class="reader__dock"
+  [class.reader__dock--hidden]="dockHidden()"
   role="toolbar"
   aria-label="Навигация между учения"
   i18n-aria-label="@@beliefs.reader.dock"

@@ -525,3 +525,291 @@
 .ss-theme-dark .skeleton {
   background: c.$ui-reader-dark-surface;
 }
+
+// Phone day navigation dock
+app-sabbath-school-read {
+  display: block;
+  // Room for the dock.
+  padding-bottom: 5rem;
+
+  @media (min-width: 768px) {
+    padding-bottom: 0;
+  }
+}
+
+.ss-dock {
+  position: fixed;
+  inset: auto 0 0 0;
+  // Below the audio player; --above-audio lifts it.
+  z-index: 1020;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem calc(0.4rem + env(safe-area-inset-bottom));
+  border-top: 1px solid c.$ui-border-light;
+  background: color-mix(in srgb, #{c.$ui-white} 94%, transparent);
+  backdrop-filter: blur(10px);
+
+  &--above-audio {
+    bottom: var(--audio-player-height, 5rem);
+    padding-bottom: 0.4rem;
+  }
+
+  // Slide away on scroll down; visibility removes it from tab order.
+  transition:
+    transform var(--motion-base) var(--ease-enter),
+    visibility 0s;
+
+  &--hidden {
+    transform: translateY(100%);
+    visibility: hidden;
+    transition:
+      transform var(--motion-base) var(--ease-enter),
+      visibility 0s var(--motion-base);
+  }
+
+  @media (min-width: 768px) {
+    display: none;
+  }
+}
+
+.ss-dock-btn,
+.ss-sheet-item {
+  // Prevent Bootstrap link underlines on button-styled anchors.
+  &,
+  &:hover,
+  &:focus,
+  &:active {
+    text-decoration: none;
+  }
+}
+
+.ss-dock-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid c.$ui-border-light;
+  border-radius: 999px;
+  background: c.$ui-surface-light;
+  color: c.$ui-header-text;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+
+  &:hover:not(.is-disabled) {
+    background: c.$ui-brand-accent-lighter;
+    color: c.$ui-header-text;
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba(c.$ui-brand-primary, 0.45);
+    outline-offset: 2px;
+  }
+
+  &.is-disabled {
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  > i {
+    flex: none;
+  }
+}
+
+.ss-dock-btn--next {
+  border-color: c.$ui-brand-primary-invert;
+  background: c.$ui-brand-primary-invert;
+  color: c.$ui-white;
+
+  &:hover:not(.is-disabled) {
+    border-color: c.$ui-brand-primary;
+    background: c.$ui-brand-primary;
+    color: c.$ui-white;
+  }
+}
+
+.ss-dock-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid c.$ui-border-light;
+  border-radius: 999px;
+  background: transparent;
+  color: c.$ui-header-text;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  > i {
+    font-size: 0.7rem;
+    color: c.$ui-brand-primary-invert;
+  }
+}
+
+// Days list sheet
+.ss-sheet {
+  position: fixed;
+  inset: auto 0 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: 82vh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 1.25rem 1.25rem 0 0;
+  background: c.$ui-white;
+  color: c.$ui-header-text;
+
+  &::backdrop {
+    background: rgba(c.$ui-shadow-color, 0.55);
+  }
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    animation: ss-sheet-in var(--motion-base) var(--ease-enter);
+  }
+
+  // Phone-only, like the dock.
+  @media (min-width: 768px) {
+    display: none !important;
+  }
+}
+
+@keyframes ss-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+.ss-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1rem 0.5rem 1.25rem;
+}
+
+.ss-sheet-close {
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  border-radius: 50%;
+  background: c.$ui-surface-light;
+  color: c.$ui-header-text;
+}
+
+.ss-sheet-list {
+  margin: 0;
+  padding: 0 0.75rem calc(1rem + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  list-style: none;
+}
+
+.ss-sheet-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid c.$ui-border-light;
+  color: c.$ui-header-text;
+  font-size: 1rem;
+  font-weight: 600;
+
+  &.is-active {
+    border-radius: 0.6rem;
+    background: c.$ui-surface-sunk;
+    color: c.$ui-brand-text;
+  }
+
+  > i {
+    color: c.$ui-brand-primary-invert;
+  }
+}
+
+.ss-sheet-number {
+  width: 1.4rem;
+  font-weight: 700;
+  color: c.$ui-text-secondary;
+  font-variant-numeric: tabular-nums;
+}
+
+.ss-sheet-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+
+  small {
+    font-weight: 400;
+    color: c.$ui-text-secondary;
+    text-transform: capitalize;
+  }
+}
+
+[data-bs-theme='dark'] {
+  .ss-dock {
+    border-top-color: c.$ui-dark-border;
+    background: color-mix(in srgb, #{c.$ui-dark-bg} 94%, transparent);
+  }
+
+  .ss-dock-btn:not(.ss-dock-btn--next) {
+    background: c.$ui-dark-surface;
+    border-color: c.$ui-dark-border;
+    color: c.$ui-dark-text;
+
+    &:hover:not(.is-disabled) {
+      background: c.$ui-dark-surface-hover;
+      color: c.$ui-dark-text;
+    }
+  }
+
+  .ss-dock-count {
+    background: c.$ui-dark-surface;
+    border-color: c.$ui-dark-border;
+    color: c.$ui-dark-text;
+
+    > i {
+      color: c.$ui-dark-link;
+    }
+  }
+
+  .ss-sheet {
+    background: c.$ui-dark-bg;
+    color: c.$ui-dark-text;
+  }
+
+  .ss-sheet-close {
+    background: c.$ui-dark-surface;
+    color: c.$ui-dark-text;
+  }
+
+  .ss-sheet-item {
+    color: c.$ui-dark-text;
+    border-bottom-color: c.$ui-dark-border;
+
+    &.is-active {
+      background: c.$ui-dark-surface;
+      color: c.$ui-dark-link;
+    }
+
+    > i {
+      color: c.$ui-dark-link;
+    }
+  }
+
+  .ss-sheet-number,
+  .ss-sheet-text small {
+    color: c.$ui-dark-text-muted;
+  }
+}
