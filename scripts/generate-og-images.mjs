@@ -70,6 +70,7 @@ const icons = {
 
 const bgChurch = getChurchInfo('bg');
 const enChurch = getChurchInfo('en');
+const formatLocation = (church) => `${church.district}, ${church.city}`;
 
 const cards = [
   {
@@ -79,9 +80,9 @@ const cards = [
     photoPosition: '58% center',
     icon: '',
     kicker: 'Добре дошли',
-    title: bgChurch.placeName,
+    title: bgChurch.shortName,
     subtitle: 'Опознайте Исус заедно с нас.',
-    footer: `${bgChurch.city} · ${bgChurch.district}`,
+    footer: formatLocation(bgChurch),
     titleSize: '64px',
     subtitleSize: '30px',
     accent: '#55a79a',
@@ -163,9 +164,9 @@ const cards = [
     photoPosition: '58% center',
     icon: '',
     kicker: 'Welcome',
-    title: enChurch.placeName,
+    title: enChurch.shortName,
     subtitle: 'Get to know Jesus with us.',
-    footer: 'Sofia · Slatina',
+    footer: formatLocation(enChurch),
     titleSize: '64px',
     subtitleSize: '30px',
     accent: '#55a79a',

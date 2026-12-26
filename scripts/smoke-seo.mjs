@@ -32,13 +32,13 @@ const PRERENDERED_ROUTES = [
   {
     url: '/',
     lang: 'bg',
-    titlePart: 'Адвентна църква',
+    titlePart: 'Адвентна Църква Слатина',
     navText: 'Вярвания',
   },
   {
     url: '/en/',
     lang: 'en',
-    titlePart: 'Seventh-day Adventist Church',
+    titlePart: 'Adventist Church Slatina',
     navText: 'Beliefs',
   },
   {

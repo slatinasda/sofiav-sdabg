@@ -27,14 +27,14 @@ export class HomeComponent implements OnInit {
 
   ngOnInit(): void {
     this.seo.setPageMeta({
-      title: $localize`:@@home.seo.title:Адвентна църква в София - Слатина | Богослужения в събота`,
+      title: $localize`:@@home.seo.title:Адвентна Църква Слатина | Богослужения в събота`,
       appendSiteName: false,
       socialTitle: $localize`:@@home.seo.socialTitle:Съботно училище, богослужение и проповеди на живо`,
       description: $localize`:@@home.seo.description:В кв. Слатина, София. Всяка събота: съботно училище и богослужение; през седмицата: проповеди, песни и блог. Заповядайте!`,
       path: '',
       image: getOgImage('default'),
       keywords: [
-        $localize`:@@home.seo.keyword.adventistChurch:адвентна църква София`,
+        $localize`:@@home.seo.keyword.adventistChurch:адвентна църква Слатина`,
         $localize`:@@home.seo.keyword.churchSlatina:църква Слатина`,
         $localize`:@@home.seo.keyword.sabbathSchool:съботно училище`,
         $localize`:@@home.seo.keyword.worshipSofia:богослужение София`,

@@ -345,7 +345,7 @@ export class BlogListComponent implements OnInit {
         $localize`:@@blog.seo.keyword.blog:блог`,
         $localize`:@@blog.seo.keyword.news:църковни новини`,
         $localize`:@@blog.seo.keyword.faithArticles:статии за вярата`,
-        $localize`:@@blog.seo.keyword.adventistChurchSofia:адвентна църква София`,
+        $localize`:@@blog.seo.keyword.adventistChurchSofia:адвентна църква Слатина`,
       ],
     });
     this.seo.setJsonLd(null);

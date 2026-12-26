@@ -23,7 +23,7 @@ const CSR_HEAD_MARKER = 'data-i18n-csr-head';
 const SITE_SEO = {
   bg: {
     htmlLang: 'bg',
-    title: 'Адвентна църква в София - Слатина | Богослужения в събота',
+    title: 'Адвентна Църква Слатина | Богослужения в събота',
     description:
       'В кв. Слатина, София. Всяка събота: съботно училище и богослужение; през седмицата: проповеди, песни и блог. Заповядайте!',
     socialTitle: 'Съботно училище, богослужение и проповеди на живо',
@@ -41,7 +41,7 @@ const SITE_SEO = {
   },
   en: {
     htmlLang: 'en',
-    title: 'Seventh-day Adventist Church in Sofia - Slatina | Saturday Worship',
+    title: 'Adventist Church Slatina | Saturday Worship',
     description:
       'In Slatina, Sofia. Every Saturday: Sabbath School and worship service; during the week: sermons, songs and blog. Join us!',
     socialTitle: 'Sabbath School, worship service and live sermons',

@@ -167,7 +167,7 @@ export class BlogPostComponent implements OnInit {
         post.categoryLabel,
         $localize`:@@blog.post.keyword.blog:блог`,
         $localize`:@@blog.post.keyword.article:статия`,
-        $localize`:@@blog.post.keyword.adventistChurchSofia:адвентна църква София`,
+        $localize`:@@blog.post.keyword.adventistChurchSofia:адвентна църква Слатина`,
       ],
     });
 

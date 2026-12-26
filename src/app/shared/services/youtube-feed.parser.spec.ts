@@ -5,7 +5,7 @@ function buildFeed(entries: string): string {
 <feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
   <title>Mock channel</title>
   <author>
-    <name>Църква София "В" - Слатина</name>
+    <name>Църква Слатина</name>
     <uri>https://www.youtube.com/channel/UCJGsHxYVN2cwmA9ds13vmyw</uri>
   </author>
   ${entries}
@@ -60,7 +60,7 @@ describe('parseYouTubeFeed', () => {
         thumbnail: 'https://i.ytimg.com/vi/video123/hqdefault.jpg',
         description: 'Описание на проповедта',
         published: '2026-12-11T09:00:00+00:00',
-        channelTitle: 'Църква София "В" - Слатина',
+        channelTitle: 'Църква Слатина',
         channelLink: 'https://www.youtube.com/channel/UCJGsHxYVN2cwmA9ds13vmyw',
         channelAvatar: CHANNEL_AVATAR_URL,
       },

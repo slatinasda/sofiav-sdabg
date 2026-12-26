@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/slatinasda/sofiav-sdabg/actions/workflows/tests.yml/badge.svg)](https://github.com/slatinasda/sofiav-sdabg/actions/workflows/tests.yml)
 
-Website of the Seventh-day Adventist Church in Sofia - Slatina.
+Website of Adventist Church Slatina located in Sofia, Bulgaria.
 
 ## Requirements
 

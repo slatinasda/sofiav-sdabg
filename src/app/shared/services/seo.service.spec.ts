@@ -113,7 +113,7 @@ describe('SeoService', () => {
     });
 
     it('keeps a complete title as-is when appendSiteName is false', () => {
-      const title = 'Адвентна църква в София - Слатина | Богослужения в събота';
+      const title = 'Адвентна Църква Слатина | Богослужения в събота';
 
       service.setPageMeta({
         title,

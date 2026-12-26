@@ -135,7 +135,7 @@ export class VideoArchiveComponent implements OnInit {
         $localize`:@@videoArchive.seo.keyword.sermons:проповеди`,
         $localize`:@@videoArchive.seo.keyword.videoArchive:видео архив`,
         $localize`:@@videoArchive.seo.keyword.worship:богослужение`,
-        $localize`:@@videoArchive.seo.keyword.adventistChurchSofia:адвентна църква София`,
+        $localize`:@@videoArchive.seo.keyword.adventistChurchSofia:адвентна църква Слатина`,
       ],
     });
   }

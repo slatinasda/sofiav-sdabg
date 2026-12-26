@@ -31,7 +31,7 @@ export class HomeHeroComponent {
   private readonly churchInfo = injectChurchInfo();
   protected readonly churchFamilyName = this.churchInfo.familyName;
   protected readonly churchPlaceName = this.churchInfo.placeName;
-  protected readonly churchDistrict = this.churchInfo.district;
+  protected readonly churchCity = this.churchInfo.city;
 
   private readonly destroyRef = inject(DestroyRef);
 
