@@ -3,6 +3,7 @@
  <defs>
   <path id="a" d="m0 0h169.88v169.88h-169.88z"/>
  </defs>
+ <circle cx="84.94" cy="84.94" r="84.94" fill="#ffffff"/>
  <g fill-rule="evenodd">
   <mask id="b" fill="#ffffff">
    <use xlink:href="#a"/>
