@@ -11,17 +11,50 @@
       <hr class="section-content-gap w-50 mx-auto" />
     </div>
     <div class="row text-center">
-      <div class="col-lg-10 offset-lg-1 video-container">
-        <iframe
-          width="560"
-          height="315"
-          [src]="liveStreamEmbedUrl()"
-          title="Предаване на живо"
-          i18n-title="@@live.iframeTitle"
-          frameborder="0"
-          allow="autoplay; encrypted-media; picture-in-picture"
-          allowfullscreen
-        ></iframe>
+      <div class="col-lg-10 offset-lg-1">
+        <ng-container *ngIf="liveStreamEmbedUrl() as embedUrl; else liveFallback">
+          <div class="video-container">
+            <iframe
+              width="560"
+              height="315"
+              [src]="embedUrl"
+              title="Предаване на живо"
+              i18n-title="@@live.iframeTitle"
+              frameborder="0"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </ng-container>
+
+        <ng-template #liveFallback>
+          <div
+            *ngIf="isLoading(); else fallbackCta"
+            class="video-container"
+            aria-hidden="true"
+          ></div>
+          <ng-template #fallbackCta>
+            <a
+              class="live-fallback"
+              [href]="youtubeChannelUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="live-fallback__scrim" aria-hidden="true"></span>
+              <span class="live-fallback__play" aria-hidden="true">
+                <i class="fa-brands fa-youtube"></i>
+              </span>
+              <span class="live-fallback__body">
+                <span class="live-fallback__title" i18n="@@live.fallback.title"
+                  >Гледайте ни в YouTube</span
+                >
+                <span class="live-fallback__subtitle" i18n="@@live.fallback.subtitle"
+                  >Посетете нашия YouTube канал</span
+                >
+              </span>
+            </a>
+          </ng-template>
+        </ng-template>
       </div>
     </div>
   </div>

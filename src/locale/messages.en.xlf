@@ -1783,6 +1783,18 @@
         <target>Live stream</target>
       </segment>
     </unit>
+    <unit id="live.fallback.title">
+      <segment>
+        <source>Гледайте ни в YouTube</source>
+        <target>Watch us on YouTube</target>
+      </segment>
+    </unit>
+    <unit id="live.fallback.subtitle">
+      <segment>
+        <source>Посетете нашия YouTube канал</source>
+        <target>Visit our YouTube channel</target>
+      </segment>
+    </unit>
     <unit id="agenda.fridayEvening">
       <segment>
         <source>Петък вечер</source>
