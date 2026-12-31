@@ -1,5 +1,5 @@
 <div
-  *ngIf="isLoading() || latestVideos().length"
+  *ngIf="isLoading() || hasContent()"
   id="latest-sermons"
   class="bg-op-1 bg-grey-dark py-3 py-lg-6"
 >
@@ -9,13 +9,24 @@
       <h2 class="text-center text-uppercase fw-bold my-0" i18n="@@latestSermons.title">
         Предишни теми
       </h2>
-      <h5 class="text-center fw-light mt-2 mb-0 text-muted" i18n="@@latestSermons.subtitle">
+      <h5
+        *ngIf="!isShowingShorts()"
+        class="text-center fw-light mt-2 mb-0 text-muted"
+        i18n="@@latestSermons.subtitle"
+      >
         Гледайте последните ни проповеди и богослужения
+      </h5>
+      <h5
+        *ngIf="isShowingShorts()"
+        class="text-center fw-light mt-2 mb-0 text-muted"
+        i18n="@@latestSermons.shortsSubtitle"
+      >
+        Гледайте последните ни кратки видеа
       </h5>
       <hr class="section-content-gap w-50 mx-auto" />
     </div>
 
-    <div class="row g-3 g-md-4 justify-content-center">
+    <div *ngIf="!isShowingShorts()" class="row g-3 g-md-4 justify-content-center">
       <div
         *ngFor="let video of latestVideos(); trackBy: trackByIndex"
         class="col-md-4 d-flex align-items-stretch"
@@ -24,13 +35,31 @@
       </div>
     </div>
 
-    <div *ngIf="!isLoading() && latestVideos().length" class="text-center section-action">
+    <div
+      appShortsGridFit
+      *ngIf="isShowingShorts()"
+      class="latest-shorts-grid"
+      [style.--short-columns]="shortColumns()"
+      (capacityChange)="shortCapacity.set($event)"
+    >
+      <app-short-card
+        *ngFor="let short of visibleShorts(); let i = index; trackBy: trackByVideoId"
+        [short]="short"
+        (play)="openShortIndex.set(i)"
+      ></app-short-card>
+    </div>
+
+    <div *ngIf="!isLoading() && hasContent()" class="text-center section-action">
       <a
         routerLink="/video-archive"
+        [queryParams]="isShowingShorts() ? { tab: 'shorts' } : null"
         class="btn btn-primary btn-rounded btn-lg py-lg-3 px-lg-5"
-        i18n="@@latestSermons.all"
-        >Всички проповеди</a
       >
+        <span *ngIf="isShowingShorts()" i18n="@@latestSermons.allShorts">Всички шортове</span>
+        <span *ngIf="!isShowingShorts()" i18n="@@latestSermons.all">Всички проповеди</span>
+      </a>
     </div>
   </div>
 </div>
+
+<app-short-player-dialog *ngIf="isShowingShorts()" [shorts]="shorts()" [(index)]="openShortIndex" />

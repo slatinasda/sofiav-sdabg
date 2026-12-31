@@ -1,1 +1,14 @@
 @use '../section';
+
+// One responsive row of 9:16 Shorts, matching the archive's tile sizes.
+.latest-shorts-grid {
+  --short-columns: 2;
+  display: grid;
+  grid-template-columns: repeat(var(--short-columns), minmax(0, 210px));
+  justify-content: center;
+  gap: 1rem;
+
+  @media (min-width: 768px) {
+    gap: 1.5rem;
+  }
+}

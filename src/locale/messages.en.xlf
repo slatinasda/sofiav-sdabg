@@ -1747,6 +1747,18 @@
         <target> Watch our latest sermons and services </target>
       </segment>
     </unit>
+    <unit id="latestSermons.shortsSubtitle">
+      <segment>
+        <source> Гледайте последните ни кратки видеа </source>
+        <target> Watch our latest short videos </target>
+      </segment>
+    </unit>
+    <unit id="latestSermons.allShorts">
+      <segment>
+        <source>Всички шортове</source>
+        <target>All shorts</target>
+      </segment>
+    </unit>
     <unit id="latestSermons.all">
       <segment>
         <source>Всички проповеди</source>
