@@ -18,6 +18,7 @@ import {
   SABBATH_SCHOOL_API_URL,
   YOUTUBE_FEED_PATH,
 } from './lib/site-config.mjs';
+import { CHURCH_LINKS } from './church-info.mjs';
 import {
   resolveFallbackFile,
   resolveStaticFile,
@@ -25,8 +26,8 @@ import {
   sendText,
 } from './lib/static-server.mjs';
 
-const YOUTUBE_CHANNEL_ID = 'UCJGsHxYVN2cwmA9ds13vmyw';
-const YOUTUBE_CHANNEL_URL = `https://www.youtube.com/channel/${YOUTUBE_CHANNEL_ID}`;
+const YOUTUBE_CHANNEL_URL = CHURCH_LINKS.youtubeChannelUrl;
+const YOUTUBE_CHANNEL_ID = new URL(YOUTUBE_CHANNEL_URL).pathname.split('/').filter(Boolean).pop();
 
 const PRERENDERED_ROUTES = [
   {

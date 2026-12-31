@@ -1,5 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 
+import { CHURCH_LINKS } from '../shared/church-info';
 import { getOgImage, SeoService } from '../shared/services/seo.service';
 import { ChurchAgendaService } from './services/church-agenda.service';
 import { ChurchScheduleComponent } from './church-schedule/church-schedule.component';
@@ -24,6 +25,8 @@ import { LiveStreamComponent } from './live-stream/live-stream.component';
 })
 export class HomeComponent implements OnInit {
   private readonly seo = inject(SeoService);
+
+  protected readonly churchLinks = CHURCH_LINKS;
 
   ngOnInit(): void {
     this.seo.setPageMeta({

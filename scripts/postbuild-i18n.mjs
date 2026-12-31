@@ -8,7 +8,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { getChurchInfo } from './church-info.mjs';
+import { CHURCH_LINKS, getChurchInfo } from './church-info.mjs';
 import { BG_CSR_SHELL_PATH, EN_CSR_SHELL_PATH, SITE_URL } from './lib/site-config.mjs';
 
 const browserDir = path.resolve('dist/sofiav-sdabg/browser');
@@ -60,10 +60,10 @@ const SITE_SEO = {
 };
 
 const SAME_AS_LINKS = [
-  'https://www.youtube.com/channel/UCJGsHxYVN2cwmA9ds13vmyw',
-  'https://x.com/SlatinaChurch',
-  'https://www.facebook.com/AdventistChurchSlatina',
-  'https://github.com/slatinasda/sofiav-sdabg/',
+  CHURCH_LINKS.youtubeChannelUrl,
+  CHURCH_LINKS.xUrl,
+  CHURCH_LINKS.facebookUrl,
+  CHURCH_LINKS.githubUrl,
 ];
 
 function fail(message) {

@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
-import { injectChurchInfo } from './shared/church-info';
+import { CHURCH_LINKS, injectChurchInfo } from './shared/church-info';
 import { SiteHeaderComponent } from './shared/components/site-header/site-header.component';
 import { SeoService } from './shared/services/seo.service';
 
@@ -20,6 +20,7 @@ export class AppComponent {
 
   readonly churchName = this.churchInfo.name;
   readonly churchAbbreviation = this.churchInfo.abbreviation;
+  readonly churchLinks = CHURCH_LINKS;
   readonly logoAlt = `${$localize`:@@shell.logoAlt:Лого`} ${this.churchName}`;
 
   readonly today = Date.now();

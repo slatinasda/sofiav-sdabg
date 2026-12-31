@@ -1,3 +1,5 @@
+import { CHURCH_LINKS } from '../shared/church-info';
+
 export type ArchiveTabId = 'sermons' | 'shorts';
 
 export interface ArchiveTab {
@@ -15,7 +17,7 @@ export const DEFAULT_ARCHIVE_TAB: ArchiveTab = {
   icon: 'fa-video',
   intro: $localize`:@@videoArchive.tab.sermons.intro:Цели проповеди и богослужения от последните събрания.`,
   viewAllLabel: $localize`:@@videoArchive.viewAll:Вижте всички записи`,
-  youtubeUrl: 'https://youtube.com/@slatinasda/videos',
+  youtubeUrl: CHURCH_LINKS.youtubeVideosUrl,
 };
 
 export const ARCHIVE_TABS: readonly ArchiveTab[] = [
@@ -26,7 +28,7 @@ export const ARCHIVE_TABS: readonly ArchiveTab[] = [
     icon: 'fa-mobile-screen-button',
     intro: $localize`:@@videoArchive.tab.shorts.intro:Кратки вертикални клипове, мисли и насърчения за вашия ден.`,
     viewAllLabel: $localize`:@@videoArchive.viewAllShorts:Вижте всички шортове`,
-    youtubeUrl: 'https://youtube.com/@slatinasda/shorts',
+    youtubeUrl: CHURCH_LINKS.youtubeShortsUrl,
   },
 ];
 

@@ -13,10 +13,29 @@ export interface ChurchInfo {
   district: string;
 }
 
-const CHURCH_INFO_BY_LOCALE = churchInfo as Record<AppLocale, ChurchInfo>;
+export interface ChurchLinks {
+  youtubeChannelUrl: string;
+  youtubeVideosUrl: string;
+  youtubeShortsUrl: string;
+  xUrl: string;
+  facebookUrl: string;
+  githubUrl: string;
+  musescoreUrl: string;
+}
+
+interface ChurchInfoData {
+  links: ChurchLinks;
+  bg: ChurchInfo;
+  en: ChurchInfo;
+}
+
+const CHURCH_INFO_DATA = churchInfo as ChurchInfoData;
+
+export const CHURCH_LINKS: ChurchLinks = CHURCH_INFO_DATA.links;
 
 export function getChurchInfo(locale: string | null | undefined = getRuntimeLocale()): ChurchInfo {
-  return CHURCH_INFO_BY_LOCALE[isAppLocale(locale) ? locale : DEFAULT_LOCALE];
+  const localeKey: AppLocale = isAppLocale(locale) ? locale : DEFAULT_LOCALE;
+  return CHURCH_INFO_DATA[localeKey];
 }
 
 export function injectChurchInfo(): ChurchInfo {

@@ -2,7 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { Inject, Injectable, LOCALE_ID } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { AppTitleService } from '../../app-title.service';
-import { ChurchInfo, getChurchInfo } from '../church-info';
+import { CHURCH_LINKS, ChurchInfo, getChurchInfo } from '../church-info';
 import { environment } from '../../../environments/environment';
 import {
   SUPPORTED_LOCALES,
@@ -140,10 +140,10 @@ const RSS_LINK_ATTR = 'data-seo-rss';
 const THEME_COLOR = '#55a79a';
 
 const SAME_AS_LINKS = [
-  'https://www.youtube.com/channel/UCJGsHxYVN2cwmA9ds13vmyw',
-  'https://x.com/SlatinaChurch',
-  'https://www.facebook.com/AdventistChurchSlatina',
-  'https://github.com/slatinasda/sofiav-sdabg/',
+  CHURCH_LINKS.youtubeChannelUrl,
+  CHURCH_LINKS.xUrl,
+  CHURCH_LINKS.facebookUrl,
+  CHURCH_LINKS.githubUrl,
 ];
 
 const IMAGE_MIME_TYPES: Record<string, string> = {

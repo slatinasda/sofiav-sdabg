@@ -1,4 +1,13 @@
 {
+  "links": {
+    "youtubeChannelUrl": "https://www.youtube.com/channel/UCJGsHxYVN2cwmA9ds13vmyw",
+    "youtubeVideosUrl": "https://youtube.com/@slatinasda/videos",
+    "youtubeShortsUrl": "https://youtube.com/@slatinasda/shorts",
+    "xUrl": "https://x.com/SlatinaChurch",
+    "facebookUrl": "https://www.facebook.com/AdventistChurchSlatina",
+    "githubUrl": "https://github.com/slatinasda/sofiav-sdabg/",
+    "musescoreUrl": "https://musescore.com/slatinasda/"
+  },
   "bg": {
     "name": "Адвентна Църква Слатина",
     "shortName": "Църква Слатина",
