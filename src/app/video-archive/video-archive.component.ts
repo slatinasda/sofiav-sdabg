@@ -24,8 +24,8 @@ import {
   ARCHIVE_TABS,
   ArchiveTab,
   ArchiveTabId,
-  DEFAULT_ARCHIVE_TAB,
-  resolveArchiveTab,
+  findArchiveTab,
+  resolvePreferredArchiveTab,
   resolveTabFocusIndex,
 } from './video-archive-tabs';
 
@@ -69,11 +69,13 @@ export class VideoArchiveComponent implements OnInit {
     { requireSync: true },
   );
 
-  protected readonly activeTab = computed(() => resolveArchiveTab(this.tabParam()));
   protected readonly counts = computed<Record<ArchiveTabId, number>>(() => ({
     sermons: this.sermons().length,
     shorts: this.shorts().length,
   }));
+  protected readonly activeTab = computed(
+    () => findArchiveTab(this.tabParam()) ?? resolvePreferredArchiveTab(this.counts()),
+  );
   protected readonly activeCount = computed(() => this.counts()[this.activeTab().id]);
   protected readonly showCounts = computed(() => !this.isLoading() && !this.hasError());
 
@@ -91,10 +93,11 @@ export class VideoArchiveComponent implements OnInit {
       return;
     }
 
-    // Omit the default tab from the URL; replace avoids extra history entries.
+    // Omit the preferred tab from the URL; replace avoids extra history entries.
+    const preferredTabId = resolvePreferredArchiveTab(this.counts()).id;
     void this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { [TAB_QUERY_PARAM]: id === DEFAULT_ARCHIVE_TAB.id ? null : id },
+      queryParams: { [TAB_QUERY_PARAM]: id === preferredTabId ? null : id },
       queryParamsHandling: 'merge',
       replaceUrl: true,
     });

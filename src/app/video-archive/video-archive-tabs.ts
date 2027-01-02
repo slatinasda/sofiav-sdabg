@@ -32,8 +32,29 @@ export const ARCHIVE_TABS: readonly ArchiveTab[] = [
   },
 ];
 
+export function findArchiveTab(id: string | null): ArchiveTab | null {
+  return ARCHIVE_TABS.find((tab) => tab.id === id) ?? null;
+}
+
 export function resolveArchiveTab(id: string | null): ArchiveTab {
-  return ARCHIVE_TABS.find((tab) => tab.id === id) ?? DEFAULT_ARCHIVE_TAB;
+  return findArchiveTab(id) ?? DEFAULT_ARCHIVE_TAB;
+}
+
+/**
+ * Picks the tab to show when the URL does not request one: the tab with the most
+ * videos, keeping the default tab on ties. The YouTube RSS feed only returns the
+ * latest ~15 items, so one feed can be empty while the other one is not.
+ */
+export function resolvePreferredArchiveTab(counts: Record<ArchiveTabId, number>): ArchiveTab {
+  let preferred = DEFAULT_ARCHIVE_TAB;
+
+  for (const tab of ARCHIVE_TABS) {
+    if (counts[tab.id] > counts[preferred.id]) {
+      preferred = tab;
+    }
+  }
+
+  return preferred;
 }
 
 /** Maps a WAI-ARIA tablist key to a tab index, or `null` if unhandled. */

@@ -73,6 +73,25 @@ describe('VideoArchiveComponent', () => {
     expect(text(root, '#va-tab-shorts .va-tab__count')).toBe('2');
   });
 
+  it('defaults to the shorts tab when it has more videos and still allows selecting sermons', async () => {
+    const harness = await setup('/video-archive', {
+      videos: of([]),
+      shorts: of([video('s1'), video('s2')]),
+    });
+    const root = harness.routeNativeElement as HTMLElement;
+
+    expect(root.querySelector('#va-tab-shorts')?.getAttribute('aria-selected')).toBe('true');
+    expect(root.querySelectorAll('app-short-card')).toHaveLength(2);
+
+    (root.querySelector('#va-tab-sermons') as HTMLButtonElement).click();
+    await harness.fixture.whenStable();
+    harness.detectChanges();
+
+    expect(TestBed.inject(Router).url).toContain('tab=sermons');
+    expect(root.querySelector('#va-tab-sermons')?.getAttribute('aria-selected')).toBe('true');
+    expect(text(root, '.video-empty-state h3')).toBe('Няма налични видеа');
+  });
+
   it('opens the shorts tab from ?tab=shorts', async () => {
     const harness = await setup('/video-archive?tab=shorts', loaded);
     const root = harness.routeNativeElement as HTMLElement;
@@ -130,13 +149,6 @@ describe('VideoArchiveComponent', () => {
 
     expect(text(root, '.video-empty-state h3')).toBe('Няма шортове');
     expect(root.querySelectorAll('app-short-card')).toHaveLength(0);
-  });
-
-  it('shows the sermons empty state when there are no sermons', async () => {
-    const harness = await setup('/video-archive', { videos: of([]), shorts: of([video('s1')]) });
-    const root = harness.routeNativeElement as HTMLElement;
-
-    expect(text(root, '.video-empty-state h3')).toBe('Няма налични видеа');
   });
 
   it('shows one error state, without counts, when the feed fails', async () => {
